@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyTitle>PSD VPN Pro Core</AssemblyTitle>
+    <Product>PSD VPN Pro</Product>
+    <Company>PSD Technologies</Company>
+    <Authors>Prabhu Kannan (PSD Technologies)</Authors>
+    <Copyright>Copyright (c) 2026 Prabhu Kannan (PSD Technologies) | prabhukannanmail@gmail.com</Copyright>
+    <Version>2.0.0</Version>
+    <FileVersion>2.0.0.0</FileVersion>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+  </PropertyGroup>
+</Project>

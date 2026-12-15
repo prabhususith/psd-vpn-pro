@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PSD VPN Pro</string>
+    <string name="app_subtitle">High-Speed Privacy Tunnel</string>
+    <string name="author_credit">Prabhu Kannan (PSD Technologies) | prabhukannanmail@gmail.com</string>
+    <string name="author_name">Prabhu Kannan</string>
+    <string name="author_org">PSD Technologies</string>
+    <string name="author_email">prabhukannanmail@gmail.com</string>
+
+    <string name="title_split_tunnel">Split Tunneling</string>
+    <string name="title_about">About PSD VPN Pro</string>
+
+    <string name="action_connect">Connect</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_connecting">Connecting...</string>
+    <string name="action_about">About</string>
+    <string name="action_split_tunnel">Split Tunneling Apps</string>
+    <string name="action_fastest">Fastest</string>
+    <string name="action_ad_block">Ad-Block</string>
+    <string name="action_ad_block_on">Ad-Block: ON</string>
+    <string name="action_ad_block_off">Ad-Block: OFF</string>
+
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_connecting">Connecting</string>
+    <string name="status_connected">Connected</string>
+
+    <string name="label_protocol">Protocol</string>
+    <string name="label_kill_switch">Kill Switch</string>
+    <string name="label_kill_switch_desc">Block non-tunnel traffic when VPN drops</string>
+    <string name="label_ad_block">On-Device Ad and Tracker Blocker</string>
+    <string name="label_ad_block_desc">Filter known ad and malware domains locally</string>
+    <string name="label_private_dns">Private DNS</string>
+    <string name="label_search_servers">Search country, state, or city</string>
+    <string name="label_search_apps">Search installed apps</string>
+    <string name="label_split_tunnel_hint">Checked apps bypass the VPN tunnel and use direct network access.</string>
+
+    <string name="notification_channel_name">PSD VPN Tunnel</string>
+    <string name="notification_channel_desc">Persistent status notification for active VPN protection</string>
+
+    <string name="about_body">PSD VPN Pro is engineered for lightweight, low-memory operation on Android 6.0+ devices including Xiaomi Redmi Note 4.\n\nAuthor: Prabhu Kannan (PSD Technologies)\nEmail: prabhukannanmail@gmail.com\nPackage: com.psdtechnologies.psdvpnpro\nSupported ABIs: arm64-v8a, armeabi-v7a</string>
+</resources>

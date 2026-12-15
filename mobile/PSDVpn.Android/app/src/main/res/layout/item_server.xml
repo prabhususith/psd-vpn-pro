@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardServer"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="4dp"
+    app:cardBackgroundColor="@color/psd_surface_card"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="1dp"
+    app:strokeColor="@color/psd_surface_variant"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvCountryCode"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@color/psd_primary_container"
+            android:gravity="center"
+            android:text="IN"
+            android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+            android:textColor="@color/psd_on_primary_container"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvServerName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="India - Tamil Nadu - Chennai"
+                android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+                android:textColor="@color/psd_on_surface" />
+
+            <TextView
+                android:id="@+id/tvServerDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="18 ms | Load 22%"
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                android:textColor="@color/psd_on_surface_variant" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSelectedTag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ACTIVE"
+            android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+            android:textColor="@color/psd_primary"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,81 @@
+<Window x:Class="PSDVpnPro.Desktop.Views.PreferencesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Preferences - PSD VPN Pro"
+        Width="600"
+        Height="560"
+        MinWidth="520"
+        MinHeight="460"
+        WindowStartupLocation="CenterOwner"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType"
+        Background="{DynamicResource BgBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <GroupBox Header="General &amp; Startup" Margin="0,0,0,10">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,6">
+                            <TextBlock Text="Experience Mode:" Width="160" VerticalAlignment="Center" />
+                            <ComboBox x:Name="ExperienceModeCombo" />
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,6">
+                            <TextBlock Text="Preferred Protocol:" Width="160" VerticalAlignment="Center" />
+                            <ComboBox x:Name="ProtocolCombo" />
+                        </DockPanel>
+                        <CheckBox x:Name="AutoConnectStartupCheck" Content="Auto-connect on application startup" />
+                        <CheckBox x:Name="AutoConnectUntrustedCheck" Content="Auto-connect on untrusted Wi-Fi networks" />
+                        <CheckBox x:Name="EphemeralRamOnlyCheck" Content="Ephemeral RAM-Only Mode (do not write preferences to disk)" />
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Security &amp; DNS" Margin="0,0,0,10">
+                    <StackPanel>
+                        <CheckBox x:Name="KillSwitchCheck" Content="Enable Kill Switch" />
+                        <CheckBox x:Name="PermanentKillSwitchCheck" Content="Permanent Kill Switch" />
+                        <CheckBox x:Name="BlockIpv6Check" Content="Block IPv6 Leaks" />
+                        <CheckBox x:Name="WebRtcGuardCheck" Content="WebRTC Leak Guard" />
+                        <DockPanel Margin="0,6,0,6">
+                            <TextBlock Text="DNS Privacy Mode:" Width="160" VerticalAlignment="Center" />
+                            <ComboBox x:Name="DnsModeCombo" />
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,6">
+                            <TextBlock Text="Primary DNS:" Width="160" VerticalAlignment="Center" />
+                            <TextBox x:Name="PrimaryDnsBox" />
+                        </DockPanel>
+                        <DockPanel>
+                            <TextBlock Text="Secondary DNS:" Width="160" VerticalAlignment="Center" />
+                            <TextBox x:Name="SecondaryDnsBox" />
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Tunnel &amp; Proxy">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,6">
+                            <TextBlock Text="WireGuard MTU (1280-1500):" Width="180" VerticalAlignment="Center" />
+                            <TextBox x:Name="MtuBox" Width="100" HorizontalAlignment="Left" />
+                        </DockPanel>
+                        <CheckBox x:Name="AllowLanCheck" Content="Allow LAN Bypass" />
+                        <CheckBox x:Name="EnableSocks5Check" Content="Enable Local SOCKS5 Proxy" />
+                        <DockPanel Margin="0,4,0,0">
+                            <TextBlock Text="SOCKS5 Port (1024-65535):" Width="180" VerticalAlignment="Center" />
+                            <TextBox x:Name="Socks5PortBox" Width="100" HorizontalAlignment="Left" />
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Cancel" Width="90" Margin="0,0,8,0" IsCancel="True" />
+            <Button Style="{StaticResource AccentButtonStyle}" Content="Save Preferences" Width="135" Click="OnSaveClick" />
+        </StackPanel>
+    </Grid>
+</Window>

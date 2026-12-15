@@ -1,0 +1,2 @@
+-keep class com.psdtechnologies.psdvpnpro.data.** { *; }
+-keep class com.psdtechnologies.psdvpnpro.vpn.** { *; }

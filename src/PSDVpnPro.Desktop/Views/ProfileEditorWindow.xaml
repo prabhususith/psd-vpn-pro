@@ -1,0 +1,77 @@
+<Window x:Class="PSDVpnPro.Desktop.Views.ProfileEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Profile &amp; Keygen Studio - PSD VPN Pro"
+        Width="740"
+        Height="600"
+        MinWidth="600"
+        MinHeight="480"
+        WindowStartupLocation="CenterOwner"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType"
+        Background="{DynamicResource BgBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Text="Profile Name:" Width="100" VerticalAlignment="Center" />
+            <TextBox x:Name="ProfileNameBox" Text="Custom Imported Profile" />
+        </DockPanel>
+
+        <GroupBox Grid.Row="1" Header="Paste Configuration (.conf / .ovpn / ss:// / vless:// / Sing-box or Xray JSON)" Margin="0,0,0,10">
+            <TextBox x:Name="ConfigTextBox"
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Auto"
+                     VerticalContentAlignment="Top"
+                     FontFamily="Consolas"
+                     FontSize="12" />
+        </GroupBox>
+
+        <GroupBox Grid.Row="2" Header="Curve25519 Keypair &amp; Post-Quantum PSK Generator" Margin="0,0,0,10">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,4">
+                    <TextBlock Text="Private Key:" Width="90" VerticalAlignment="Center" />
+                    <TextBox x:Name="PrivateKeyBox" IsReadOnly="True" FontFamily="Consolas" />
+                </DockPanel>
+                <DockPanel Margin="0,0,0,4">
+                    <TextBlock Text="Public Key:" Width="90" VerticalAlignment="Center" />
+                    <TextBox x:Name="PublicKeyBox" IsReadOnly="True" FontFamily="Consolas" />
+                </DockPanel>
+                <DockPanel Margin="0,0,0,6">
+                    <TextBlock Text="PQ PSK:" Width="90" VerticalAlignment="Center" />
+                    <TextBox x:Name="PqPskBox" IsReadOnly="True" FontFamily="Consolas" />
+                </DockPanel>
+                <Button Content="Generate Curve25519 Keypair + PQ PSK"
+                        HorizontalAlignment="Left"
+                        Click="OnGenerateKeysClick" />
+            </StackPanel>
+        </GroupBox>
+
+        <TextBlock x:Name="ValidationResultText"
+                   Grid.Row="3"
+                   Text="Paste a profile and click Validate &amp; Parse."
+                   TextWrapping="Wrap"
+                   Foreground="{DynamicResource TextSecondaryBrush}"
+                   Margin="0,0,0,10" />
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Validate &amp; Parse" Width="130" Margin="0,0,8,0" Click="OnValidateClick" />
+            <Button x:Name="ConnectButton"
+                    Style="{StaticResource AccentButtonStyle}"
+                    Content="Connect Profile"
+                    Width="130"
+                    Margin="0,0,8,0"
+                    IsEnabled="False"
+                    Click="OnConnectClick" />
+            <Button Content="Close" Width="90" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</Window>

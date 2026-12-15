@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="psd_primary">#0B57D0</color>
+    <color name="psd_on_primary">#FFFFFF</color>
+    <color name="psd_primary_container">#D3E3FD</color>
+    <color name="psd_on_primary_container">#041E49</color>
+
+    <color name="psd_secondary">#146C2E</color>
+    <color name="psd_on_secondary">#FFFFFF</color>
+    <color name="psd_secondary_container">#C4EED0</color>
+
+    <color name="psd_surface">#F8FAFD</color>
+    <color name="psd_surface_card">#FFFFFF</color>
+    <color name="psd_surface_variant">#E1E3E1</color>
+    <color name="psd_on_surface">#1F1F1F</color>
+    <color name="psd_on_surface_variant">#444746</color>
+
+    <color name="psd_error">#B3261E</color>
+    <color name="psd_connected">#146C2E</color>
+    <color name="psd_connecting">#B06000</color>
+    <color name="psd_disconnected">#444746</color>
+</resources>

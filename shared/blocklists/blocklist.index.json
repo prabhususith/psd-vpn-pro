@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "totalEntries": 11000,
+  "categories": {
+    "ads": 3000,
+    "trackers": 3000,
+    "malware": 2500,
+    "phishing": 2500
+  }
+}

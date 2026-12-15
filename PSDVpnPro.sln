@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{A1C471BD-C20F-406C-B3A6-3110C0AB4CF8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PSDVpnPro.Core", "src\PSDVpnPro.Core\PSDVpnPro.Core.csproj", "{7837F3A4-6F64-491D-85A4-4C081376E46D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PSDVpnPro.Desktop", "src\PSDVpnPro.Desktop\PSDVpnPro.Desktop.csproj", "{034531A9-7B31-4699-979E-62650CD41D9A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7837F3A4-6F64-491D-85A4-4C081376E46D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7837F3A4-6F64-491D-85A4-4C081376E46D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7837F3A4-6F64-491D-85A4-4C081376E46D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7837F3A4-6F64-491D-85A4-4C081376E46D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{034531A9-7B31-4699-979E-62650CD41D9A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{034531A9-7B31-4699-979E-62650CD41D9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{034531A9-7B31-4699-979E-62650CD41D9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{034531A9-7B31-4699-979E-62650CD41D9A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{7837F3A4-6F64-491D-85A4-4C081376E46D} = {A1C471BD-C20F-406C-B3A6-3110C0AB4CF8}
+		{034531A9-7B31-4699-979E-62650CD41D9A} = {A1C471BD-C20F-406C-B3A6-3110C0AB4CF8}
+	EndGlobalSection
+EndGlobal

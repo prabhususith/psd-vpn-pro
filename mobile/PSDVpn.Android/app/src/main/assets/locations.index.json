@@ -1,0 +1,1997 @@
+[
+  {
+    "id": "in-chennai-01",
+    "country": "India",
+    "countryCode": "IN",
+    "stateOrCity": "Tamil Nadu - Chennai",
+    "host": "in-maa-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 18,
+    "loadPercent": 22,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": true,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
+  },
+  {
+    "id": "in-mumbai-01",
+    "country": "India",
+    "countryCode": "IN",
+    "stateOrCity": "Maharashtra - Mumbai",
+    "host": "in-bom-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 24,
+    "loadPercent": 31,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": true,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
+  },
+  {
+    "id": "in-bengaluru-01",
+    "country": "India",
+    "countryCode": "IN",
+    "stateOrCity": "Karnataka - Bengaluru",
+    "host": "in-blr-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 21,
+    "loadPercent": 28,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": true,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
+  },
+  {
+    "id": "in-delhi-01",
+    "country": "India",
+    "countryCode": "IN",
+    "stateOrCity": "Delhi NCR - New Delhi",
+    "host": "in-del-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 34,
+    "loadPercent": 35,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
+  },
+  {
+    "id": "in-hyderabad-01",
+    "country": "India",
+    "countryCode": "IN",
+    "stateOrCity": "Telangana - Hyderabad",
+    "host": "in-hyd-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 27,
+    "loadPercent": 19,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
+  },
+  {
+    "id": "in-kolkata-01",
+    "country": "India",
+    "countryCode": "IN",
+    "stateOrCity": "West Bengal - Kolkata",
+    "host": "in-ccu-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 39,
+    "loadPercent": 24,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
+  },
+  {
+    "id": "sg-singapore-01",
+    "country": "Singapore",
+    "countryCode": "SG",
+    "stateOrCity": "Central - Singapore",
+    "host": "sg-sin-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 42,
+    "loadPercent": 26,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": true,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 10
+  },
+  {
+    "id": "sg-singapore-02",
+    "country": "Singapore",
+    "countryCode": "SG",
+    "stateOrCity": "Jurong West",
+    "host": "sg-jur-02.psdtechnologies.internal",
+    "port": 51821,
+    "latencyMs": 45,
+    "loadPercent": 18,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 10
+  },
+  {
+    "id": "ae-dubai-01",
+    "country": "United Arab Emirates",
+    "countryCode": "AE",
+    "stateOrCity": "Dubai",
+    "host": "ae-dxb-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 58,
+    "loadPercent": 29,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
+  },
+  {
+    "id": "jp-tokyo-01",
+    "country": "Japan",
+    "countryCode": "JP",
+    "stateOrCity": "Tokyo",
+    "host": "jp-tyo-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 96,
+    "loadPercent": 33,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": true,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
+  },
+  {
+    "id": "jp-osaka-01",
+    "country": "Japan",
+    "countryCode": "JP",
+    "stateOrCity": "Osaka",
+    "host": "jp-osa-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 104,
+    "loadPercent": 21,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
+  },
+  {
+    "id": "kr-seoul-01",
+    "country": "South Korea",
+    "countryCode": "KR",
+    "stateOrCity": "Seoul",
+    "host": "kr-icn-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 112,
+    "loadPercent": 27,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 2
+  },
+  {
+    "id": "hk-hongkong-01",
+    "country": "Hong Kong",
+    "countryCode": "HK",
+    "stateOrCity": "Kowloon",
+    "host": "hk-hkg-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 82,
+    "loadPercent": 38,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 8
+  },
+  {
+    "id": "tw-taipei-01",
+    "country": "Taiwan",
+    "countryCode": "TW",
+    "stateOrCity": "Taipei",
+    "host": "tw-tpe-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 91,
+    "loadPercent": 20,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 2
+  },
+  {
+    "id": "my-kl-01",
+    "country": "Malaysia",
+    "countryCode": "MY",
+    "stateOrCity": "Kuala Lumpur",
+    "host": "my-kul-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 52,
+    "loadPercent": 23,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 4
+  },
+  {
+    "id": "th-bkk-01",
+    "country": "Thailand",
+    "countryCode": "TH",
+    "stateOrCity": "Bangkok",
+    "host": "th-bkk-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 64,
+    "loadPercent": 25,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "id-jkt-01",
+    "country": "Indonesia",
+    "countryCode": "ID",
+    "stateOrCity": "Jakarta",
+    "host": "id-cgk-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 68,
+    "loadPercent": 29,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 7
+  },
+  {
+    "id": "vn-hcm-01",
+    "country": "Vietnam",
+    "countryCode": "VN",
+    "stateOrCity": "Ho Chi Minh City",
+    "host": "vn-sgn-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 74,
+    "loadPercent": 17,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 3
+  },
+  {
+    "id": "ph-mnl-01",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "stateOrCity": "Manila",
+    "host": "ph-mnl-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 88,
+    "loadPercent": 22,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "au-syd-01",
+    "country": "Australia",
+    "countryCode": "AU",
+    "stateOrCity": "New South Wales - Sydney",
+    "host": "au-syd-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 134,
+    "loadPercent": 24,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 3
+  },
+  {
+    "id": "au-mel-01",
+    "country": "Australia",
+    "countryCode": "AU",
+    "stateOrCity": "Victoria - Melbourne",
+    "host": "au-mel-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 141,
+    "loadPercent": 19,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 3
+  },
+  {
+    "id": "au-per-01",
+    "country": "Australia",
+    "countryCode": "AU",
+    "stateOrCity": "Western Australia - Perth",
+    "host": "au-per-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 118,
+    "loadPercent": 14,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 3
+  },
+  {
+    "id": "nz-akl-01",
+    "country": "New Zealand",
+    "countryCode": "NZ",
+    "stateOrCity": "Auckland",
+    "host": "nz-akl-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 162,
+    "loadPercent": 16,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 2
+  },
+  {
+    "id": "gb-lon-01",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "stateOrCity": "England - London",
+    "host": "gb-lon-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 128,
+    "loadPercent": 41,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": true,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 8
+  },
+  {
+    "id": "gb-man-01",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "stateOrCity": "England - Manchester",
+    "host": "gb-man-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 133,
+    "loadPercent": 26,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 8
+  },
+  {
+    "id": "gb-edi-01",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "stateOrCity": "Scotland - Edinburgh",
+    "host": "gb-edi-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 139,
+    "loadPercent": 18,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 8
+  },
+  {
+    "id": "de-fra-01",
+    "country": "Germany",
+    "countryCode": "DE",
+    "stateOrCity": "Hesse - Frankfurt",
+    "host": "de-fra-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 122,
+    "loadPercent": 37,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": true,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 385
+  },
+  {
+    "id": "de-ber-01",
+    "country": "Germany",
+    "countryCode": "DE",
+    "stateOrCity": "Berlin",
+    "host": "de-ber-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 129,
+    "loadPercent": 25,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 385
+  },
+  {
+    "id": "de-muc-01",
+    "country": "Germany",
+    "countryCode": "DE",
+    "stateOrCity": "Bavaria - Munich",
+    "host": "de-muc-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 126,
+    "loadPercent": 21,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 385
+  },
+  {
+    "id": "nl-ams-01",
+    "country": "Netherlands",
+    "countryCode": "NL",
+    "stateOrCity": "North Holland - Amsterdam",
+    "host": "nl-ams-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 124,
+    "loadPercent": 34,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": true,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 655
+  },
+  {
+    "id": "ch-zrh-01",
+    "country": "Switzerland",
+    "countryCode": "CH",
+    "stateOrCity": "Zurich",
+    "host": "ch-zrh-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 131,
+    "loadPercent": 28,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": true,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 23
+  },
+  {
+    "id": "fr-par-01",
+    "country": "France",
+    "countryCode": "FR",
+    "stateOrCity": "Ile-de-France - Paris",
+    "host": "fr-par-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 130,
+    "loadPercent": 32,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 64
+  },
+  {
+    "id": "fr-mrs-01",
+    "country": "France",
+    "countryCode": "FR",
+    "stateOrCity": "Provence - Marseille",
+    "host": "fr-mrs-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 135,
+    "loadPercent": 19,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 64
+  },
+  {
+    "id": "se-sto-01",
+    "country": "Sweden",
+    "countryCode": "SE",
+    "stateOrCity": "Stockholm",
+    "host": "se-arn-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 144,
+    "loadPercent": 22,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 164
+  },
+  {
+    "id": "no-osl-01",
+    "country": "Norway",
+    "countryCode": "NO",
+    "stateOrCity": "Oslo",
+    "host": "no-osl-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 146,
+    "loadPercent": 17,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 40
+  },
+  {
+    "id": "fi-hel-01",
+    "country": "Finland",
+    "countryCode": "FI",
+    "stateOrCity": "Helsinki",
+    "host": "fi-hel-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 149,
+    "loadPercent": 15,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 15
+  },
+  {
+    "id": "dk-cph-01",
+    "country": "Denmark",
+    "countryCode": "DK",
+    "stateOrCity": "Copenhagen",
+    "host": "dk-cph-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 138,
+    "loadPercent": 20,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 17
+  },
+  {
+    "id": "is-rek-01",
+    "country": "Iceland",
+    "countryCode": "IS",
+    "stateOrCity": "Reykjavik",
+    "host": "is-rek-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 168,
+    "loadPercent": 12,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 14
+  },
+  {
+    "id": "ie-dub-01",
+    "country": "Ireland",
+    "countryCode": "IE",
+    "stateOrCity": "Dublin",
+    "host": "ie-dub-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 136,
+    "loadPercent": 23,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "es-mad-01",
+    "country": "Spain",
+    "countryCode": "ES",
+    "stateOrCity": "Madrid",
+    "host": "es-mad-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 142,
+    "loadPercent": 27,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 3
+  },
+  {
+    "id": "pt-lis-01",
+    "country": "Portugal",
+    "countryCode": "PT",
+    "stateOrCity": "Lisbon",
+    "host": "pt-lis-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 148,
+    "loadPercent": 19,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "it-mil-01",
+    "country": "Italy",
+    "countryCode": "IT",
+    "stateOrCity": "Lombardy - Milan",
+    "host": "it-mil-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 134,
+    "loadPercent": 26,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 12
+  },
+  {
+    "id": "it-rom-01",
+    "country": "Italy",
+    "countryCode": "IT",
+    "stateOrCity": "Lazio - Rome",
+    "host": "it-fco-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 139,
+    "loadPercent": 21,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 12
+  },
+  {
+    "id": "at-vie-01",
+    "country": "Austria",
+    "countryCode": "AT",
+    "stateOrCity": "Vienna",
+    "host": "at-vie-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 132,
+    "loadPercent": 18,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 123
+  },
+  {
+    "id": "be-bru-01",
+    "country": "Belgium",
+    "countryCode": "BE",
+    "stateOrCity": "Brussels",
+    "host": "be-bru-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 129,
+    "loadPercent": 20,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
+  },
+  {
+    "id": "pl-waw-01",
+    "country": "Poland",
+    "countryCode": "PL",
+    "stateOrCity": "Warsaw",
+    "host": "pl-waw-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 137,
+    "loadPercent": 24,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 35
+  },
+  {
+    "id": "cz-prg-01",
+    "country": "Czechia",
+    "countryCode": "CZ",
+    "stateOrCity": "Prague",
+    "host": "cz-prg-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 135,
+    "loadPercent": 19,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 13
+  },
+  {
+    "id": "ro-buc-01",
+    "country": "Romania",
+    "countryCode": "RO",
+    "stateOrCity": "Bucharest",
+    "host": "ro-otp-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 141,
+    "loadPercent": 22,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 42
+  },
+  {
+    "id": "bg-sof-01",
+    "country": "Bulgaria",
+    "countryCode": "BG",
+    "stateOrCity": "Sofia",
+    "host": "bg-sof-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 143,
+    "loadPercent": 16,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 12
+  },
+  {
+    "id": "gr-ath-01",
+    "country": "Greece",
+    "countryCode": "GR",
+    "stateOrCity": "Athens",
+    "host": "gr-ath-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 145,
+    "loadPercent": 21,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "tr-ist-01",
+    "country": "Turkey",
+    "countryCode": "TR",
+    "stateOrCity": "Istanbul",
+    "host": "tr-ist-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 119,
+    "loadPercent": 30,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 2
+  },
+  {
+    "id": "il-tlv-01",
+    "country": "Israel",
+    "countryCode": "IL",
+    "stateOrCity": "Tel Aviv",
+    "host": "il-tlv-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 116,
+    "loadPercent": 23,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
+  },
+  {
+    "id": "us-nyc-01",
+    "country": "United States",
+    "countryCode": "US",
+    "stateOrCity": "New York - New York City",
+    "host": "us-nyc-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 186,
+    "loadPercent": 39,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": true,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1229
+  },
+  {
+    "id": "us-ash-01",
+    "country": "United States",
+    "countryCode": "US",
+    "stateOrCity": "Virginia - Ashburn",
+    "host": "us-iad-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 189,
+    "loadPercent": 31,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1229
+  },
+  {
+    "id": "us-mia-01",
+    "country": "United States",
+    "countryCode": "US",
+    "stateOrCity": "Florida - Miami",
+    "host": "us-mia-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 198,
+    "loadPercent": 27,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1229
+  },
+  {
+    "id": "us-chi-01",
+    "country": "United States",
+    "countryCode": "US",
+    "stateOrCity": "Illinois - Chicago",
+    "host": "us-ord-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 194,
+    "loadPercent": 25,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1229
+  },
+  {
+    "id": "us-dal-01",
+    "country": "United States",
+    "countryCode": "US",
+    "stateOrCity": "Texas - Dallas",
+    "host": "us-dfw-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 204,
+    "loadPercent": 22,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1229
+  },
+  {
+    "id": "us-den-01",
+    "country": "United States",
+    "countryCode": "US",
+    "stateOrCity": "Colorado - Denver",
+    "host": "us-den-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 210,
+    "loadPercent": 16,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1229
+  },
+  {
+    "id": "us-lax-01",
+    "country": "United States",
+    "countryCode": "US",
+    "stateOrCity": "California - Los Angeles",
+    "host": "us-lax-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 214,
+    "loadPercent": 35,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1229
+  },
+  {
+    "id": "us-sjc-01",
+    "country": "United States",
+    "countryCode": "US",
+    "stateOrCity": "California - San Jose",
+    "host": "us-sjc-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 212,
+    "loadPercent": 28,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1229
+  },
+  {
+    "id": "us-sea-01",
+    "country": "United States",
+    "countryCode": "US",
+    "stateOrCity": "Washington - Seattle",
+    "host": "us-sea-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 208,
+    "loadPercent": 21,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1229
+  },
+  {
+    "id": "us-atl-01",
+    "country": "United States",
+    "countryCode": "US",
+    "stateOrCity": "Georgia - Atlanta",
+    "host": "us-atl-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 196,
+    "loadPercent": 24,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1229
+  },
+  {
+    "id": "ca-tor-01",
+    "country": "Canada",
+    "countryCode": "CA",
+    "stateOrCity": "Ontario - Toronto",
+    "host": "ca-yyz-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 191,
+    "loadPercent": 26,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 4
+  },
+  {
+    "id": "ca-mtl-01",
+    "country": "Canada",
+    "countryCode": "CA",
+    "stateOrCity": "Quebec - Montreal",
+    "host": "ca-yul-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 193,
+    "loadPercent": 19,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 4
+  },
+  {
+    "id": "ca-van-01",
+    "country": "Canada",
+    "countryCode": "CA",
+    "stateOrCity": "British Columbia - Vancouver",
+    "host": "ca-yvr-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 209,
+    "loadPercent": 17,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 4
+  },
+  {
+    "id": "mx-mex-01",
+    "country": "Mexico",
+    "countryCode": "MX",
+    "stateOrCity": "Mexico City",
+    "host": "mx-mex-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 222,
+    "loadPercent": 23,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 2
+  },
+  {
+    "id": "br-gru-01",
+    "country": "Brazil",
+    "countryCode": "BR",
+    "stateOrCity": "Sao Paulo",
+    "host": "br-gru-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 248,
+    "loadPercent": 29,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "ar-eze-01",
+    "country": "Argentina",
+    "countryCode": "AR",
+    "stateOrCity": "Buenos Aires",
+    "host": "ar-eze-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 261,
+    "loadPercent": 20,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "cl-scl-01",
+    "country": "Chile",
+    "countryCode": "CL",
+    "stateOrCity": "Santiago",
+    "host": "cl-scl-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 255,
+    "loadPercent": 18,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 3
+  },
+  {
+    "id": "co-bog-01",
+    "country": "Colombia",
+    "countryCode": "CO",
+    "stateOrCity": "Bogota",
+    "host": "co-bog-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 234,
+    "loadPercent": 21,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "za-jnb-01",
+    "country": "South Africa",
+    "countryCode": "ZA",
+    "stateOrCity": "Gauteng - Johannesburg",
+    "host": "za-jnb-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 176,
+    "loadPercent": 22,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 10
+  },
+  {
+    "id": "za-cpt-01",
+    "country": "South Africa",
+    "countryCode": "ZA",
+    "stateOrCity": "Western Cape - Cape Town",
+    "host": "za-cpt-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 184,
+    "loadPercent": 17,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 10
+  },
+  {
+    "id": "ke-nbo-01",
+    "country": "Kenya",
+    "countryCode": "KE",
+    "stateOrCity": "Nairobi",
+    "host": "ke-nbo-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 158,
+    "loadPercent": 15,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "ng-los-01",
+    "country": "Nigeria",
+    "countryCode": "NG",
+    "stateOrCity": "Lagos",
+    "host": "ng-los-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 192,
+    "loadPercent": 24,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "eg-cai-01",
+    "country": "Egypt",
+    "countryCode": "EG",
+    "stateOrCity": "Cairo",
+    "host": "eg-cai-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 127,
+    "loadPercent": 26,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "sa-ruh-01",
+    "country": "Saudi Arabia",
+    "countryCode": "SA",
+    "stateOrCity": "Riyadh",
+    "host": "sa-ruh-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 69,
+    "loadPercent": 21,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "qa-doh-01",
+    "country": "Qatar",
+    "countryCode": "QA",
+    "stateOrCity": "Doha",
+    "host": "qa-doh-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 63,
+    "loadPercent": 16,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "om-mct-01",
+    "country": "Oman",
+    "countryCode": "OM",
+    "stateOrCity": "Muscat",
+    "host": "om-mct-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 59,
+    "loadPercent": 14,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "lk-cmb-01",
+    "country": "Sri Lanka",
+    "countryCode": "LK",
+    "stateOrCity": "Colombo",
+    "host": "lk-cmb-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 31,
+    "loadPercent": 18,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "np-ktm-01",
+    "country": "Nepal",
+    "countryCode": "NP",
+    "stateOrCity": "Kathmandu",
+    "host": "np-ktm-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 48,
+    "loadPercent": 15,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "bd-dac-01",
+    "country": "Bangladesh",
+    "countryCode": "BD",
+    "stateOrCity": "Dhaka",
+    "host": "bd-dac-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 46,
+    "loadPercent": 22,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "hu-bud-01",
+    "country": "Hungary",
+    "countryCode": "HU",
+    "stateOrCity": "Budapest",
+    "host": "hu-bud-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 136,
+    "loadPercent": 19,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 14
+  },
+  {
+    "id": "sk-bts-01",
+    "country": "Slovakia",
+    "countryCode": "SK",
+    "stateOrCity": "Bratislava",
+    "host": "sk-bts-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 134,
+    "loadPercent": 14,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "hr-zag-01",
+    "country": "Croatia",
+    "countryCode": "HR",
+    "stateOrCity": "Zagreb",
+    "host": "hr-zag-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 138,
+    "loadPercent": 16,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 3
+  },
+  {
+    "id": "rs-beg-01",
+    "country": "Serbia",
+    "countryCode": "RS",
+    "stateOrCity": "Belgrade",
+    "host": "rs-beg-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 140,
+    "loadPercent": 18,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 4
+  },
+  {
+    "id": "si-lju-01",
+    "country": "Slovenia",
+    "countryCode": "SI",
+    "stateOrCity": "Ljubljana",
+    "host": "si-lju-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 135,
+    "loadPercent": 13,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 2
+  },
+  {
+    "id": "lt-vno-01",
+    "country": "Lithuania",
+    "countryCode": "LT",
+    "stateOrCity": "Vilnius",
+    "host": "lt-vno-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 145,
+    "loadPercent": 17,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 5
+  },
+  {
+    "id": "lv-rix-01",
+    "country": "Latvia",
+    "countryCode": "LV",
+    "stateOrCity": "Riga",
+    "host": "lv-rix-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 147,
+    "loadPercent": 15,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "ee-tll-01",
+    "country": "Estonia",
+    "countryCode": "EE",
+    "stateOrCity": "Tallinn",
+    "host": "ee-tll-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 148,
+    "loadPercent": 14,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
+  },
+  {
+    "id": "ua-iev-01",
+    "country": "Ukraine",
+    "countryCode": "UA",
+    "stateOrCity": "Kyiv",
+    "host": "ua-iev-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 151,
+    "loadPercent": 20,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 12
+  },
+  {
+    "id": "md-kiv-01",
+    "country": "Moldova",
+    "countryCode": "MD",
+    "stateOrCity": "Chisinau",
+    "host": "md-kiv-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 149,
+    "loadPercent": 12,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 5
+  },
+  {
+    "id": "lu-lux-01",
+    "country": "Luxembourg",
+    "countryCode": "LU",
+    "stateOrCity": "Luxembourg City",
+    "host": "lu-lux-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 128,
+    "loadPercent": 19,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 17
+  },
+  {
+    "id": "cy-nic-01",
+    "country": "Cyprus",
+    "countryCode": "CY",
+    "stateOrCity": "Nicosia",
+    "host": "cy-nic-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 139,
+    "loadPercent": 16,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
+  },
+  {
+    "id": "mt-mla-01",
+    "country": "Malta",
+    "countryCode": "MT",
+    "stateOrCity": "Valletta",
+    "host": "mt-mla-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 144,
+    "loadPercent": 15,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "al-tia-01",
+    "country": "Albania",
+    "countryCode": "AL",
+    "stateOrCity": "Tirana",
+    "host": "al-tia-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 146,
+    "loadPercent": 13,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "ba-sjj-01",
+    "country": "Bosnia and Herzegovina",
+    "countryCode": "BA",
+    "stateOrCity": "Sarajevo",
+    "host": "ba-sjj-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 142,
+    "loadPercent": 14,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 11
+  },
+  {
+    "id": "mk-skp-01",
+    "country": "North Macedonia",
+    "countryCode": "MK",
+    "stateOrCity": "Skopje",
+    "host": "mk-skp-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 143,
+    "loadPercent": 12,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "ge-tbs-01",
+    "country": "Georgia",
+    "countryCode": "GE",
+    "stateOrCity": "Tbilisi",
+    "host": "ge-tbs-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 125,
+    "loadPercent": 18,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "am-evn-01",
+    "country": "Armenia",
+    "countryCode": "AM",
+    "stateOrCity": "Yerevan",
+    "host": "am-evn-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 128,
+    "loadPercent": 15,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "kz-ala-01",
+    "country": "Kazakhstan",
+    "countryCode": "KZ",
+    "stateOrCity": "Almaty",
+    "host": "kz-ala-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 109,
+    "loadPercent": 20,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "pe-lim-01",
+    "country": "Peru",
+    "countryCode": "PE",
+    "stateOrCity": "Lima",
+    "host": "pe-lim-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 244,
+    "loadPercent": 19,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 2
+  },
+  {
+    "id": "ec-uio-01",
+    "country": "Ecuador",
+    "countryCode": "EC",
+    "stateOrCity": "Quito",
+    "host": "ec-uio-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 241,
+    "loadPercent": 15,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "uy-mvd-01",
+    "country": "Uruguay",
+    "countryCode": "UY",
+    "stateOrCity": "Montevideo",
+    "host": "uy-mvd-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 259,
+    "loadPercent": 14,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  },
+  {
+    "id": "cr-sjo-01",
+    "country": "Costa Rica",
+    "countryCode": "CR",
+    "stateOrCity": "San Jose",
+    "host": "cr-sjo-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 229,
+    "loadPercent": 17,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": true,
+    "liveExitRelays": 2
+  },
+  {
+    "id": "pa-pty-01",
+    "country": "Panama",
+    "countryCode": "PA",
+    "stateOrCity": "Panama City",
+    "host": "pa-pty-01.psdtechnologies.internal",
+    "port": 51820,
+    "latencyMs": 231,
+    "loadPercent": 18,
+    "protocols": [
+      "WIREGUARD",
+      "AMNEZIA_WG",
+      "OPENVPN",
+      "SING_BOX"
+    ],
+    "recommended": false,
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
+  }
+]

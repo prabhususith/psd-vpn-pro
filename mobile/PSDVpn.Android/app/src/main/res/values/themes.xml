@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PSDVpnPro" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/psd_primary</item>
+        <item name="colorOnPrimary">@color/psd_on_primary</item>
+        <item name="colorPrimaryContainer">@color/psd_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/psd_on_primary_container</item>
+        <item name="colorSecondary">@color/psd_secondary</item>
+        <item name="colorOnSecondary">@color/psd_on_secondary</item>
+        <item name="android:windowBackground">@color/psd_surface</item>
+        <item name="android:statusBarColor">@color/psd_primary</item>
+    </style>
+</resources>
