@@ -18,4 +18,5 @@ TestResults/
 dist/*.exe
 dist/*.zip
 dist/runtimes/
+dist/Software Installer/
 runtimes/

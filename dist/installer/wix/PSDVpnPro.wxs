@@ -1,0 +1,96 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="PSD VPN Pro"
+           Manufacturer="Prabhu Kannan (PSD Technologies)"
+           Version="2.0.0.0"
+           UpgradeCode="8A7F4C21-6E3B-4B9E-9D1A-5E3F8B2C1D90"
+           Scope="perMachine"
+           InstallerVersion="500">
+    <SummaryInformation Description="PSD VPN Pro v2.0.0 Installer (Prabhu Kannan / PSD Technologies)"
+                        Manufacturer="Prabhu Kannan (PSD Technologies)" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of PSD VPN Pro is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Property Id="ARPCONTACT" Value="prabhukannanmail@gmail.com" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/prabhususith/psd-vpn-pro" />
+
+    <Feature Id="ProductFeature" Title="PSD VPN Pro" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="ApplicationShortcuts" />
+    </Feature>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="ManufacturerFolder" Name="PSD Technologies">
+        <Directory Id="INSTALLFOLDER" Name="PSD VPN Pro">
+          <Directory Id="SharedFolder" Name="shared">
+            <Directory Id="SharedServersFolder" Name="servers" />
+            <Directory Id="SharedBlocklistsFolder" Name="blocklists" />
+            <Directory Id="SharedThemesFolder" Name="themes" />
+          </Directory>
+          <Directory Id="RuntimesFolder" Name="runtimes">
+            <Directory Id="RuntimesWinX64Folder" Name="win-x64">
+              <Directory Id="TorDataFolder" Name="tor-data" />
+            </Directory>
+          </Directory>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="PSD VPN Pro" />
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder" />
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="AppFiles">
+      <Component Id="MainExecutable" Directory="INSTALLFOLDER" Guid="B4A1D2C3-1122-4455-8899-AABBCCDDEE01">
+        <File Id="PSDVpnProExe" Name="PSDVpnPro.exe" Source="$(var.DistDir)\PSDVpnPro-Latest.exe" KeyPath="yes" />
+      </Component>
+      <Component Id="RootDocs" Directory="INSTALLFOLDER" Guid="B4A1D2C3-1122-4455-8899-AABBCCDDEE02">
+        <File Id="LicenseFile" Name="LICENSE" Source="$(var.RepoDir)\LICENSE" KeyPath="yes" />
+        <File Id="ReadmeFile" Name="README.md" Source="$(var.RepoDir)\README.md" />
+      </Component>
+
+      <Component Id="SharedServers" Directory="SharedServersFolder" Guid="B4A1D2C3-1122-4455-8899-AABBCCDDEE03">
+        <File Id="LocationsJson" Name="locations.index.json" Source="$(var.RepoDir)\shared\servers\locations.index.json" KeyPath="yes" />
+      </Component>
+      <Component Id="SharedBlocklists" Directory="SharedBlocklistsFolder" Guid="B4A1D2C3-1122-4455-8899-AABBCCDDEE04">
+        <File Id="BlockIndexJson" Name="blocklist.index.json" Source="$(var.RepoDir)\shared\blocklists\blocklist.index.json" KeyPath="yes" />
+        <File Id="BlockAdsJson" Name="ads.json" Source="$(var.RepoDir)\shared\blocklists\ads.json" />
+        <File Id="BlockTrackersJson" Name="trackers.json" Source="$(var.RepoDir)\shared\blocklists\trackers.json" />
+        <File Id="BlockMalwareJson" Name="malware.json" Source="$(var.RepoDir)\shared\blocklists\malware.json" />
+        <File Id="BlockPhishingJson" Name="phishing.json" Source="$(var.RepoDir)\shared\blocklists\phishing.json" />
+      </Component>
+      <Component Id="SharedThemes" Directory="SharedThemesFolder" Guid="B4A1D2C3-1122-4455-8899-AABBCCDDEE05">
+        <File Id="ThemesJson" Name="themes.index.json" Source="$(var.RepoDir)\shared\themes\themes.index.json" KeyPath="yes" />
+      </Component>
+
+      <Component Id="RuntimeBinaries" Directory="RuntimesWinX64Folder" Guid="B4A1D2C3-1122-4455-8899-AABBCCDDEE06">
+        <File Id="TorExe" Name="tor.exe" Source="$(var.RepoDir)\runtimes\win-x64\tor.exe" KeyPath="yes" />
+        <File Id="SingBoxExe" Name="sing-box.exe" Source="$(var.RepoDir)\runtimes\win-x64\sing-box.exe" />
+        <File Id="WintunDll" Name="wintun.dll" Source="$(var.RepoDir)\runtimes\win-x64\wintun.dll" />
+      </Component>
+      <Component Id="RuntimeTorData" Directory="TorDataFolder" Guid="B4A1D2C3-1122-4455-8899-AABBCCDDEE07">
+        <File Id="TorGeoIp" Name="geoip" Source="$(var.RepoDir)\runtimes\win-x64\tor-data\geoip" KeyPath="yes" />
+        <File Id="TorGeoIp6" Name="geoip6" Source="$(var.RepoDir)\runtimes\win-x64\tor-data\geoip6" />
+        <File Id="TorrcDefaults" Name="torrc-defaults" Source="$(var.RepoDir)\runtimes\win-x64\tor-data\torrc-defaults" />
+      </Component>
+    </ComponentGroup>
+
+    <Component Id="ApplicationShortcuts" Directory="ApplicationProgramsFolder" Guid="B4A1D2C3-1122-4455-8899-AABBCCDDEE08">
+      <Shortcut Id="StartMenuShortcut"
+                Name="PSD VPN Pro"
+                Description="Zero-Log Multi-Protocol Privacy &amp; Security Suite"
+                Target="[INSTALLFOLDER]PSDVpnPro.exe"
+                WorkingDirectory="INSTALLFOLDER" />
+      <Shortcut Id="DesktopShortcut"
+                Directory="DesktopFolder"
+                Name="PSD VPN Pro"
+                Description="Zero-Log Multi-Protocol Privacy &amp; Security Suite"
+                Target="[INSTALLFOLDER]PSDVpnPro.exe"
+                WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="RemoveProgramsFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\PSD Technologies\PSDVpnPro" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Fragment>
+</Wix>

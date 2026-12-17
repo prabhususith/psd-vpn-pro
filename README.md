@@ -17,6 +17,8 @@
 
 | Platform | Package | Architecture / Requirements | Direct Download |
 | :--- | :--- | :--- | :--- |
+| **Windows Setup EXE (Installer)** | `PSDVpnPro-Setup-2.0.0-x64.exe` | Windows 10/11 x64 Wizard Installer (includes Start Menu/Desktop shortcuts + Tor + Sing-box + Wintun) | [Download Setup EXE](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.0.0/PSDVpnPro-Setup-2.0.0-x64.exe) |
+| **Windows MSI (Enterprise)** | `PSDVpnPro-Setup-2.0.0-x64.msi` | Windows 10/11 x64 MSI Package (silent/GPO deployment ready) | [Download MSI](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.0.0/PSDVpnPro-Setup-2.0.0-x64.msi) |
 | **Windows Portable (Recommended)** | `PSDVpnPro-Portable-win-x64.zip` | Windows 10/11 x64, includes `doLocalConf.xml` + `tor.exe` + `sing-box.exe` + `wintun.dll` | [Download ZIP](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.0.0/PSDVpnPro-Portable-win-x64.zip) |
 | **Windows Standalone EXE** | `PSDVpnPro.exe` | Windows 10/11 x64 (`0x8664` PE, single-file self-contained) | [Download EXE](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.0.0/PSDVpnPro.exe) |
 | **Windows ARM64 Portable** | `PSDVpnPro-Portable-win-arm64.zip` | Windows 11 ARM64 (`0xAA64` PE) | [Download ARM64 ZIP](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.0.0/PSDVpnPro-Portable-win-arm64.zip) |
