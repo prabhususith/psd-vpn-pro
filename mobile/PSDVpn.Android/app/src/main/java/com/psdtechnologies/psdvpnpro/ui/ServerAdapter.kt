@@ -13,7 +13,9 @@ import com.psdtechnologies.psdvpnpro.databinding.ItemServerBinding
 
 class ServerAdapter(
     private var selectedServerId: String,
-    private val onServerSelected: (ServerLocation) -> Unit
+    private var favoriteIds: Set<String> = emptySet(),
+    private val onServerSelected: (ServerLocation) -> Unit,
+    private val onFavoriteToggled: (ServerLocation) -> Unit = {}
 ) : ListAdapter<ServerLocation, ServerAdapter.ServerViewHolder>(DiffCallback) {
 
     fun setSelectedServerId(serverId: String) {
@@ -28,6 +30,11 @@ class ServerAdapter(
         }
     }
 
+    fun setFavoriteServerIds(ids: Set<String>) {
+        favoriteIds = ids.toSet()
+        notifyDataSetChanged()
+    }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ServerViewHolder {
         val binding = ItemServerBinding.inflate(
             LayoutInflater.from(parent.context),
@@ -38,23 +45,43 @@ class ServerAdapter(
     }
 
     override fun onBindViewHolder(holder: ServerViewHolder, position: Int) {
-        holder.bind(getItem(position), getItem(position).id == selectedServerId)
+        val item = getItem(position)
+        holder.bind(
+            server = item,
+            isSelected = item.id == selectedServerId,
+            isFavorite = item.id in favoriteIds
+        )
     }
 
     inner class ServerViewHolder(
         private val binding: ItemServerBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(server: ServerLocation, isSelected: Boolean) {
+        fun bind(server: ServerLocation, isSelected: Boolean, isFavorite: Boolean) {
+            val ctx = binding.root.context
             binding.tvCountryCode.text = server.countryCode
             binding.tvServerName.text = server.displayTitle()
             binding.tvServerDetails.text = "${server.latencyMs} ms | Load ${server.loadPercent}%"
+            binding.tvServerStatus.text = server.statusLabel()
+            binding.tvServerStatus.setTextColor(
+                ContextCompat.getColor(
+                    ctx,
+                    if (server.isVerifiedWorking) R.color.psd_connected else R.color.psd_on_surface_variant
+                )
+            )
             binding.tvSelectedTag.visibility = if (isSelected) View.VISIBLE else View.GONE
 
+            binding.btnFavorite.setImageResource(
+                if (isFavorite) R.drawable.ic_star_filled else R.drawable.ic_star_outline
+            )
+            binding.btnFavorite.setOnClickListener {
+                onFavoriteToggled(server)
+            }
+
             val strokeColor = if (isSelected) {
-                ContextCompat.getColor(binding.root.context, R.color.psd_primary)
+                ContextCompat.getColor(ctx, R.color.psd_primary)
             } else {
-                ContextCompat.getColor(binding.root.context, R.color.psd_surface_variant)
+                ContextCompat.getColor(ctx, R.color.psd_surface_variant)
             }
             binding.cardServer.strokeColor = strokeColor
             binding.cardServer.strokeWidth = if (isSelected) 3 else 1

@@ -51,16 +51,36 @@
                 android:text="18 ms | Load 22%"
                 android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                 android:textColor="@color/psd_on_surface_variant" />
+
+            <TextView
+                android:id="@+id/tvServerStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Working (1 exits)"
+                android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+                android:textColor="@color/psd_connected"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvSelectedTag"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
             android:text="ACTIVE"
             android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
             android:textColor="@color/psd_primary"
             android:textStyle="bold"
             android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnFavorite"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Toggle Favorite"
+            android:padding="6dp"
+            android:src="@drawable/ic_star_outline" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

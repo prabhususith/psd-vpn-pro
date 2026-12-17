@@ -16,6 +16,10 @@
     <string name="action_about">About</string>
     <string name="action_split_tunnel">Split Tunneling Apps</string>
     <string name="action_fastest">Fastest</string>
+    <string name="action_refresh_ip">Refresh IP</string>
+    <string name="action_run_leak_audit">Run Leak Audit</string>
+    <string name="action_profile_studio">Profile &amp; Keygen Studio</string>
+    <string name="action_theme_studio">Theme Studio</string>
     <string name="action_ad_block">Ad-Block</string>
     <string name="action_ad_block_on">Ad-Block: ON</string>
     <string name="action_ad_block_off">Ad-Block: OFF</string>
@@ -24,12 +28,21 @@
     <string name="status_connecting">Connecting</string>
     <string name="status_connected">Connected</string>
 
+    <string name="label_experience_mode">Experience Mode</string>
     <string name="label_protocol">Protocol</string>
     <string name="label_kill_switch">Kill Switch</string>
     <string name="label_kill_switch_desc">Block non-tunnel traffic when VPN drops</string>
+    <string name="label_ipv6_guard">IPv6 Leak Guard</string>
+    <string name="label_webrtc_guard">WebRTC Leak Guard</string>
     <string name="label_ad_block">On-Device Ad and Tracker Blocker</string>
     <string name="label_ad_block_desc">Filter known ad and malware domains locally</string>
+    <string name="label_block_ads">Block Ads</string>
+    <string name="label_block_trackers">Block Trackers</string>
+    <string name="label_block_malware">Block Malware</string>
+    <string name="label_block_phishing">Block Phishing</string>
+    <string name="label_ram_only">RAM-Only Ephemeral Mode</string>
     <string name="label_private_dns">Private DNS</string>
+    <string name="label_dns_privacy_mode">DNS Privacy Mode</string>
     <string name="label_search_servers">Search country, state, or city</string>
     <string name="label_search_apps">Search installed apps</string>
     <string name="label_split_tunnel_hint">Checked apps bypass the VPN tunnel and use direct network access.</string>

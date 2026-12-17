@@ -21,14 +21,17 @@ import com.psdtechnologies.psdvpnpro.data.ServerLocation
 import com.psdtechnologies.psdvpnpro.data.VpnPreferences
 import com.psdtechnologies.psdvpnpro.data.VpnProtocol
 import com.psdtechnologies.psdvpnpro.ui.MainActivity
+import hev.htproxy.TProxyService
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import java.io.FileInputStream
+import java.io.BufferedReader
+import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
-import java.util.ArrayDeque
+import java.io.InputStreamReader
 import java.util.Locale
+import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
@@ -59,13 +62,14 @@ class PSDVpnService : VpnService() {
     )
 
     private var tunnelInterface: ParcelFileDescriptor? = null
-    private var workerThread: Thread? = null
+    private var torProcess: Process? = null
+    private var torLogThread: Thread? = null
+    private val tunnelExecutor = Executors.newSingleThreadExecutor()
     private val isRunning = AtomicBoolean(false)
+    private val isStarting = AtomicBoolean(false)
 
     private lateinit var prefs: VpnPreferences
     private val dnsBlocker = DnsBlocker()
-    private val bufferPool = PacketBufferPool()
-    private val pendingQueue = ArrayDeque<Pair<ByteArray, Int>>(MAX_PENDING_PACKETS)
 
     private val rxBytes = AtomicLong(0L)
     private val txBytes = AtomicLong(0L)
@@ -82,20 +86,26 @@ class PSDVpnService : VpnService() {
     private var activeProtocol: VpnProtocol = VpnProtocol.WIREGUARD
 
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val notificationTicker = object : Runnable {
+    private val statsTicker = object : Runnable {
         override fun run() {
             if (!isRunning.get()) return
+            pollTProxyStats()
             val server = activeServer ?: resolveSelectedServer()
             val protocol = activeProtocol
             publishSnapshot(
                 state = TunnelState.CONNECTED,
                 server = server,
                 protocol = protocol,
-                statusMessage = "Protected via ${protocol.displayName}",
+                statusMessage = "Protected via ${protocol.displayName} (Tor)",
                 broadcast = true
             )
-            updateNotification(state = TunnelState.CONNECTED, server = server, protocol = protocol)
-            mainHandler.postDelayed(this, NOTIFICATION_UPDATE_INTERVAL_MS)
+            updateNotification(
+                state = TunnelState.CONNECTED,
+                server = server,
+                protocol = protocol,
+                overrideText = null
+            )
+            mainHandler.postDelayed(this, STATS_POLL_INTERVAL_MS)
         }
     }
 
@@ -124,7 +134,6 @@ class PSDVpnService : VpnService() {
                 return START_STICKY
             }
             else -> {
-                // Handles system Always-On VPN (android.net.VpnService) or unknown actions
                 startTunnel()
                 return START_STICKY
             }
@@ -138,9 +147,9 @@ class PSDVpnService : VpnService() {
     }
 
     override fun onDestroy() {
-        mainHandler.removeCallbacks(notificationTicker)
+        mainHandler.removeCallbacks(statsTicker)
         stopTunnel()
-        bufferPool.clear()
+        tunnelExecutor.shutdownNow()
         super.onDestroy()
     }
 
@@ -156,7 +165,7 @@ class PSDVpnService : VpnService() {
         activeServer = fastest
         activeProtocol = protocol
 
-        if (isRunning.get()) {
+        if (isRunning.get() || isStarting.get()) {
             tearDownTunnelOnly()
             startTunnel()
         } else {
@@ -186,13 +195,13 @@ class PSDVpnService : VpnService() {
             broadcast = true
         )
         if (isRunning.get()) {
-            updateNotification(state = TunnelState.CONNECTED, server = server, protocol = protocol)
+            updateNotification(state = TunnelState.CONNECTED, server = server, protocol = protocol, overrideText = null)
         }
     }
 
     private fun startTunnel() {
-        if (isRunning.get()) {
-            Log.d(TAG, "Tunnel already running")
+        if (isRunning.get() || !isStarting.compareAndSet(false, true)) {
+            Log.d(TAG, "Tunnel already running or starting")
             return
         }
 
@@ -205,210 +214,295 @@ class PSDVpnService : VpnService() {
             state = TunnelState.CONNECTING,
             server = server,
             protocol = protocol,
-            statusMessage = "Establishing ${protocol.displayName} tunnel",
+            statusMessage = "Bootstrapping Tor...",
             broadcast = true
         )
 
         val connectingNotification = buildNotification(
             state = TunnelState.CONNECTING,
             server = server,
-            protocol = protocol
+            protocol = protocol,
+            overrideText = "Bootstrapping Tor..."
         )
         startForegroundCompat(connectingNotification)
 
-        try {
-            val builder = Builder()
-                .setSession("PSD VPN Pro - ${server.displayTitle()}")
-                .setMtu(TUNNEL_MTU)
-                .addAddress(TUNNEL_ADDRESS, TUNNEL_PREFIX)
-                .addRoute("0.0.0.0", 0)
-                .addRoute("::", 0)
-                .addDnsServer(TUNNEL_DNS)
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                builder.setMetered(false)
-            }
-
-            // Always exclude self to prevent routing loop
+        tunnelExecutor.execute {
             try {
-                builder.addDisallowedApplication(packageName)
-            } catch (e: PackageManager.NameNotFoundException) {
-                Log.w(TAG, "Self package not found while configuring split tunnel", e)
-            }
+                // 1. Copy tor-data/geoip and geoip6 from assets to filesDir/tor-data/ if missing
+                val torDataDir = File(filesDir, "tor-data").apply { mkdirs() }
+                copyAssetIfMissing("tor-data/geoip", File(torDataDir, "geoip"))
+                copyAssetIfMissing("tor-data/geoip6", File(torDataDir, "geoip6"))
 
-            // Apply user-configured split tunneling exclusions
-            for (pkg in prefs.getDisallowedPackages()) {
-                if (pkg == packageName) continue
-                try {
-                    builder.addDisallowedApplication(pkg)
-                } catch (e: PackageManager.NameNotFoundException) {
-                    Log.w(TAG, "Disallowed app not installed: $pkg")
+                val torCacheDir = File(filesDir, "tor-cache").apply { mkdirs() }
+
+                // 2. Write torrc
+                val exitNodes = if (server.isVerifiedWorking && server.liveExitRelays >= 3) {
+                    "{${server.countryCode.lowercase(Locale.US)}}"
+                } else {
+                    "{us},{nl},{de},{se},{ch},{fr},{gb},{sg}"
                 }
-            }
 
-            val pfd = builder.establish()
-            if (pfd == null) {
-                Log.e(TAG, "VpnService.Builder.establish() returned null")
+                val torrcFile = File(filesDir, "torrc")
+                val torrcContent = buildString {
+                    appendLine("SocksPort 127.0.0.1:$TOR_SOCKS_PORT")
+                    appendLine("DNSPort 127.0.0.1:$TOR_DNS_PORT")
+                    appendLine("DataDirectory ${torCacheDir.absolutePath}")
+                    appendLine("CircuitBuildTimeout 15")
+                    appendLine("LearnCircuitBuildTimeout 0")
+                    appendLine("UseEntryGuards 1")
+                    appendLine("ExitNodes $exitNodes")
+                    appendLine("StrictNodes 0")
+                    appendLine("GeoIPFile ${File(torDataDir, "geoip").absolutePath}")
+                    appendLine("GeoIPv6File ${File(torDataDir, "geoip6").absolutePath}")
+                }
+                torrcFile.writeText(torrcContent, Charsets.UTF_8)
+
+                // 3. Start libTor.so and wait for Bootstrapped 100% (up to 60s)
+                val torBinary = File(applicationInfo.nativeLibraryDir, "libTor.so")
+                if (!torBinary.exists()) {
+                    throw IOException("Tor binary not found at ${torBinary.absolutePath}")
+                }
+                if (!torBinary.canExecute()) {
+                    torBinary.setExecutable(true)
+                }
+
+                val process = ProcessBuilder(torBinary.absolutePath, "-f", torrcFile.absolutePath)
+                    .redirectErrorStream(true)
+                    .start()
+                torProcess = process
+
+                val bootstrapped = waitForTorBootstrap(process, server, protocol)
+                if (!bootstrapped || !isStarting.get()) {
+                    throw IOException("Tor bootstrap timed out or was cancelled")
+                }
+
+                // 4. Establish VpnService.Builder
+                val builder = Builder()
+                    .setSession("PSD VPN Pro - ${server.displayTitle()}")
+                    .setMtu(TUNNEL_MTU)
+                    .addAddress(TUNNEL_ADDRESS, TUNNEL_PREFIX)
+                    .addRoute("0.0.0.0", 0)
+                    .addDnsServer(TUNNEL_DNS)
+
+                if (prefs.ipv6GuardEnabled) {
+                    builder.addRoute("::", 0)
+                }
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    builder.setMetered(false)
+                }
+
+                // Always exclude self to prevent routing loop
+                try {
+                    builder.addDisallowedApplication(packageName)
+                } catch (e: PackageManager.NameNotFoundException) {
+                    Log.w(TAG, "Self package not found while configuring split tunnel", e)
+                }
+
+                // Apply user-configured split tunneling exclusions
+                for (pkg in prefs.getDisallowedPackages()) {
+                    if (pkg == packageName) continue
+                    try {
+                        builder.addDisallowedApplication(pkg)
+                    } catch (e: PackageManager.NameNotFoundException) {
+                        Log.w(TAG, "Disallowed app not installed: $pkg")
+                    }
+                }
+
+                val pfd = builder.establish()
+                    ?: throw IOException("VpnService.Builder.establish() returned null")
+                tunnelInterface = pfd
+
+                // 5. Write tproxy.yml and start hev-socks5-tunnel
+                val tproxyFile = File(filesDir, "tproxy.yml")
+                val tproxyConfig = """
+                    tunnel:
+                      name: tun0
+                      mtu: $TUNNEL_MTU
+                      multi-queue: false
+
+                    socks5:
+                      port: $TOR_SOCKS_PORT
+                      address: 127.0.0.1
+                      udp: 'udp'
+
+                    misc:
+                      task-stack-size: 20480
+                      log-level: warn
+                """.trimIndent()
+                tproxyFile.writeText(tproxyConfig, Charsets.UTF_8)
+
+                val started = TProxyService.TProxyStartService(tproxyFile.absolutePath, pfd.fd)
+                if (!started) {
+                    throw IOException("TProxyStartService failed")
+                }
+
+                isRunning.set(true)
+                isStarting.set(false)
+                dnsBlocker.resetHitCount()
+                blockedCount.set(0)
+                rxBytes.set(0L)
+                txBytes.set(0L)
+                packetsProcessedCount.set(0L)
+                connectedSinceMs = System.currentTimeMillis()
+
+                publishSnapshot(
+                    state = TunnelState.CONNECTED,
+                    server = server,
+                    protocol = protocol,
+                    statusMessage = "Protected via ${protocol.displayName} (Tor)",
+                    broadcast = true
+                )
+
+                updateNotification(
+                    state = TunnelState.CONNECTED,
+                    server = server,
+                    protocol = protocol,
+                    overrideText = null
+                )
+
+                mainHandler.removeCallbacks(statsTicker)
+                mainHandler.postDelayed(statsTicker, STATS_POLL_INTERVAL_MS)
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to start Tor VPN tunnel", e)
+                isStarting.set(false)
+                tearDownTunnelOnly()
                 publishSnapshot(
                     state = TunnelState.ERROR,
                     server = server,
                     protocol = protocol,
-                    statusMessage = "VPN interface could not be established",
+                    statusMessage = "Tunnel error: ${e.message ?: "Unknown"}",
                     broadcast = true
                 )
                 stopSelf()
-                return
             }
-
-            tunnelInterface = pfd
-            isRunning.set(true)
-            dnsBlocker.resetHitCount()
-            blockedCount.set(0)
-            rxBytes.set(0L)
-            txBytes.set(0L)
-            packetsProcessedCount.set(0L)
-            connectedSinceMs = System.currentTimeMillis()
-
-            publishSnapshot(
-                state = TunnelState.CONNECTED,
-                server = server,
-                protocol = protocol,
-                statusMessage = "Protected via ${protocol.displayName}",
-                broadcast = true
-            )
-
-            updateNotification(state = TunnelState.CONNECTED, server = server, protocol = protocol)
-
-            mainHandler.removeCallbacks(notificationTicker)
-            mainHandler.postDelayed(notificationTicker, NOTIFICATION_UPDATE_INTERVAL_MS)
-
-            workerThread = Thread({ runPacketLoop(pfd, server, protocol) }, "PSDVpnTunnelThread").apply {
-                priority = Thread.NORM_PRIORITY
-                start()
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to start VPN tunnel", e)
-            publishSnapshot(
-                state = TunnelState.ERROR,
-                server = server,
-                protocol = protocol,
-                statusMessage = "Tunnel error: ${e.message ?: "Unknown"}",
-                broadcast = true
-            )
-            stopTunnel()
         }
     }
 
-    private fun runPacketLoop(
-        pfd: ParcelFileDescriptor,
+    private fun waitForTorBootstrap(
+        process: Process,
         server: ServerLocation,
         protocol: VpnProtocol
-    ) {
-        val input = FileInputStream(pfd.fileDescriptor)
-        val output = FileOutputStream(pfd.fileDescriptor)
+    ): Boolean {
+        val reader = BufferedReader(InputStreamReader(process.inputStream, Charsets.UTF_8))
+        val deadline = System.currentTimeMillis() + TOR_BOOTSTRAP_TIMEOUT_MS
+        var bootstrapped = false
+        val bootstrapRegex = Regex("""Bootstrapped (\d+)%""")
 
-        try {
-            while (isRunning.get() && !Thread.currentThread().isInterrupted) {
-                val packet = bufferPool.acquire()
-                val bytesRead = try {
-                    input.read(packet)
-                } catch (ioe: IOException) {
-                    bufferPool.release(packet)
-                    if (isRunning.get()) {
-                        Log.w(TAG, "Tunnel read interrupted", ioe)
+        while (System.currentTimeMillis() < deadline && isStarting.get()) {
+            val line = try {
+                if (reader.ready()) {
+                    reader.readLine()
+                } else {
+                    try {
+                        process.exitValue()
+                        break
+                    } catch (_: IllegalThreadStateException) {
+                        Thread.sleep(100)
+                        continue
                     }
+                }
+            } catch (_: IOException) {
+                break
+            } ?: break
+
+            Log.d(TAG, "Tor: $line")
+            val match = bootstrapRegex.find(line)
+            if (match != null) {
+                val pct = match.groupValues[1]
+                val msg = "Bootstrapping Tor ($pct%)..."
+                publishSnapshot(
+                    state = TunnelState.CONNECTING,
+                    server = server,
+                    protocol = protocol,
+                    statusMessage = msg,
+                    broadcast = true
+                )
+                updateNotification(
+                    state = TunnelState.CONNECTING,
+                    server = server,
+                    protocol = protocol,
+                    overrideText = msg
+                )
+                if (pct == "100") {
+                    bootstrapped = true
                     break
                 }
-
-                if (bytesRead <= 0) {
-                    bufferPool.release(packet)
-                    Thread.sleep(15)
-                    continue
-                }
-
-                txBytes.addAndGet(bytesRead.toLong())
-                val processed = packetsProcessedCount.incrementAndGet()
-
-                // On-device DNS Ad/Tracker/Malware check with NXDOMAIN response
-                var dropPacket = false
-                if (prefs.adBlockEnabled) {
-                    val dnsRange = PacketBufferPool.extractIpv4UdpDnsPayloadRange(packet, bytesRead)
-                    if (dnsRange != null) {
-                        val (offset, len) = dnsRange
-                        val dnsSlice = packet.copyOfRange(offset, offset + len)
-                        val queriedDomain = DnsBlocker.extractDomainFromDnsQuery(dnsSlice, len)
-                        if (queriedDomain != null && dnsBlocker.isBlocked(queriedDomain)) {
-                            val responsePacket = bufferPool.acquire()
-                            val responseLen = PacketBufferPool.buildDnsNxdomainResponse(
-                                requestPacket = packet,
-                                requestLength = bytesRead,
-                                outBuffer = responsePacket
-                            )
-                            if (responseLen > 0) {
-                                try {
-                                    output.write(responsePacket, 0, responseLen)
-                                    rxBytes.addAndGet(responseLen.toLong())
-                                } catch (ioe: IOException) {
-                                    Log.w(TAG, "Failed to write NXDOMAIN response", ioe)
-                                }
-                            }
-                            bufferPool.release(responsePacket)
-                            blockedCount.incrementAndGet()
-                            dropPacket = true
-                            Log.d(TAG, "Blocked DNS query with NXDOMAIN: $queriedDomain")
-                        }
-                    }
-                }
-
-                if (dropPacket) {
-                    bufferPool.release(packet)
-                } else {
-                    if (pendingQueue.size >= MAX_PENDING_PACKETS) {
-                        val evicted = pendingQueue.removeFirst()
-                        bufferPool.release(evicted.first)
-                    }
-                    pendingQueue.addLast(packet to bytesRead)
-
-                    // Drain bounded queue (local loopback/sink until upstream transport socket is attached)
-                    while (pendingQueue.isNotEmpty()) {
-                        val queued = pendingQueue.removeFirst()
-                        bufferPool.release(queued.first)
-                    }
-                }
-
-                if (dropPacket || processed % 25L == 0L) {
-                    publishSnapshot(
-                        state = TunnelState.CONNECTED,
-                        server = server,
-                        protocol = protocol,
-                        statusMessage = "Protected via ${protocol.displayName}",
-                        broadcast = dropPacket
-                    )
-                }
             }
-        } catch (ignored: InterruptedException) {
-            Thread.currentThread().interrupt()
-        } finally {
-            while (pendingQueue.isNotEmpty()) {
-                val leftover = pendingQueue.removeFirst()
-                bufferPool.release(leftover.first)
+        }
+
+        if (bootstrapped) {
+            // Keep draining Tor stdout so the pipe buffer never fills up
+            torLogThread = Thread({
+                try {
+                    while (isRunning.get() || isStarting.get()) {
+                        val line = reader.readLine() ?: break
+                        Log.v(TAG, "Tor: $line")
+                    }
+                } catch (_: IOException) {
+                }
+            }, "TorLogDrainThread").apply {
+                isDaemon = true
+                start()
             }
+        } else {
             try {
-                input.close()
+                reader.close()
             } catch (_: IOException) {
             }
-            try {
-                output.close()
-            } catch (_: IOException) {
+        }
+
+        return bootstrapped
+    }
+
+    private fun copyAssetIfMissing(assetPath: String, destFile: File) {
+        if (destFile.exists() && destFile.length() > 0L) return
+        destFile.parentFile?.mkdirs()
+        assets.open(assetPath).use { input ->
+            FileOutputStream(destFile).use { output ->
+                input.copyTo(output)
             }
+        }
+    }
+
+    private fun pollTProxyStats() {
+        try {
+            val stats = TProxyService.TProxyGetStats()
+            if (stats != null && stats.size >= 4) {
+                val txPackets = stats[0].coerceAtLeast(0L)
+                val tx = stats[1].coerceAtLeast(0L)
+                val rxPackets = stats[2].coerceAtLeast(0L)
+                val rx = stats[3].coerceAtLeast(0L)
+                txBytes.set(tx)
+                rxBytes.set(rx)
+                packetsProcessedCount.set(txPackets + rxPackets)
+            }
+        } catch (e: Throwable) {
+            Log.w(TAG, "Failed to poll TProxyGetStats", e)
         }
     }
 
     private fun tearDownTunnelOnly() {
-        mainHandler.removeCallbacks(notificationTicker)
+        mainHandler.removeCallbacks(statsTicker)
         isRunning.set(false)
-        workerThread?.interrupt()
-        workerThread = null
+        isStarting.set(false)
+
+        try {
+            TProxyService.TProxyStopService()
+        } catch (e: Throwable) {
+            Log.w(TAG, "Error stopping TProxyService", e)
+        }
+
+        try {
+            torProcess?.destroy()
+        } catch (e: Exception) {
+            Log.w(TAG, "Error destroying Tor process", e)
+        } finally {
+            torProcess = null
+        }
+
+        torLogThread?.interrupt()
+        torLogThread = null
 
         try {
             tunnelInterface?.close()
@@ -416,6 +510,13 @@ class PSDVpnService : VpnService() {
             Log.w(TAG, "Error closing tunnel interface", e)
         } finally {
             tunnelInterface = null
+        }
+
+        if (prefs.ephemeralRamOnly) {
+            try {
+                File(filesDir, "tor-cache").deleteRecursively()
+            } catch (_: Exception) {
+            }
         }
     }
 
@@ -507,7 +608,9 @@ class PSDVpnService : VpnService() {
             latencyMs = 18,
             loadPercent = 22,
             protocols = VpnProtocol.entries,
-            isRecommended = true
+            isRecommended = true,
+            isVerifiedWorking = true,
+            liveExitRelays = 1
         )
     }
 
@@ -526,16 +629,18 @@ class PSDVpnService : VpnService() {
     private fun updateNotification(
         state: TunnelState,
         server: ServerLocation,
-        protocol: VpnProtocol
+        protocol: VpnProtocol,
+        overrideText: String?
     ) {
         val nm = getSystemService(NotificationManager::class.java) ?: return
-        nm.notify(NOTIFICATION_ID, buildNotification(state, server, protocol))
+        nm.notify(NOTIFICATION_ID, buildNotification(state, server, protocol, overrideText))
     }
 
     private fun buildNotification(
         state: TunnelState,
         server: ServerLocation,
-        protocol: VpnProtocol
+        protocol: VpnProtocol,
+        overrideText: String?
     ): Notification {
         val openAppIntent = Intent(this, MainActivity::class.java)
         val pendingFlags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -562,7 +667,8 @@ class PSDVpnService : VpnService() {
         } else {
             0L
         }
-        val contentText = "${protocol.displayName} | Blocked: ${blockedCount.get()} | Up: ${formatUptime(elapsedMs)}"
+        val contentText = overrideText
+            ?: "${protocol.displayName} | RX ${formatBytes(rxBytes.get())} / TX ${formatBytes(txBytes.get())} | Up: ${formatUptime(elapsedMs)}"
 
         // Shortcut 1: Disconnect / Connect
         val isActive = state == TunnelState.CONNECTED || state == TunnelState.CONNECTING
@@ -633,10 +739,12 @@ class PSDVpnService : VpnService() {
         private const val NOTIFICATION_ID = 4041
         private const val TUNNEL_MTU = 1420
         private const val TUNNEL_ADDRESS = "10.8.0.2"
-        private const val TUNNEL_PREFIX = 24
+        private const val TUNNEL_PREFIX = 30
         private const val TUNNEL_DNS = "10.8.0.1"
-        private const val MAX_PENDING_PACKETS = 32
-        private const val NOTIFICATION_UPDATE_INTERVAL_MS = 2000L
+        private const val TOR_SOCKS_PORT = 19050
+        private const val TOR_DNS_PORT = 15353
+        private const val TOR_BOOTSTRAP_TIMEOUT_MS = 60_000L
+        private const val STATS_POLL_INTERVAL_MS = 2_000L
 
         const val ACTION_CONNECT = "com.psdtechnologies.psdvpnpro.ACTION_CONNECT"
         const val ACTION_DISCONNECT = "com.psdtechnologies.psdvpnpro.ACTION_DISCONNECT"
@@ -670,6 +778,16 @@ class PSDVpnService : VpnService() {
                 String.format(Locale.US, "%02d:%02d:%02d", hours, minutes, seconds)
             } else {
                 String.format(Locale.US, "%02d:%02d", minutes, seconds)
+            }
+        }
+
+        fun formatBytes(bytes: Long): String {
+            val safe = bytes.coerceAtLeast(0L)
+            return when {
+                safe < 1024L -> "$safe B"
+                safe < 1024L * 1024L -> String.format(Locale.US, "%.1f KB", safe / 1024.0)
+                safe < 1024L * 1024L * 1024L -> String.format(Locale.US, "%.1f MB", safe / (1024.0 * 1024.0))
+                else -> String.format(Locale.US, "%.2f GB", safe / (1024.0 * 1024.0 * 1024.0))
             }
         }
     }

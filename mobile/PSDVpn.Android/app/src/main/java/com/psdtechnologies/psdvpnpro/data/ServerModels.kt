@@ -27,11 +27,19 @@ data class ServerLocation(
     val latencyMs: Int,
     val loadPercent: Int,
     val protocols: List<VpnProtocol>,
-    val isRecommended: Boolean = false
+    val isRecommended: Boolean = false,
+    val isVerifiedWorking: Boolean = false,
+    val liveExitRelays: Int = 0
 ) {
     fun displayTitle(): String = if (stateOrCity.isBlank()) {
         country
     } else {
         "$country - $stateOrCity"
+    }
+
+    fun statusLabel(): String = if (isVerifiedWorking) {
+        "Working ($liveExitRelays exits)"
+    } else {
+        "Standby"
     }
 }

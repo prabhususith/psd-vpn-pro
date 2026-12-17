@@ -19,19 +19,42 @@ class ServerDirectory(private val servers: List<ServerLocation>) {
         } else {
             servers.filter { protocol in it.protocols }
         }
-        return candidates.minByOrNull { it.latencyMs }
+        val working = candidates.filter { it.isVerifiedWorking }
+        val pool = if (working.isNotEmpty()) working else candidates
+        return pool.minByOrNull { it.latencyMs }
+    }
+
+    fun countries(): List<String> {
+        return servers.asSequence()
+            .map { it.country }
+            .distinct()
+            .sorted()
+            .toList()
     }
 
     fun filter(
         query: String = "",
         protocol: VpnProtocol? = null,
-        maxLatencyMs: Int? = null
+        maxLatencyMs: Int? = null,
+        workingOnly: Boolean = false,
+        favoritesOnly: Boolean = false,
+        favoriteIds: Set<String> = emptySet(),
+        countryFilter: String? = null
     ): List<ServerLocation> {
         val normalizedQuery = query.trim().lowercase()
+        val normalizedCountry = countryFilter?.trim().orEmpty()
         return servers.asSequence()
             .filter { server ->
                 if (protocol != null && protocol !in server.protocols) return@filter false
                 if (maxLatencyMs != null && server.latencyMs > maxLatencyMs) return@filter false
+                if (workingOnly && !server.isVerifiedWorking) return@filter false
+                if (favoritesOnly && server.id !in favoriteIds) return@filter false
+                if (normalizedCountry.isNotEmpty() &&
+                    !normalizedCountry.equals("All Regions", ignoreCase = true) &&
+                    !server.country.equals(normalizedCountry, ignoreCase = true)
+                ) {
+                    return@filter false
+                }
                 if (normalizedQuery.isNotEmpty()) {
                     val matchesCountry = server.country.lowercase().contains(normalizedQuery)
                     val matchesState = server.stateOrCity.lowercase().contains(normalizedQuery)
@@ -40,7 +63,11 @@ class ServerDirectory(private val servers: List<ServerLocation>) {
                 }
                 true
             }
-            .sortedWith(compareBy<ServerLocation> { it.latencyMs }.thenBy { it.country })
+            .sortedWith(
+                compareByDescending<ServerLocation> { it.isVerifiedWorking }
+                    .thenBy { it.latencyMs }
+                    .thenBy { it.country }
+            )
             .toList()
     }
 
@@ -81,7 +108,9 @@ class ServerDirectory(private val servers: List<ServerLocation>) {
                         latencyMs = obj.optInt("latencyMs", 100),
                         loadPercent = obj.optInt("loadPercent", 25),
                         protocols = protocols,
-                        isRecommended = obj.optBoolean("recommended", false)
+                        isRecommended = obj.optBoolean("recommended", false),
+                        isVerifiedWorking = obj.optBoolean("isVerifiedWorking", false),
+                        liveExitRelays = obj.optInt("liveExitRelays", 0)
                     )
                 )
             }

@@ -1260,7 +1260,7 @@ public sealed class MainViewModel : ObservableObject
         if (state == TunnelState.Connected)
         {
             _sessionConnectedAt ??= DateTimeOffset.UtcNow;
-            _ = RefreshPublicIpAsync();
+            _ = Task.Delay(2000).ContinueWith(_ => RefreshPublicIpAsync(), TaskScheduler.Default);
         }
         else if (state is TunnelState.Disconnected or TunnelState.Error or TunnelState.KillSwitchEngaged)
         {

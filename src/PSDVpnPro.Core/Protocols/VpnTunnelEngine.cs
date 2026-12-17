@@ -461,12 +461,22 @@ public sealed class VpnTunnelEngine : IVpnTunnelEngine, IDisposable
         torrcBuilder.AppendLine("SocksPort 127.0.0.1:19050");
         torrcBuilder.AppendLine("DNSPort 127.0.0.1:15353");
         torrcBuilder.AppendLine($"DataDirectory {torDataSession}");
+        torrcBuilder.AppendLine("CircuitBuildTimeout 15");
+        torrcBuilder.AppendLine("LearnCircuitBuildTimeout 0");
+        torrcBuilder.AppendLine("UseEntryGuards 1");
 
-        if (!string.IsNullOrWhiteSpace(server.CountryCode) &&
-            server.CountryCode.Length == 2 &&
-            !string.Equals(server.CountryCode, "XX", StringComparison.OrdinalIgnoreCase))
+        if (server.IsVerifiedWorking &&
+            server.LiveExitRelays >= 3 &&
+            !string.IsNullOrWhiteSpace(server.CountryCode) &&
+            server.CountryCode.Length == 2)
         {
             torrcBuilder.AppendLine($"ExitNodes {{{server.CountryCode.ToLowerInvariant()}}}");
+            torrcBuilder.AppendLine("StrictNodes 0");
+        }
+        else
+        {
+            // High-availability multi-country exit pool for standby/low-relay regions
+            torrcBuilder.AppendLine("ExitNodes {us},{nl},{de},{se},{ch},{fr},{gb},{sg}");
             torrcBuilder.AppendLine("StrictNodes 0");
         }
 

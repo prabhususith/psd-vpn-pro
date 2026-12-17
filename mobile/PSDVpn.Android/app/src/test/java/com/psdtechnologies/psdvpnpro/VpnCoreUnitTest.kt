@@ -68,6 +68,18 @@ class VpnCoreUnitTest {
 
         val fastest = directory.fastest(VpnProtocol.AMNEZIA_WG)
         assertNotNull(fastest)
+        assertTrue(fastest!!.isVerifiedWorking)
+
+        val workingOnly = directory.filter(workingOnly = true)
+        assertTrue(workingOnly.isNotEmpty())
+        assertTrue(workingOnly.all { it.isVerifiedWorking })
+
+        val favOnly = directory.filter(
+            favoritesOnly = true,
+            favoriteIds = setOf("in-chennai-01")
+        )
+        assertEquals(1, favOnly.size)
+        assertEquals("in-chennai-01", favOnly.first().id)
     }
 
     @Test
@@ -143,6 +155,22 @@ class VpnCoreUnitTest {
         assertTrue(prefs.getDisallowedPackages().contains("com.android.chrome"))
         assertFalse(prefs.toggleDisallowedPackage("com.android.chrome"))
         assertFalse(prefs.getDisallowedPackages().contains("com.android.chrome"))
+
+        // PC parity preferences
+        assertEquals(VpnPreferences.MODE_RECOMMENDED, prefs.experienceMode)
+        prefs.experienceMode = VpnPreferences.MODE_ADVANCED
+        assertEquals(VpnPreferences.MODE_ADVANCED, prefs.experienceMode)
+
+        prefs.themePreset = VpnPreferences.THEME_NORDIC
+        assertEquals(VpnPreferences.THEME_NORDIC, prefs.themePreset)
+
+        prefs.dnsPrivacyMode = VpnPreferences.DNS_MODE_DOT
+        assertEquals(VpnPreferences.DNS_MODE_DOT, prefs.dnsPrivacyMode)
+
+        assertTrue(prefs.toggleFavoriteServer("in-chennai-01"))
+        assertTrue(prefs.getFavoriteServerIds().contains("in-chennai-01"))
+        assertFalse(prefs.toggleFavoriteServer("in-chennai-01"))
+        assertFalse(prefs.getFavoriteServerIds().contains("in-chennai-01"))
     }
 
     @Test
@@ -240,6 +268,8 @@ class VpnCoreUnitTest {
         assertEquals("00:00", PSDVpnService.formatUptime(0L))
         assertEquals("01:05", PSDVpnService.formatUptime(65_000L))
         assertEquals("01:01:05", PSDVpnService.formatUptime(3_665_000L))
+        assertEquals("512 B", PSDVpnService.formatBytes(512L))
+        assertEquals("1.5 KB", PSDVpnService.formatBytes(1536L))
     }
 
     private class InMemorySharedPreferences : SharedPreferences {
