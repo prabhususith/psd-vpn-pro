@@ -260,7 +260,11 @@ public sealed class VpnTunnelEngine : IVpnTunnelEngine, IDisposable
         if (CurrentState is TunnelState.Connected or TunnelState.Connecting)
         {
             SetState(TunnelState.Disconnecting);
-            StopLiveProcessesAndCleanup();
+            bool keepTorAlive = EnableLiveRuntime &&
+                                !HasRealProfileCredentials(profile ?? CreateProfileFromServer(server)) &&
+                                _torProcess is not null &&
+                                !_torProcess.HasExited;
+            StopLiveProcessesAndCleanup(keepTorAlive);
             if (!_killSwitchService.IsPermanentMode)
             {
                 await _killSwitchService.DisengageAsync(ct).ConfigureAwait(false);
@@ -289,6 +293,10 @@ public sealed class VpnTunnelEngine : IVpnTunnelEngine, IDisposable
                         !bool.TryParse(allowLanStr, out bool parsedAllowLan) ||
                         parsedAllowLan;
 
+        bool avoidDiskWrites = resolvedProfile.Metadata.TryGetValue("AvoidDiskWrites", out string? avoidDiskWritesStr) &&
+                               bool.TryParse(avoidDiskWritesStr, out bool parsedAvoidDiskWrites) &&
+                               parsedAvoidDiskWrites;
+
         if (EnableLiveRuntime)
         {
             RuntimePaths runtime = RuntimeLocator.Locate();
@@ -311,7 +319,7 @@ public sealed class VpnTunnelEngine : IVpnTunnelEngine, IDisposable
             }
             else if (runtime.IsLiveRuntimeAvailable)
             {
-                bool started = await StartTorAndSingBoxAsync(server, runtime, allowLan, ct)
+                bool started = await StartTorAndSingBoxAsync(server, runtime, allowLan, ct, avoidDiskWrites)
                     .ConfigureAwait(false);
                 if (!started)
                 {
@@ -446,81 +454,194 @@ public sealed class VpnTunnelEngine : IVpnTunnelEngine, IDisposable
         return baseDir;
     }
 
+    /// <summary>
+    /// Builds a Tor ControlPort command sequence for optional exit-country pinning and NEWNYM circuit rotation.
+    /// </summary>
+    public static string BuildTorControlCommand(string? exitCountryCode, bool newIdentity)
+    {
+        var sb = new StringBuilder();
+        sb.Append("AUTHENTICATE \"\"\r\n");
+
+        if (!string.IsNullOrWhiteSpace(exitCountryCode))
+        {
+            string cc = exitCountryCode.Trim().Trim('{', '}').ToLowerInvariant();
+            if (!string.IsNullOrEmpty(cc))
+            {
+                sb.Append($"SETCONF ExitNodes={{{cc}}}\r\n");
+            }
+        }
+
+        if (newIdentity)
+        {
+            sb.Append("SIGNAL NEWNYM\r\n");
+        }
+
+        sb.Append("QUIT\r\n");
+        return sb.ToString();
+    }
+
+    /// <summary>
+    /// Requests a fresh Tor exit circuit (SIGNAL NEWNYM) over the local Tor ControlPort (127.0.0.1:19051).
+    /// </summary>
+    public async Task<bool> RequestNewIdentityAsync(CancellationToken ct = default)
+    {
+        string command = BuildTorControlCommand(exitCountryCode: null, newIdentity: true);
+        bool sent = await SendTorControlCommandAsync(command, ct).ConfigureAwait(false);
+        if (sent)
+        {
+            LastStatusMessage = "Rotated Tor exit circuit (NEWNYM).";
+        }
+        else
+        {
+            LastStatusMessage = "Tor ControlPort unavailable for NEWNYM.";
+        }
+
+        return sent;
+    }
+
+    private static async Task<bool> SendTorControlCommandAsync(string command, CancellationToken ct)
+    {
+        try
+        {
+            using var client = new TcpClient();
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeoutCts.CancelAfter(TimeSpan.FromMilliseconds(2000));
+
+            await client.ConnectAsync("127.0.0.1", 19051, timeoutCts.Token).ConfigureAwait(false);
+            await using NetworkStream stream = client.GetStream();
+            byte[] payload = Encoding.ASCII.GetBytes(command);
+            await stream.WriteAsync(payload, timeoutCts.Token).ConfigureAwait(false);
+            await stream.FlushAsync(timeoutCts.Token).ConfigureAwait(false);
+
+            byte[] buffer = new byte[512];
+            int read = await stream.ReadAsync(buffer, timeoutCts.Token).ConfigureAwait(false);
+            if (read <= 0)
+            {
+                return false;
+            }
+
+            string response = Encoding.ASCII.GetString(buffer, 0, read);
+            return response.Contains("250", StringComparison.Ordinal);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     private async Task<bool> StartTorAndSingBoxAsync(
         ServerLocation server,
         RuntimePaths runtime,
         bool allowLan,
-        CancellationToken ct)
+        CancellationToken ct,
+        bool avoidDiskWrites = false)
     {
-        _sessionTempDir = Path.Combine(Path.GetTempPath(), "PSDVpnPro", $"session-{Guid.NewGuid():N}");
-        System.IO.Directory.CreateDirectory(_sessionTempDir);
-
-        string torDataSession = GetTorCacheDirectory();
-
-        var torrcBuilder = new StringBuilder();
-        torrcBuilder.AppendLine("SocksPort 127.0.0.1:19050");
-        torrcBuilder.AppendLine("DNSPort 127.0.0.1:15353");
-        torrcBuilder.AppendLine($"DataDirectory {torDataSession}");
-        torrcBuilder.AppendLine("CircuitBuildTimeout 15");
-        torrcBuilder.AppendLine("LearnCircuitBuildTimeout 0");
-        torrcBuilder.AppendLine("UseEntryGuards 1");
-
-        if (server.IsVerifiedWorking &&
-            server.LiveExitRelays >= 3 &&
-            !string.IsNullOrWhiteSpace(server.CountryCode) &&
-            server.CountryCode.Length == 2)
+        if (string.IsNullOrWhiteSpace(_sessionTempDir) || !System.IO.Directory.Exists(_sessionTempDir))
         {
-            torrcBuilder.AppendLine($"ExitNodes {{{server.CountryCode.ToLowerInvariant()}}}");
-            torrcBuilder.AppendLine("StrictNodes 0");
-        }
-        else
-        {
-            // High-availability multi-country exit pool for standby/low-relay regions
-            torrcBuilder.AppendLine("ExitNodes {us},{nl},{de},{se},{ch},{fr},{gb},{sg}");
-            torrcBuilder.AppendLine("StrictNodes 0");
+            _sessionTempDir = Path.Combine(Path.GetTempPath(), "PSDVpnPro", $"session-{Guid.NewGuid():N}");
+            System.IO.Directory.CreateDirectory(_sessionTempDir);
         }
 
-        if (!string.IsNullOrWhiteSpace(runtime.TorDataDirectory))
+        bool useSingleCountryExit = server.IsVerifiedWorking &&
+                                    server.LiveExitRelays >= 3 &&
+                                    !string.IsNullOrWhiteSpace(server.CountryCode) &&
+                                    server.CountryCode.Length == 2;
+
+        bool hotSwitched = false;
+        if (_torProcess is not null && !_torProcess.HasExited)
         {
-            string geoip = Path.Combine(runtime.TorDataDirectory, "geoip");
-            string geoip6 = Path.Combine(runtime.TorDataDirectory, "geoip6");
-            if (File.Exists(geoip))
+            string hotSwitchCommand = useSingleCountryExit
+                ? BuildTorControlCommand(server.CountryCode, newIdentity: true)
+                : "AUTHENTICATE \"\"\r\nSETCONF ExitNodes={us},{nl},{de},{se},{ch},{fr},{gb},{sg}\r\nSIGNAL NEWNYM\r\nQUIT\r\n";
+
+            hotSwitched = await SendTorControlCommandAsync(hotSwitchCommand, ct).ConfigureAwait(false);
+            if (hotSwitched)
             {
-                torrcBuilder.AppendLine($"GeoIPFile {geoip}");
+                LastStatusMessage = $"Hot-switched Tor exit circuit ({server.CountryCode}).";
             }
-            if (File.Exists(geoip6))
+            else
             {
-                torrcBuilder.AppendLine($"GeoIPv6File {geoip6}");
+                TerminateProcessSafe(ref _torProcess);
             }
         }
 
-        string torrcPath = Path.Combine(_sessionTempDir, "torrc");
-        await File.WriteAllTextAsync(torrcPath, torrcBuilder.ToString(), ct).ConfigureAwait(false);
-
-        var torStartInfo = new ProcessStartInfo
+        if (!hotSwitched)
         {
-            FileName = runtime.TorExecutablePath!,
-            Arguments = $"-f \"{torrcPath}\"",
-            WorkingDirectory = Path.GetDirectoryName(runtime.TorExecutablePath!) ?? AppContext.BaseDirectory,
-            CreateNoWindow = true,
-            UseShellExecute = false,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true
-        };
+            string torDataSession = GetTorCacheDirectory();
 
-        _torProcess = Process.Start(torStartInfo);
-        if (_torProcess is null)
-        {
-            LastStatusMessage = "Failed to start tor.exe process.";
-            return false;
-        }
+            var torrcBuilder = new StringBuilder();
+            torrcBuilder.AppendLine("SocksPort 127.0.0.1:19050");
+            torrcBuilder.AppendLine("DNSPort 127.0.0.1:15353");
+            torrcBuilder.AppendLine("ControlPort 127.0.0.1:19051");
+            torrcBuilder.AppendLine("CookieAuthentication 0");
+            torrcBuilder.AppendLine("UseMicrodescriptors 1");
+            if (avoidDiskWrites)
+            {
+                torrcBuilder.AppendLine("AvoidDiskWrites 1");
+            }
+            torrcBuilder.AppendLine($"DataDirectory {torDataSession}");
+            torrcBuilder.AppendLine("CircuitBuildTimeout 15");
+            torrcBuilder.AppendLine("LearnCircuitBuildTimeout 0");
+            torrcBuilder.AppendLine("UseEntryGuards 1");
 
-        LastStatusMessage = "Bootstrapping encrypted Tor circuit...";
-        bool bootstrapped = await WaitForTorBootstrapAsync(_torProcess, ct).ConfigureAwait(false);
-        if (!bootstrapped)
-        {
-            LastStatusMessage = "Tor failed to reach 100% bootstrap within 60 seconds. Check network connectivity.";
-            return false;
+            if (useSingleCountryExit)
+            {
+                torrcBuilder.AppendLine($"ExitNodes {{{server.CountryCode.ToLowerInvariant()}}}");
+                torrcBuilder.AppendLine("StrictNodes 0");
+            }
+            else
+            {
+                // High-availability multi-country exit pool for standby/low-relay regions
+                torrcBuilder.AppendLine("ExitNodes {us},{nl},{de},{se},{ch},{fr},{gb},{sg}");
+                torrcBuilder.AppendLine("StrictNodes 0");
+            }
+
+            if (!string.IsNullOrWhiteSpace(runtime.TorDataDirectory))
+            {
+                string geoip = Path.Combine(runtime.TorDataDirectory, "geoip");
+                string geoip6 = Path.Combine(runtime.TorDataDirectory, "geoip6");
+                if (File.Exists(geoip))
+                {
+                    torrcBuilder.AppendLine($"GeoIPFile {geoip}");
+                }
+                if (File.Exists(geoip6))
+                {
+                    torrcBuilder.AppendLine($"GeoIPv6File {geoip6}");
+                }
+            }
+
+            string torrcPath = Path.Combine(_sessionTempDir, "torrc");
+            await File.WriteAllTextAsync(torrcPath, torrcBuilder.ToString(), ct).ConfigureAwait(false);
+
+            var torStartInfo = new ProcessStartInfo
+            {
+                FileName = runtime.TorExecutablePath!,
+                Arguments = $"-f \"{torrcPath}\"",
+                WorkingDirectory = Path.GetDirectoryName(runtime.TorExecutablePath!) ?? AppContext.BaseDirectory,
+                CreateNoWindow = true,
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true
+            };
+
+            _torProcess = Process.Start(torStartInfo);
+            if (_torProcess is null)
+            {
+                LastStatusMessage = "Failed to start tor.exe process.";
+                return false;
+            }
+
+            LastStatusMessage = "Bootstrapping encrypted Tor circuit...";
+            bool bootstrapped = await WaitForTorBootstrapAsync(_torProcess, ct).ConfigureAwait(false);
+            if (!bootstrapped)
+            {
+                LastStatusMessage = "Tor failed to reach 100% bootstrap within 60 seconds. Check network connectivity.";
+                return false;
+            }
         }
 
         bool useTun = IsRunningAsAdministrator();
@@ -903,10 +1024,16 @@ public sealed class VpnTunnelEngine : IVpnTunnelEngine, IDisposable
         catch { /* Best effort */ }
     }
 
-    private void StopLiveProcessesAndCleanup()
+    private void StopLiveProcessesAndCleanup(bool keepTorAlive = false)
     {
         RestoreWindowsUserProxy();
         TerminateProcessSafe(ref _singBoxProcess);
+
+        if (keepTorAlive)
+        {
+            return;
+        }
+
         TerminateProcessSafe(ref _torProcess);
 
         if (!string.IsNullOrWhiteSpace(_sessionTempDir) && System.IO.Directory.Exists(_sessionTempDir))

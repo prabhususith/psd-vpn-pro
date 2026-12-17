@@ -29,6 +29,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.psdtechnologies.psdvpnpro.R
+import com.psdtechnologies.psdvpnpro.data.DnsBlocker
 import com.psdtechnologies.psdvpnpro.data.ServerDirectory
 import com.psdtechnologies.psdvpnpro.data.ServerLocation
 import com.psdtechnologies.psdvpnpro.data.VpnPreferences
@@ -36,24 +37,39 @@ import com.psdtechnologies.psdvpnpro.data.VpnProtocol
 import com.psdtechnologies.psdvpnpro.databinding.ActivityMainBinding
 import com.psdtechnologies.psdvpnpro.vpn.PSDVpnService
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
+import java.net.InetSocketAddress
+import java.net.Socket
 import java.net.URL
+import java.net.UnknownHostException
 import java.security.KeyPairGenerator
 import java.security.SecureRandom
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var prefs: VpnPreferences
-    private lateinit var directory: ServerDirectory
+    private var directory: ServerDirectory = ServerDirectory.empty()
+    private var dnsBlocker: DnsBlocker? = null
     private lateinit var serverAdapter: ServerAdapter
 
     private var currentStatus: PSDVpnService.StatusSnapshot = PSDVpnService.StatusSnapshot()
     private var isSyncingUi = false
     private var isReceiverRegistered = false
     private var selectedRegionFilter: String = "All Regions"
+    private var lastLoggedStatusMessage: String = ""
+    private val activityLogEntries = ArrayDeque<String>()
+    private val logTimeFormat = SimpleDateFormat("HH:mm:ss", Locale.US)
 
     private val vpnStateReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -82,21 +98,38 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         prefs = VpnPreferences(this)
-        directory = ServerDirectory.loadFromAssets(this)
 
         setupToolbar()
         setupExperienceModeChips()
         setupProtocolChips()
+        setupPresetButtons()
         setupSecurityControls()
         setupAdvancedControls()
+        setupDiagnosticsControls()
         setupServerList()
         applyThemePreset(prefs.themePreset)
         applyExperienceModeVisibility(prefs.experienceMode)
         observeTunnelStatus()
         requestNotificationPermissionIfNeeded()
-        updateSelectedServerHeader()
-        updateMultiHopSummary()
+        loadDirectoryAndBlockerAsync()
         refreshPublicIp(silent = true)
+    }
+
+    private fun loadDirectoryAndBlockerAsync() {
+        appendActivityLog("Loading server directory & DNS rules...")
+        lifecycleScope.launch {
+            val (loadedDir, loadedBlocker) = withContext(Dispatchers.IO) {
+                val dir = ServerDirectory.loadFromAssets(this@MainActivity)
+                val blocker = DnsBlocker()
+                dir to blocker
+            }
+            directory = loadedDir
+            dnsBlocker = loadedBlocker
+            updateSelectedServerHeader()
+            updateMultiHopSummary()
+            applyServerFilter()
+            appendActivityLog("Loaded ${loadedDir.size()} servers, ${loadedBlocker.ruleCount()} DNS rules")
+        }
     }
 
     override fun onStart() {
@@ -303,6 +336,215 @@ class MainActivity : AppCompatActivity() {
                 startService(intent)
             }
         }
+
+        binding.btnNewIp.setOnClickListener {
+            if (currentStatus.state != PSDVpnService.TunnelState.CONNECTED) {
+                Toast.makeText(this, "Connect tunnel first to rotate IP", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            appendActivityLog("Sending Tor SIGNAL NEWNYM...")
+            val intent = Intent(this, PSDVpnService::class.java).apply {
+                action = PSDVpnService.ACTION_NEW_IDENTITY
+            }
+            startService(intent)
+        }
+
+        binding.btnBenchmark.setOnClickListener {
+            runLatencyBenchmark()
+        }
+    }
+
+    private fun setupPresetButtons() {
+        binding.btnPresetMaxAnonymity.setOnClickListener {
+            prefs.selectedProtocol = VpnProtocol.SING_BOX
+            prefs.killSwitchEnabled = true
+            prefs.adBlockEnabled = true
+            prefs.ipv6GuardEnabled = true
+            prefs.webRtcGuardEnabled = true
+            prefs.blockAds = true
+            prefs.blockTrackers = true
+            prefs.blockMalware = true
+            prefs.blockPhishing = true
+            prefs.ephemeralRamOnly = true
+            prefs.dnsPrivacyMode = VpnPreferences.DNS_MODE_DOH
+            syncControlsFromPrefs()
+            appendActivityLog("Preset applied: Max Anonymity (Sing-box, RAM-only, all guards)")
+            Toast.makeText(this, "Preset: Max Anonymity applied", Toast.LENGTH_SHORT).show()
+        }
+
+        binding.btnPresetStealthDpi.setOnClickListener {
+            prefs.selectedProtocol = VpnProtocol.AMNEZIA_WG
+            prefs.killSwitchEnabled = true
+            prefs.adBlockEnabled = true
+            prefs.ipv6GuardEnabled = true
+            prefs.webRtcGuardEnabled = true
+            prefs.dnsPrivacyMode = VpnPreferences.DNS_MODE_DOT
+            syncControlsFromPrefs()
+            appendActivityLog("Preset applied: Stealth DPI (AmneziaWG, DoT)")
+            Toast.makeText(this, "Preset: Stealth DPI applied", Toast.LENGTH_SHORT).show()
+        }
+
+        binding.btnPresetLowLatency.setOnClickListener {
+            prefs.selectedProtocol = VpnProtocol.WIREGUARD
+            prefs.ephemeralRamOnly = false
+            prefs.dnsPrivacyMode = VpnPreferences.DNS_MODE_DOH
+            directory.fastest(VpnProtocol.WIREGUARD)?.let { fastest ->
+                prefs.selectedServerId = fastest.id
+                serverAdapter.setSelectedServerId(fastest.id)
+            }
+            syncControlsFromPrefs()
+            appendActivityLog("Preset applied: Low Latency (WireGuard, fastest exit)")
+            Toast.makeText(this, "Preset: Low Latency applied", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun syncControlsFromPrefs() {
+        isSyncingUi = true
+        try {
+            val protoChipId = when (prefs.selectedProtocol) {
+                VpnProtocol.WIREGUARD -> R.id.chipWireGuard
+                VpnProtocol.AMNEZIA_WG -> R.id.chipAmneziaWg
+                VpnProtocol.OPENVPN -> R.id.chipOpenVpn
+                VpnProtocol.SING_BOX -> R.id.chipSingBox
+            }
+            binding.chipGroupProtocol.check(protoChipId)
+            binding.switchKillSwitch.isChecked = prefs.killSwitchEnabled
+            binding.switchAdBlock.isChecked = prefs.adBlockEnabled
+            binding.switchIpv6Guard.isChecked = prefs.ipv6GuardEnabled
+            binding.switchWebRtcGuard.isChecked = prefs.webRtcGuardEnabled
+            binding.switchBlockAds.isChecked = prefs.blockAds
+            binding.switchBlockTrackers.isChecked = prefs.blockTrackers
+            binding.switchBlockMalware.isChecked = prefs.blockMalware
+            binding.switchBlockPhishing.isChecked = prefs.blockPhishing
+            binding.switchRamOnly.isChecked = prefs.ephemeralRamOnly
+            binding.btnDnsPrivacyMode.text = "Mode: ${prefs.dnsPrivacyMode}"
+            updateSelectedServerHeader()
+            applyServerFilter()
+        } finally {
+            isSyncingUi = false
+        }
+    }
+
+    private fun setupDiagnosticsControls() {
+        binding.btnExportDiagnostics.setOnClickListener {
+            exportDiagnosticsSummary()
+        }
+    }
+
+    private fun appendActivityLog(message: String) {
+        val timestamp = logTimeFormat.format(Date())
+        val entry = "[$timestamp] $message"
+        activityLogEntries.addLast(entry)
+        while (activityLogEntries.size > 30) {
+            activityLogEntries.removeFirst()
+        }
+        binding.tvActivityLog.text = activityLogEntries.joinToString("\n")
+    }
+
+    private fun exportDiagnosticsSummary() {
+        val summary = buildString {
+            appendLine("=== PSD VPN Pro Diagnostics (Sanitized) ===")
+            appendLine("App Version: 2.1.0 (code 2)")
+            appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL} (Android ${Build.VERSION.RELEASE}, SDK ${Build.VERSION.SDK_INT})")
+            appendLine("Tunnel State: ${currentStatus.state.name}")
+            appendLine("Status Message: ${currentStatus.statusMessage}")
+            appendLine("Active Server: ${currentStatus.serverId} (${currentStatus.countryCode})")
+            appendLine("Protocol: ${prefs.selectedProtocol.displayName}")
+            appendLine("Experience Mode: ${prefs.experienceMode}")
+            appendLine("DNS Privacy: ${prefs.dnsPrivacyMode} (${prefs.privateDns})")
+            appendLine("Kill Switch: ${prefs.killSwitchEnabled} | Ad-Block: ${prefs.adBlockEnabled}")
+            appendLine("IPv6 Guard: ${prefs.ipv6GuardEnabled} | WebRTC Guard: ${prefs.webRtcGuardEnabled}")
+            appendLine("RAM-Only Ephemeral: ${prefs.ephemeralRamOnly}")
+            appendLine("Blocked DNS Count: ${currentStatus.blockedDnsCount}")
+            appendLine("DNS Rules Loaded: ${dnsBlocker?.ruleCount() ?: 0}")
+            appendLine("Traffic: RX ${PSDVpnService.formatBytes(currentStatus.rxBytes)} | TX ${PSDVpnService.formatBytes(currentStatus.txBytes)}")
+            appendLine("Split Tunnel Excluded Apps: ${prefs.getDisallowedPackages().size}")
+            appendLine("")
+            appendLine("--- Recent Activity Log ---")
+            for (line in activityLogEntries) {
+                appendLine(line)
+            }
+        }
+
+        val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText("PSD VPN Pro Diagnostics", summary))
+        Toast.makeText(this, "Diagnostics copied to clipboard", Toast.LENGTH_SHORT).show()
+        appendActivityLog("Exported sanitized diagnostics summary")
+
+        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, "PSD VPN Pro Diagnostics")
+            putExtra(Intent.EXTRA_TEXT, summary)
+        }
+        startActivity(Intent.createChooser(shareIntent, "Export Diagnostics"))
+    }
+
+    private fun runLatencyBenchmark() {
+        val servers = directory.all()
+        if (servers.isEmpty()) {
+            Toast.makeText(this, "Server directory still loading", Toast.LENGTH_SHORT).show()
+            return
+        }
+        binding.btnBenchmark.isEnabled = false
+        binding.btnBenchmark.text = "Probing..."
+        appendActivityLog("Benchmarking ${servers.size} servers in parallel...")
+
+        lifecycleScope.launch {
+            val measured = withContext(Dispatchers.IO) {
+                val semaphore = Semaphore(12)
+                val baselineRtt = probeTcpRtt("1.1.1.1", 443, 800)
+                coroutineScope {
+                    servers.map { server ->
+                        async {
+                            semaphore.withPermit {
+                                val rtt = probeServerLatency(server, baselineRtt)
+                                server.id to rtt
+                            }
+                        }
+                    }.awaitAll().toMap()
+                }
+            }
+
+            directory = directory.withUpdatedLatencies(measured)
+            applyServerFilter()
+            updateSelectedServerHeader()
+            updateMultiHopSummary()
+
+            binding.btnBenchmark.isEnabled = true
+            binding.btnBenchmark.setText(R.string.action_benchmark)
+            appendActivityLog("Benchmark complete (${measured.size} servers updated)")
+            Toast.makeText(this@MainActivity, "Latency benchmark complete", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun probeTcpRtt(host: String, port: Int, timeoutMs: Int): Int? {
+        return try {
+            Socket().use { socket ->
+                val t0 = System.nanoTime()
+                socket.connect(InetSocketAddress(host, port), timeoutMs)
+                ((System.nanoTime() - t0) / 1_000_000L).toInt().coerceAtLeast(1)
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun probeServerLatency(server: ServerLocation, baselineRtt: Int?): Int {
+        return try {
+            Socket().use { socket ->
+                val t0 = System.nanoTime()
+                socket.connect(InetSocketAddress(server.host, server.port), 600)
+                ((System.nanoTime() - t0) / 1_000_000L).toInt().coerceAtLeast(1)
+            }
+        } catch (_: UnknownHostException) {
+            if (baselineRtt != null) {
+                ((server.latencyMs + baselineRtt) / 2).coerceAtLeast(5)
+            } else {
+                server.latencyMs
+            }
+        } catch (_: Exception) {
+            server.latencyMs
+        }
     }
 
     private fun setupAdvancedControls() {
@@ -340,6 +582,7 @@ class MainActivity : AppCompatActivity() {
         binding.rvServers.layoutManager = LinearLayoutManager(this)
         binding.rvServers.adapter = serverAdapter
         binding.rvServers.setHasFixedSize(true)
+        binding.rvServers.setItemViewCacheSize(20)
 
         binding.chipWorkingOnly.isChecked = prefs.workingOnlyFilter
         binding.chipWorkingOnly.setOnCheckedChangeListener { _, isChecked ->
@@ -381,6 +624,13 @@ class MainActivity : AppCompatActivity() {
         prefs.selectedServerId = server.id
         serverAdapter.setSelectedServerId(server.id)
         updateSelectedServerHeader()
+        if (currentStatus.state == PSDVpnService.TunnelState.CONNECTED) {
+            appendActivityLog("Hot-switching exit to ${server.displayTitle()}...")
+            val intent = Intent(this, PSDVpnService::class.java).apply {
+                action = PSDVpnService.ACTION_SWITCH_SERVER
+            }
+            startService(intent)
+        }
     }
 
     private fun updateSelectedServerHeader() {
@@ -539,6 +789,7 @@ class MainActivity : AppCompatActivity() {
         binding.cardQuickConnect.setCardBackgroundColor(Color.parseColor(cardColor))
         binding.cardSecurityPrivacy.setCardBackgroundColor(Color.parseColor(cardColor))
         binding.cardAdvancedStudio.setCardBackgroundColor(Color.parseColor(cardColor))
+        binding.cardDiagnosticsLog.setCardBackgroundColor(Color.parseColor(cardColor))
 
         val parsedText = Color.parseColor(textColor)
         binding.tvPublicIp.setTextColor(parsedText)
@@ -767,6 +1018,11 @@ class MainActivity : AppCompatActivity() {
         }
         serverAdapter.setSelectedServerId(prefs.selectedServerId)
         updateSelectedServerHeader()
+
+        if (snapshot.statusMessage.isNotBlank() && snapshot.statusMessage != lastLoggedStatusMessage) {
+            lastLoggedStatusMessage = snapshot.statusMessage
+            appendActivityLog("${snapshot.state.name}: ${snapshot.statusMessage}")
+        }
 
         when (snapshot.state) {
             PSDVpnService.TunnelState.CONNECTED -> {

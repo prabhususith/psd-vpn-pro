@@ -858,4 +858,66 @@ public sealed class CoreTests
         engine.EnableLiveRuntime = true;
         Assert.True(engine.EnableLiveRuntime);
     }
+
+    [Fact]
+    public void VpnTunnelEngine_BuildTorControlCommand_FormatsExitNodesAndNewnym()
+    {
+        string newnymOnly = VpnTunnelEngine.BuildTorControlCommand(null, newIdentity: true);
+        Assert.Equal("AUTHENTICATE \"\"\r\nSIGNAL NEWNYM\r\nQUIT\r\n", newnymOnly);
+
+        string switchAndNewnym = VpnTunnelEngine.BuildTorControlCommand("DE", newIdentity: true);
+        Assert.Equal("AUTHENTICATE \"\"\r\nSETCONF ExitNodes={de}\r\nSIGNAL NEWNYM\r\nQUIT\r\n", switchAndNewnym);
+
+        string switchOnly = VpnTunnelEngine.BuildTorControlCommand("{CH}", newIdentity: false);
+        Assert.Equal("AUTHENTICATE \"\"\r\nSETCONF ExitNodes={ch}\r\nQUIT\r\n", switchOnly);
+    }
+
+    [Fact]
+    public async Task VpnTunnelEngine_RequestNewIdentityAsync_WhenControlPortUnavailable_ReturnsFalseSafely()
+    {
+        IKillSwitchService killSwitch = new KillSwitchService(applySystemFirewallRules: false);
+        IMultiHopRouter multiHop = new MultiHopRouter();
+        using var engine = new VpnTunnelEngine(killSwitch, multiHop);
+
+        bool result = await engine.RequestNewIdentityAsync();
+        Assert.False(result);
+        Assert.False(string.IsNullOrWhiteSpace(engine.LastStatusMessage));
+    }
+
+    [Fact]
+    public async Task LatencyBenchmarkService_ProbeLatenciesAsync_MeasuresLiveTcpAndFallsBackSafely()
+    {
+        using var listener = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0);
+        listener.Start();
+        int port = ((System.Net.IPEndPoint)listener.LocalEndpoint).Port;
+
+        var acceptTask = Task.Run(async () =>
+        {
+            using var accepted = await listener.AcceptTcpClientAsync();
+        });
+
+        ServerLocation localReachable = CreateSampleServer(
+            id: "local-test-001",
+            latencyMs: 99,
+            endpointHost: "127.0.0.1",
+            defaultPort: port);
+
+        ServerLocation offlineFallback = CreateSampleServer(
+            id: "offline-test-002",
+            latencyMs: 42,
+            endpointHost: "198.51.100.250",
+            defaultPort: 65432);
+
+        var service = new LatencyBenchmarkService();
+        IReadOnlyDictionary<string, int> results = await service.ProbeLatenciesAsync(
+            new[] { localReachable, offlineFallback },
+            maxConcurrency: 4,
+            timeoutMs: 250);
+
+        await acceptTask;
+
+        Assert.Equal(2, results.Count);
+        Assert.InRange(results["local-test-001"], 1, 1000);
+        Assert.Equal(42, results["offline-test-002"]);
+    }
 }

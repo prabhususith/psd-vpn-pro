@@ -3,6 +3,7 @@ package com.psdtechnologies.psdvpnpro
 import android.content.SharedPreferences
 import com.psdtechnologies.psdvpnpro.data.DnsBlocker
 import com.psdtechnologies.psdvpnpro.data.ServerDirectory
+import com.psdtechnologies.psdvpnpro.data.ServerLocation
 import com.psdtechnologies.psdvpnpro.data.VpnPreferences
 import com.psdtechnologies.psdvpnpro.data.VpnProtocol
 import com.psdtechnologies.psdvpnpro.vpn.PSDVpnService
@@ -258,6 +259,8 @@ class VpnCoreUnitTest {
             PSDVpnService.ACTION_CONNECT,
             PSDVpnService.ACTION_DISCONNECT,
             PSDVpnService.ACTION_SWITCH_FASTEST,
+            PSDVpnService.ACTION_SWITCH_SERVER,
+            PSDVpnService.ACTION_NEW_IDENTITY,
             PSDVpnService.ACTION_TOGGLE_ADBLOCK,
             PSDVpnService.ACTION_VPN_STATE_CHANGED
         )
@@ -270,6 +273,39 @@ class VpnCoreUnitTest {
         assertEquals("01:01:05", PSDVpnService.formatUptime(3_665_000L))
         assertEquals("512 B", PSDVpnService.formatBytes(512L))
         assertEquals("1.5 KB", PSDVpnService.formatBytes(1536L))
+    }
+
+    @Test
+    fun vpnService_torControlPortCommandsAreFormattedCorrectly() {
+        val exitCmd = PSDVpnService.formatTorExitNodesCommand("{de}")
+        assertEquals(
+            "AUTHENTICATE \"\"\r\nSETCONF ExitNodes={de}\r\nSIGNAL NEWNYM\r\nQUIT\r\n",
+            exitCmd
+        )
+
+        val newNymCmd = PSDVpnService.formatTorNewNymCommand()
+        assertEquals(
+            "AUTHENTICATE \"\"\r\nSIGNAL NEWNYM\r\nQUIT\r\n",
+            newNymCmd
+        )
+
+        val verifiedServer = ServerLocation(
+            id = "de-fra-01",
+            country = "Germany",
+            countryCode = "DE",
+            stateOrCity = "Frankfurt",
+            host = "de-fra-01.psdtechnologies.internal",
+            port = 51820,
+            latencyMs = 42,
+            loadPercent = 20,
+            protocols = listOf(VpnProtocol.WIREGUARD),
+            isVerifiedWorking = true,
+            liveExitRelays = 5
+        )
+        assertEquals("{de}", PSDVpnService.resolveTorExitNodes(verifiedServer))
+
+        val standbyServer = verifiedServer.copy(isVerifiedWorking = false, liveExitRelays = 1)
+        assertEquals("{us},{nl},{de},{se},{ch},{fr},{gb},{sg}", PSDVpnService.resolveTorExitNodes(standbyServer))
     }
 
     private class InMemorySharedPreferences : SharedPreferences {

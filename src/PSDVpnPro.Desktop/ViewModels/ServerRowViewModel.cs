@@ -6,11 +6,13 @@ namespace PSDVpnPro.Desktop.ViewModels;
 public sealed class ServerRowViewModel : ObservableObject
 {
     private bool _isFavorite;
+    private int _latencyMs;
 
     public ServerRowViewModel(ServerLocation server, bool isFavorite)
     {
         Server = server;
         _isFavorite = isFavorite;
+        _latencyMs = server.LatencyMs;
         ProtocolsSummary = string.Join(", ", server.SupportedProtocols);
         CapabilitiesSummary = BuildCapabilitiesSummary(server);
     }
@@ -23,7 +25,11 @@ public sealed class ServerRowViewModel : ObservableObject
     public string Region => Server.Region;
     public string StateOrProvince => Server.StateOrProvince;
     public string City => Server.City;
-    public int LatencyMs => Server.LatencyMs;
+    public int LatencyMs
+    {
+        get => _latencyMs;
+        set => SetProperty(ref _latencyMs, value);
+    }
     public int LoadPercent => Server.LoadPercent;
     public string EndpointHost => Server.EndpointHost;
     public int DefaultPort => Server.DefaultPort;

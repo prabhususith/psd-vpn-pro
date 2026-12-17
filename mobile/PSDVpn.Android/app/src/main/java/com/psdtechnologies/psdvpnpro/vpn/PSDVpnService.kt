@@ -30,6 +30,8 @@ import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStreamReader
+import java.net.InetSocketAddress
+import java.net.Socket
 import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
@@ -125,6 +127,14 @@ class PSDVpnService : VpnService() {
                 switchToFastestServer()
                 return START_STICKY
             }
+            ACTION_SWITCH_SERVER -> {
+                switchToSelectedServer()
+                return START_STICKY
+            }
+            ACTION_NEW_IDENTITY -> {
+                rotateTorIdentity()
+                return START_STICKY
+            }
             ACTION_TOGGLE_ADBLOCK -> {
                 toggleAdBlockLive()
                 return START_STICKY
@@ -161,21 +171,133 @@ class PSDVpnService : VpnService() {
             Log.w(TAG, "Failed to load directory for fastest server", e)
             fallbackServer()
         }
-        prefs.selectedServerId = fastest.id
-        activeServer = fastest
+        switchToServer(fastest, protocol, prefix = "Selected fastest")
+    }
+
+    private fun switchToSelectedServer() {
+        val protocol = prefs.selectedProtocol
+        val target = resolveSelectedServer()
+        switchToServer(target, protocol, prefix = "Selected")
+    }
+
+    private fun switchToServer(target: ServerLocation, protocol: VpnProtocol, prefix: String) {
+        prefs.selectedServerId = target.id
+        activeServer = target
         activeProtocol = protocol
 
-        if (isRunning.get() || isStarting.get()) {
+        if (isRunning.get() && isTorAlive()) {
+            tunnelExecutor.execute {
+                val exitNodes = resolveTorExitNodes(target)
+                val hotSwitched = sendTorControlCommand(formatTorExitNodesCommand(exitNodes))
+                if (hotSwitched) {
+                    publishSnapshot(
+                        state = TunnelState.CONNECTED,
+                        server = target,
+                        protocol = protocol,
+                        statusMessage = "Hot-switched to ${target.displayTitle()}",
+                        broadcast = true
+                    )
+                    updateNotification(
+                        state = TunnelState.CONNECTED,
+                        server = target,
+                        protocol = protocol,
+                        overrideText = null
+                    )
+                } else {
+                    tearDownTunnelOnly()
+                    startTunnel()
+                }
+            }
+        } else if (isRunning.get() || isStarting.get()) {
             tearDownTunnelOnly()
             startTunnel()
         } else {
             publishSnapshot(
                 state = _status.value.state,
-                server = fastest,
+                server = target,
                 protocol = protocol,
-                statusMessage = "Selected fastest: ${fastest.displayTitle()}",
+                statusMessage = "$prefix: ${target.displayTitle()}",
                 broadcast = true
             )
+        }
+    }
+
+    private fun rotateTorIdentity() {
+        val server = activeServer ?: resolveSelectedServer()
+        val protocol = if (isRunning.get()) activeProtocol else prefs.selectedProtocol
+
+        if (!isRunning.get() || !isTorAlive()) {
+            publishSnapshot(
+                state = _status.value.state,
+                server = server,
+                protocol = protocol,
+                statusMessage = "Connect tunnel first to rotate identity",
+                broadcast = true
+            )
+            return
+        }
+
+        tunnelExecutor.execute {
+            val rotated = sendTorControlCommand(formatTorNewNymCommand())
+            val msg = if (rotated) {
+                "Rotated Tor identity (NEWNYM)"
+            } else {
+                "Identity rotation failed"
+            }
+            publishSnapshot(
+                state = TunnelState.CONNECTED,
+                server = server,
+                protocol = protocol,
+                statusMessage = msg,
+                broadcast = true
+            )
+            updateNotification(
+                state = TunnelState.CONNECTED,
+                server = server,
+                protocol = protocol,
+                overrideText = if (rotated) "New Tor identity active" else null
+            )
+        }
+    }
+
+    private fun isTorAlive(): Boolean {
+        val proc = torProcess ?: return false
+        return try {
+            proc.exitValue()
+            false
+        } catch (_: IllegalThreadStateException) {
+            true
+        }
+    }
+
+    private fun sendTorControlCommand(command: String): Boolean {
+        return try {
+            Socket().use { socket ->
+                socket.connect(InetSocketAddress("127.0.0.1", TOR_CONTROL_PORT), TOR_CONTROL_TIMEOUT_MS)
+                socket.soTimeout = TOR_CONTROL_TIMEOUT_MS
+                val out = socket.getOutputStream()
+                out.write(command.toByteArray(Charsets.US_ASCII))
+                out.flush()
+
+                val reader = BufferedReader(InputStreamReader(socket.getInputStream(), Charsets.US_ASCII))
+                var allOk = false
+                while (true) {
+                    val line = reader.readLine() ?: break
+                    if (line.startsWith("250")) {
+                        allOk = true
+                    } else if (line.startsWith("4") || line.startsWith("5")) {
+                        allOk = false
+                        break
+                    }
+                    if (line.startsWith("250 closing connection", ignoreCase = true)) {
+                        break
+                    }
+                }
+                allOk
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Tor ControlPort command failed", e)
+            false
         }
     }
 
@@ -236,16 +358,18 @@ class PSDVpnService : VpnService() {
                 val torCacheDir = File(filesDir, "tor-cache").apply { mkdirs() }
 
                 // 2. Write torrc
-                val exitNodes = if (server.isVerifiedWorking && server.liveExitRelays >= 3) {
-                    "{${server.countryCode.lowercase(Locale.US)}}"
-                } else {
-                    "{us},{nl},{de},{se},{ch},{fr},{gb},{sg}"
-                }
+                val exitNodes = resolveTorExitNodes(server)
 
                 val torrcFile = File(filesDir, "torrc")
                 val torrcContent = buildString {
                     appendLine("SocksPort 127.0.0.1:$TOR_SOCKS_PORT")
                     appendLine("DNSPort 127.0.0.1:$TOR_DNS_PORT")
+                    appendLine("ControlPort 127.0.0.1:$TOR_CONTROL_PORT")
+                    appendLine("CookieAuthentication 0")
+                    appendLine("UseMicrodescriptors 1")
+                    if (prefs.ephemeralRamOnly) {
+                        appendLine("AvoidDiskWrites 1")
+                    }
                     appendLine("DataDirectory ${torCacheDir.absolutePath}")
                     appendLine("CircuitBuildTimeout 15")
                     appendLine("LearnCircuitBuildTimeout 0")
@@ -327,7 +451,7 @@ class PSDVpnService : VpnService() {
                       udp: 'udp'
 
                     misc:
-                      task-stack-size: 20480
+                      task-stack-size: 16384
                       log-level: warn
                 """.trimIndent()
                 tproxyFile.writeText(tproxyConfig, Charsets.UTF_8)
@@ -742,13 +866,17 @@ class PSDVpnService : VpnService() {
         private const val TUNNEL_PREFIX = 30
         private const val TUNNEL_DNS = "10.8.0.1"
         private const val TOR_SOCKS_PORT = 19050
+        private const val TOR_CONTROL_PORT = 19051
         private const val TOR_DNS_PORT = 15353
+        private const val TOR_CONTROL_TIMEOUT_MS = 2_000
         private const val TOR_BOOTSTRAP_TIMEOUT_MS = 60_000L
         private const val STATS_POLL_INTERVAL_MS = 2_000L
 
         const val ACTION_CONNECT = "com.psdtechnologies.psdvpnpro.ACTION_CONNECT"
         const val ACTION_DISCONNECT = "com.psdtechnologies.psdvpnpro.ACTION_DISCONNECT"
         const val ACTION_SWITCH_FASTEST = "com.psdtechnologies.psdvpnpro.ACTION_SWITCH_FASTEST"
+        const val ACTION_SWITCH_SERVER = "com.psdtechnologies.psdvpnpro.ACTION_SWITCH_SERVER"
+        const val ACTION_NEW_IDENTITY = "com.psdtechnologies.psdvpnpro.ACTION_NEW_IDENTITY"
         const val ACTION_TOGGLE_ADBLOCK = "com.psdtechnologies.psdvpnpro.ACTION_TOGGLE_ADBLOCK"
         const val ACTION_VPN_STATE_CHANGED = "com.psdtechnologies.psdvpnpro.ACTION_VPN_STATE_CHANGED"
 
@@ -767,6 +895,22 @@ class PSDVpnService : VpnService() {
 
         private fun updateStatus(snapshot: StatusSnapshot) {
             _status.value = snapshot
+        }
+
+        fun formatTorExitNodesCommand(exitNodes: String): String {
+            return "AUTHENTICATE \"\"\r\nSETCONF ExitNodes=$exitNodes\r\nSIGNAL NEWNYM\r\nQUIT\r\n"
+        }
+
+        fun formatTorNewNymCommand(): String {
+            return "AUTHENTICATE \"\"\r\nSIGNAL NEWNYM\r\nQUIT\r\n"
+        }
+
+        fun resolveTorExitNodes(server: ServerLocation): String {
+            return if (server.isVerifiedWorking && server.liveExitRelays >= 3) {
+                "{${server.countryCode.lowercase(Locale.US)}}"
+            } else {
+                "{us},{nl},{de},{se},{ch},{fr},{gb},{sg}"
+            }
         }
 
         fun formatUptime(elapsedMs: Long): String {

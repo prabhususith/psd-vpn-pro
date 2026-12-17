@@ -1,12 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
 using System.Net.NetworkInformation;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Windows.Threading;
 using PSDVpnPro.Core.Config;
+using PSDVpnPro.Core.Directory;
 using PSDVpnPro.Core.Models;
 using PSDVpnPro.Core.Security;
 using PSDVpnPro.Desktop.Services;
@@ -94,6 +97,7 @@ public sealed class MainViewModel : ObservableObject
         SplitTunnelCidrs = new ObservableCollection<string>(_app.Preferences.SplitTunnelCidrs);
         LeakFindings = new ObservableCollection<string>();
         FirewallRules = new ObservableCollection<string>();
+        ActivityFeed = new ObservableCollection<string>();
 
         ConnectFastestCommand = new AsyncRelayCommand(ConnectFastestAsync);
         ConnectSelectedCommand = new AsyncRelayCommand(ConnectSelectedAsync, () => SelectedServerRow is not null);
@@ -126,6 +130,10 @@ public sealed class MainViewModel : ObservableObject
         GeneratePqPskCommand = new RelayCommand(GeneratePqPsk);
         RefreshInspectorCommand = new RelayCommand(RefreshInspector);
         EnablePortableMarkerCommand = new RelayCommand(EnablePortableMarker);
+        NewIdentityCommand = new AsyncRelayCommand(NewIdentityAsync);
+        BenchmarkLatenciesCommand = new AsyncRelayCommand(BenchmarkLatenciesAsync);
+        ApplyPresetCommand = new RelayCommand(param => ApplyPreset(param as string));
+        ExportDiagnosticsCommand = new AsyncRelayCommand(ExportDiagnosticsAsync);
 
         for (int i = 0; i < MaxGraphSamples; i++)
         {
@@ -136,6 +144,7 @@ public sealed class MainViewModel : ObservableObject
         _statusBarMessage = _app.PathResolver.IsPortableMode
             ? $"Portable Mode Active | Config: {_app.PathResolver.ConfigDirectory}"
             : $"Standard Mode | Config: {_app.PathResolver.ConfigDirectory}";
+        AddActivity($"Application initialized v2.1.0 ({(_app.PathResolver.IsPortableMode ? "Portable" : "Standard")} Mode).");
 
         PopulateServers();
         InitializeMultiHopDefaults();
@@ -171,6 +180,7 @@ public sealed class MainViewModel : ObservableObject
     public ObservableCollection<string> SplitTunnelCidrs { get; }
     public ObservableCollection<string> LeakFindings { get; }
     public ObservableCollection<string> FirewallRules { get; }
+    public ObservableCollection<string> ActivityFeed { get; }
 
     public IReadOnlyList<double> DownloadSeries => _downloadHistory;
     public IReadOnlyList<double> UploadSeries => _uploadHistory;
@@ -194,6 +204,10 @@ public sealed class MainViewModel : ObservableObject
     public ICommand GeneratePqPskCommand { get; }
     public ICommand RefreshInspectorCommand { get; }
     public ICommand EnablePortableMarkerCommand { get; }
+    public ICommand NewIdentityCommand { get; }
+    public ICommand BenchmarkLatenciesCommand { get; }
+    public ICommand ApplyPresetCommand { get; }
+    public ICommand ExportDiagnosticsCommand { get; }
 
     // Experience Mode & Feature Visibility
     public ExperienceMode SelectedExperienceMode
@@ -883,12 +897,14 @@ public sealed class MainViewModel : ObservableObject
             StatusBarMessage = !string.IsNullOrWhiteSpace(_app.TunnelEngine.LastStatusMessage)
                 ? _app.TunnelEngine.LastStatusMessage
                 : $"Connected to {server.City}, {server.StateOrProvince}, {server.CountryName} ({protocol}).";
+            AddActivity($"Connected to {server.City}, {server.CountryName} ({protocol}).");
         }
         else
         {
             StatusBarMessage = !string.IsNullOrWhiteSpace(_app.TunnelEngine.LastStatusMessage)
                 ? _app.TunnelEngine.LastStatusMessage
                 : $"Failed to connect to {server.City}.";
+            AddActivity($"Connection failed for {server.City}, {server.CountryName}.");
         }
     }
 
@@ -897,6 +913,7 @@ public sealed class MainViewModel : ObservableObject
         await _app.TunnelEngine.DisconnectAsync();
         RefreshInspector();
         StatusBarMessage = "Tunnel disconnected.";
+        AddActivity("Tunnel disconnected.");
     }
 
     private async Task ConnectMultiHopAsync()
@@ -933,6 +950,164 @@ public sealed class MainViewModel : ObservableObject
         await _app.ServerDirectory.LoadAsync(string.Empty);
         PopulateServers();
         StatusBarMessage = $"Server directory refreshed ({ServerDirectoryStats}).";
+        AddActivity($"Refreshed server directory ({_app.ServerDirectory.AllServers.Count} locations).");
+    }
+
+    private async Task NewIdentityAsync()
+    {
+        bool ok = await _app.TunnelEngine.RequestNewIdentityAsync();
+        StatusBarMessage = _app.TunnelEngine.LastStatusMessage ?? (ok ? "Rotated Tor exit circuit (NEWNYM)." : "Tor ControlPort unavailable for NEWNYM.");
+        AddActivity(StatusBarMessage);
+        if (ok)
+        {
+            _ = Task.Delay(1500).ContinueWith(_ => RefreshPublicIpAsync(), TaskScheduler.Default);
+        }
+    }
+
+    private async Task BenchmarkLatenciesAsync()
+    {
+        var targets = FilteredServers.Select(r => r.Server).ToList();
+        if (targets.Count == 0)
+        {
+            StatusBarMessage = "No servers in current filter to benchmark.";
+            return;
+        }
+
+        StatusBarMessage = $"Benchmarking {targets.Count} servers...";
+        var service = new LatencyBenchmarkService();
+        IReadOnlyDictionary<string, int> measured = await service.ProbeLatenciesAsync(targets, maxConcurrency: 16, timeoutMs: 1200);
+
+        foreach (ServerRowViewModel row in FilteredServers)
+        {
+            if (measured.TryGetValue(row.Id, out int rtt))
+            {
+                row.LatencyMs = rtt;
+            }
+        }
+
+        StatusBarMessage = $"Benchmarked {measured.Count} servers.";
+        AddActivity($"Completed latency benchmark for {measured.Count} servers.");
+    }
+
+    private void ApplyPreset(string? presetKey)
+    {
+        switch (presetKey)
+        {
+            case "MaxAnonymity":
+                SelectedProtocol = VpnProtocol.TorOrbotBridge;
+                KillSwitchEnabled = true;
+                BlockIpv6Leaks = true;
+                WebRtcGuardEnabled = true;
+                DnsMode = DnsPrivacyMode.DnsOverHttps;
+                BlockAds = true;
+                BlockTrackers = true;
+                BlockMalware = true;
+                BlockPhishing = true;
+                PostQuantumPskEnabled = true;
+                ObfuscationEnabled = true;
+                StatusBarMessage = "Applied preset: Max Anonymity.";
+                break;
+
+            case "StealthDpiBypass":
+                SelectedProtocol = VpnProtocol.XrayVlessReality;
+                ObfuscationEnabled = true;
+                KillSwitchEnabled = true;
+                DnsMode = DnsPrivacyMode.DnsOverHttps;
+                BlockTrackers = true;
+                BlockMalware = true;
+                StatusBarMessage = "Applied preset: Stealth DPI Bypass.";
+                break;
+
+            case "LowLatency":
+                SelectedProtocol = VpnProtocol.WireGuard;
+                ObfuscationEnabled = false;
+                KillSwitchEnabled = true;
+                DnsMode = DnsPrivacyMode.DnsOverHttps;
+                AllowLanBypass = true;
+                StatusBarMessage = "Applied preset: Low Latency.";
+                break;
+
+            default:
+                return;
+        }
+
+        SavePreferencesSafe();
+        RefreshObfuscationPreview();
+        RefreshInspector();
+        AddActivity(StatusBarMessage);
+    }
+
+    private async Task ExportDiagnosticsAsync()
+    {
+        try
+        {
+            _app.PathResolver.EnsureDirectoriesExist();
+            string fileName = $"diagnostics-{DateTime.Now:yyyyMMdd-HHmmss}.json";
+            string filePath = Path.Combine(_app.PathResolver.LogsDirectory, fileName);
+
+            ServerLocation? active = _app.TunnelEngine.ActiveServer;
+            var payload = new
+            {
+                Version = "2.1.0",
+                ExportedAtUtc = DateTimeOffset.UtcNow,
+                PortableMode = _app.PathResolver.IsPortableMode,
+                TunnelState = _app.TunnelEngine.CurrentState.ToString(),
+                SelectedProtocol = SelectedProtocol.ToString(),
+                ActiveServer = active is null ? null : new
+                {
+                    active.Id,
+                    active.CountryCode,
+                    active.CountryName,
+                    active.City,
+                    active.LatencyMs
+                },
+                Security = new
+                {
+                    KillSwitchEnabled,
+                    PermanentKillSwitch,
+                    BlockIpv6Leaks,
+                    WebRtcGuardEnabled,
+                    DnsMode = DnsMode.ToString(),
+                    ObfuscationEnabled,
+                    PostQuantumPskEnabled
+                },
+                RecentActivity = ActivityFeed.Take(50).ToArray(),
+                FirewallRules = FirewallRules.Take(50).ToArray()
+            };
+
+            string json = JsonSerializer.Serialize(payload, new JsonSerializerOptions { WriteIndented = true });
+            await File.WriteAllTextAsync(filePath, json);
+
+            StatusBarMessage = $"Diagnostics exported to {filePath}";
+            AddActivity($"Exported sanitized diagnostics to {fileName}.");
+        }
+        catch (Exception ex)
+        {
+            StatusBarMessage = $"Diagnostics export failed: {ex.Message}";
+            AddActivity($"Diagnostics export failed: {ex.Message}");
+        }
+    }
+
+    private void AddActivity(string message)
+    {
+        string entry = $"[{DateTime.Now:HH:mm:ss}] {message}";
+        Action append = () =>
+        {
+            ActivityFeed.Insert(0, entry);
+            while (ActivityFeed.Count > 200)
+            {
+                ActivityFeed.RemoveAt(ActivityFeed.Count - 1);
+            }
+        };
+
+        if (System.Windows.Application.Current?.Dispatcher is Dispatcher dispatcher && !dispatcher.CheckAccess())
+        {
+            dispatcher.Invoke(append);
+        }
+        else
+        {
+            append();
+        }
     }
 
     private async Task ToggleKillSwitchAsync()

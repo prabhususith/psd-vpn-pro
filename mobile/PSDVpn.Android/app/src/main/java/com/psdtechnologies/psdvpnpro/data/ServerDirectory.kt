@@ -1,6 +1,8 @@
 package com.psdtechnologies.psdvpnpro.data
 
 import android.content.Context
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import java.io.BufferedReader
 import java.io.InputStreamReader
@@ -30,6 +32,15 @@ class ServerDirectory(private val servers: List<ServerLocation>) {
             .distinct()
             .sorted()
             .toList()
+    }
+
+    fun withUpdatedLatencies(updatedLatencies: Map<String, Int>): ServerDirectory {
+        if (updatedLatencies.isEmpty()) return this
+        val updated = servers.map { server ->
+            val newLatency = updatedLatencies[server.id]
+            if (newLatency != null) server.copy(latencyMs = newLatency) else server
+        }
+        return ServerDirectory(updated)
     }
 
     fun filter(
@@ -73,6 +84,12 @@ class ServerDirectory(private val servers: List<ServerLocation>) {
 
     companion object {
         private const val ASSET_FILE = "locations.index.json"
+
+        fun empty(): ServerDirectory = ServerDirectory(emptyList())
+
+        suspend fun loadFromAssetsAsync(context: Context): ServerDirectory = withContext(Dispatchers.IO) {
+            loadFromAssets(context)
+        }
 
         fun loadFromAssets(context: Context): ServerDirectory {
             val json = context.assets.open(ASSET_FILE).use { stream ->
