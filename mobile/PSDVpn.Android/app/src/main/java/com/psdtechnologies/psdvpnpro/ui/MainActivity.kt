@@ -312,6 +312,27 @@ class MainActivity : AppCompatActivity() {
             runLeakAudit()
         }
 
+        binding.btnTestDomain.setOnClickListener {
+            val domain = binding.etTestDomain.text?.toString()?.trim().orEmpty()
+            evaluateTestDomain(domain)
+        }
+        binding.btnAllowDomain.setOnClickListener {
+            val domain = binding.etTestDomain.text?.toString()?.trim().orEmpty()
+            if (domain.isNotEmpty()) {
+                prefs.addCustomDnsAllow(domain)
+                dnsBlocker?.allowDomain(domain)
+                evaluateTestDomain(domain)
+            }
+        }
+        binding.btnDenyDomain.setOnClickListener {
+            val domain = binding.etTestDomain.text?.toString()?.trim().orEmpty()
+            if (domain.isNotEmpty()) {
+                prefs.addCustomDnsDeny(domain)
+                dnsBlocker?.addBlockedDomain(domain)
+                evaluateTestDomain(domain)
+            }
+        }
+
         binding.btnRefreshIp.setOnClickListener {
             refreshPublicIp(silent = false)
         }
@@ -823,6 +844,30 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun evaluateTestDomain(domain: String) {
+        if (domain.isBlank()) {
+            binding.tvTestDomainResult.text = "Enter a domain name to test."
+            return
+        }
+        val normalized = com.psdtechnologies.psdvpnpro.data.DnsBlocker.normalizeDomain(domain)
+        val isCustomAllow = prefs.getCustomDnsAllowlist().contains(normalized)
+        val isCustomDeny = prefs.getCustomDnsDenylist().contains(normalized)
+        val blocked = when {
+            isCustomAllow -> false
+            isCustomDeny -> true
+            else -> dnsBlocker?.isBlocked(normalized) == true
+        }
+        val status = if (blocked) {
+            if (isCustomDeny) "BLOCKED (CustomDeny) -> $normalized"
+            else "BLOCKED (DnsBlocker) -> $normalized"
+        } else {
+            if (isCustomAllow) "ALLOWED (Allowlist) -> $normalized"
+            else "ALLOWED (Clean) -> $normalized"
+        }
+        binding.tvTestDomainResult.text = status
+        appendActivityLog("DNS Test: $status")
+    }
+
     private fun runLeakAudit() {
         binding.btnLeakAudit.isEnabled = false
         binding.btnLeakAudit.text = "Auditing..."
@@ -1009,7 +1054,7 @@ class MainActivity : AppCompatActivity() {
         }
         binding.tvSessionUptime.text = "Uptime: ${PSDVpnService.formatUptime(uptimeMs)}"
         binding.tvTrafficStats.text =
-            "RX: ${PSDVpnService.formatBytes(snapshot.rxBytes)} | TX: ${PSDVpnService.formatBytes(snapshot.txBytes)}"
+            "RX: ${PSDVpnService.formatBytes(snapshot.rxBytes)} | TX: ${PSDVpnService.formatBytes(snapshot.txBytes)} | Peak: ${PSDVpnService.formatBytes(snapshot.peakRxBps / 8)}/s"
 
         if (binding.switchAdBlock.isChecked != prefs.adBlockEnabled) {
             isSyncingUi = true

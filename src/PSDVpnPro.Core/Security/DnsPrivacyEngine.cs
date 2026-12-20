@@ -105,6 +105,18 @@ public sealed class DnsPrivacyEngine : IDnsPrivacyEngine
 
         var prefs = preferences ?? new VpnPreferences();
 
+        if (prefs.CustomDnsAllowlist is { Count: > 0 } &&
+            MatchesCustomList(normalized, prefs.CustomDnsAllowlist))
+        {
+            return new DnsBlockDecision(normalized, false, "Allowlist", normalized);
+        }
+
+        if (prefs.CustomDnsDenylist is { Count: > 0 } &&
+            MatchesCustomList(normalized, prefs.CustomDnsDenylist))
+        {
+            return new DnsBlockDecision(normalized, true, "CustomDeny", normalized);
+        }
+
         lock (_sync)
         {
             if (prefs.BlockMalware && TryMatchCategory(normalized, "malware", out var malwareRule))
@@ -182,6 +194,21 @@ public sealed class DnsPrivacyEngine : IDnsPrivacyEngine
             candidate = candidate[(dotIndex + 1)..];
         }
 
+        return false;
+    }
+
+    private static bool MatchesCustomList(string normalizedDomain, IEnumerable<string> rules)
+    {
+        foreach (string rawRule in rules)
+        {
+            string rule = NormalizeDomain(rawRule);
+            if (string.IsNullOrEmpty(rule)) continue;
+            if (string.Equals(normalizedDomain, rule, StringComparison.OrdinalIgnoreCase) ||
+                normalizedDomain.EndsWith($".{rule}", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
         return false;
     }
 

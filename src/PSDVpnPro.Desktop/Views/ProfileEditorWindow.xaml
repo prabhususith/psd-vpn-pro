@@ -26,13 +26,33 @@
         </DockPanel>
 
         <GroupBox Grid.Row="1" Header="Paste Configuration (.conf / .ovpn / ss:// / vless:// / Sing-box or Xray JSON)" Margin="0,0,0,10">
-            <TextBox x:Name="ConfigTextBox"
-                     AcceptsReturn="True"
-                     VerticalScrollBarVisibility="Auto"
-                     HorizontalScrollBarVisibility="Auto"
-                     VerticalContentAlignment="Top"
-                     FontFamily="Consolas"
-                     FontSize="12" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="ConfigTextBox"
+                         Grid.Column="0"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Auto"
+                         VerticalContentAlignment="Top"
+                         FontFamily="Consolas"
+                         FontSize="12" />
+                <Border Grid.Column="1"
+                        Margin="10,0,0,0"
+                        Padding="8"
+                        Background="White"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        VerticalAlignment="Top">
+                    <StackPanel>
+                        <Canvas x:Name="QrPreviewCanvas" Width="168" Height="168" Background="White" />
+                        <TextBlock Text="QR Profile Preview" Foreground="#0F172A" FontSize="11" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
         </GroupBox>
 
         <GroupBox Grid.Row="2" Header="Curve25519 Keypair &amp; Post-Quantum PSK Generator" Margin="0,0,0,10">
@@ -63,6 +83,7 @@
                    Margin="0,0,0,10" />
 
         <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Render QR" Width="105" Margin="0,0,8,0" Click="OnRenderQrClick" />
             <Button Content="Validate &amp; Parse" Width="130" Margin="0,0,8,0" Click="OnValidateClick" />
             <Button x:Name="ConnectButton"
                     Style="{StaticResource AccentButtonStyle}"

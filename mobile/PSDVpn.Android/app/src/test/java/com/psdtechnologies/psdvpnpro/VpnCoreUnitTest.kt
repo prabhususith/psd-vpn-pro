@@ -172,6 +172,12 @@ class VpnCoreUnitTest {
         assertTrue(prefs.getFavoriteServerIds().contains("in-chennai-01"))
         assertFalse(prefs.toggleFavoriteServer("in-chennai-01"))
         assertFalse(prefs.getFavoriteServerIds().contains("in-chennai-01"))
+
+        prefs.addCustomDnsAllow("allowed-example.com")
+        assertTrue(prefs.getCustomDnsAllowlist().contains("allowed-example.com"))
+        prefs.addCustomDnsDeny("allowed-example.com")
+        assertTrue(prefs.getCustomDnsDenylist().contains("allowed-example.com"))
+        assertFalse(prefs.getCustomDnsAllowlist().contains("allowed-example.com"))
     }
 
     @Test

@@ -66,6 +66,12 @@ public sealed class MainViewModel : ObservableObject
     private string _obfuscationPreview = string.Empty;
     private string _rawInspectorText = "No active tunnel configuration generated yet.";
     private string _leakAuditSummary = "No leak audit run yet. Click Run Leak Self-Test to verify.";
+    private string _testDomainInput = string.Empty;
+    private string _testDomainResult = "Enter any domain (e.g. ads-0001.blocked-domain.com) to test.";
+    private double _peakDownMbps;
+    private double _peakUpMbps;
+    private string _peakSpeedsText = "Peak: 0.00 Mbps down / 0.00 Mbps up";
+    private int _watchdogTicks;
 
     public MainViewModel(App app)
     {
@@ -134,6 +140,9 @@ public sealed class MainViewModel : ObservableObject
         BenchmarkLatenciesCommand = new AsyncRelayCommand(BenchmarkLatenciesAsync);
         ApplyPresetCommand = new RelayCommand(param => ApplyPreset(param as string));
         ExportDiagnosticsCommand = new AsyncRelayCommand(ExportDiagnosticsAsync);
+        TestDomainCommand = new RelayCommand(TestDnsDomain);
+        AddAllowDomainCommand = new RelayCommand(AddAllowDomain);
+        AddDenyDomainCommand = new RelayCommand(AddDenyDomain);
 
         for (int i = 0; i < MaxGraphSamples; i++)
         {
@@ -208,6 +217,27 @@ public sealed class MainViewModel : ObservableObject
     public ICommand BenchmarkLatenciesCommand { get; }
     public ICommand ApplyPresetCommand { get; }
     public ICommand ExportDiagnosticsCommand { get; }
+    public ICommand TestDomainCommand { get; }
+    public ICommand AddAllowDomainCommand { get; }
+    public ICommand AddDenyDomainCommand { get; }
+
+    public string TestDomainInput
+    {
+        get => _testDomainInput;
+        set => SetProperty(ref _testDomainInput, value);
+    }
+
+    public string TestDomainResult
+    {
+        get => _testDomainResult;
+        private set => SetProperty(ref _testDomainResult, value);
+    }
+
+    public string PeakSpeedsText
+    {
+        get => _peakSpeedsText;
+        private set => SetProperty(ref _peakSpeedsText, value);
+    }
 
     // Experience Mode & Feature Visibility
     public ExperienceMode SelectedExperienceMode
@@ -1465,6 +1495,9 @@ public sealed class MainViewModel : ObservableObject
 
         DownloadSpeedText = $"{downMbps:0.00} Mbps";
         UploadSpeedText = $"{upMbps:0.00} Mbps";
+        if (downMbps > _peakDownMbps) _peakDownMbps = downMbps;
+        if (upMbps > _peakUpMbps) _peakUpMbps = upMbps;
+        PeakSpeedsText = $"Peak: {_peakDownMbps:0.00} Mbps down / {_peakUpMbps:0.00} Mbps up";
         LatencyText = sample.LatencyMs > 0 ? $"{sample.LatencyMs} ms" : "-- ms";
         TotalTrafficText = $"{sample.TotalBytesReceived / 1_048_576.0:0.0} MB down / {sample.TotalBytesSent / 1_048_576.0:0.0} MB up";
         PacketLossText = $"{sample.PacketLossPercent:0.0}%";
@@ -1489,6 +1522,58 @@ public sealed class MainViewModel : ObservableObject
         if (_uploadHistory.Count > MaxGraphSamples) _uploadHistory.RemoveAt(0);
 
         SampleTick++;
+
+        if (_app.TunnelEngine.CurrentState == TunnelState.Connected && ++_watchdogTicks >= 10)
+        {
+            _watchdogTicks = 0;
+            if (!_app.TunnelEngine.CheckLiveProcessesHealthy())
+            {
+                AddActivity("Watchdog detected unexpected tunnel exit; attempting recovery.");
+                _ = _app.TunnelEngine.CheckAndRecoverWatchdogAsync();
+            }
+        }
+    }
+
+    private void TestDnsDomain()
+    {
+        string domain = TestDomainInput?.Trim() ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(domain))
+        {
+            TestDomainResult = "Enter a domain name to test.";
+            return;
+        }
+
+        DnsBlockDecision decision = _app.DnsPrivacyEngine.EvaluateDomain(domain, _app.Preferences);
+        TestDomainResult = decision.Blocked
+            ? $"BLOCKED ({decision.Category}) -> matched '{decision.MatchedRule}'"
+            : $"ALLOWED ({decision.Category ?? "Clean"}) -> '{decision.Domain}'";
+        AddActivity($"DNS Test '{decision.Domain}': {TestDomainResult}");
+    }
+
+    private void AddAllowDomain()
+    {
+        string domain = TestDomainInput?.Trim() ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(domain)) return;
+        _app.Preferences.CustomDnsDenylist.RemoveAll(d => string.Equals(d, domain, StringComparison.OrdinalIgnoreCase));
+        if (!_app.Preferences.CustomDnsAllowlist.Contains(domain, StringComparer.OrdinalIgnoreCase))
+        {
+            _app.Preferences.CustomDnsAllowlist.Add(domain);
+            SavePreferencesSafe();
+        }
+        TestDnsDomain();
+    }
+
+    private void AddDenyDomain()
+    {
+        string domain = TestDomainInput?.Trim() ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(domain)) return;
+        _app.Preferences.CustomDnsAllowlist.RemoveAll(d => string.Equals(d, domain, StringComparison.OrdinalIgnoreCase));
+        if (!_app.Preferences.CustomDnsDenylist.Contains(domain, StringComparer.OrdinalIgnoreCase))
+        {
+            _app.Preferences.CustomDnsDenylist.Add(domain);
+            SavePreferencesSafe();
+        }
+        TestDnsDomain();
     }
 
     private async Task RefreshPublicIpAsync()

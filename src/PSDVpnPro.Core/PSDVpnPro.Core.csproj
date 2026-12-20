@@ -8,8 +8,8 @@
     <Company>PSD Technologies</Company>
     <Authors>Prabhu Kannan (PSD Technologies)</Authors>
     <Copyright>Copyright (c) 2026 Prabhu Kannan (PSD Technologies) | prabhukannanmail@gmail.com</Copyright>
-    <Version>2.1.0</Version>
-    <FileVersion>2.1.0.0</FileVersion>
-    <AssemblyVersion>2.1.0.0</AssemblyVersion>
+    <Version>2.2.0</Version>
+    <FileVersion>2.2.0.0</FileVersion>
+    <AssemblyVersion>2.2.0.0</AssemblyVersion>
   </PropertyGroup>
 </Project>

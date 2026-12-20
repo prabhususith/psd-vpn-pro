@@ -18,7 +18,7 @@
 
         <StackPanel Grid.Row="0">
             <TextBlock Text="PSD VPN Pro" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" />
-            <TextBlock Text="Version 2.1.0 (net8.0-windows)" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,14" />
+            <TextBlock Text="Version 2.2.0 (net8.0-windows)" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,14" />
 
             <Border Background="{DynamicResource SurfaceBrush}"
                     BorderBrush="{DynamicResource BorderBrush}"

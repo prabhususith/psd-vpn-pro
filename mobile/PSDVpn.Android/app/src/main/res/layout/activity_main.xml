@@ -486,6 +486,56 @@
                             android:layout_weight="1"
                             android:text="@string/action_run_leak_audit" />
                     </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etTestDomain"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="Test domain (e.g. ads-0001.blocked-domain.com)"
+                            android:inputType="textUri"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnTestDomain"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:text="Test" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAllowDomain"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:text="Allow" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnDenyDomain"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:text="Deny" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvTestDomainResult"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Enter any domain to test against DNS blocklist and custom rules."
+                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                        android:textColor="?android:textColorSecondary" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

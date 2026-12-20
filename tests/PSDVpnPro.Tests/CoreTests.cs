@@ -920,4 +920,42 @@ public sealed class CoreTests
         Assert.InRange(results["local-test-001"], 1, 1000);
         Assert.Equal(42, results["offline-test-002"]);
     }
+
+    [Fact]
+    public void DnsPrivacyEngine_CustomAllowlistAndDenylist_OverrideBlocklists()
+    {
+        var engine = new DnsPrivacyEngine();
+        var prefs = new VpnPreferences
+        {
+            CustomDnsAllowlist = new List<string> { "allowed-partner.com" },
+            CustomDnsDenylist = new List<string> { "blocked-custom.net" }
+        };
+
+        DnsBlockDecision allowed = engine.EvaluateDomain("sub.allowed-partner.com", prefs);
+        Assert.False(allowed.Blocked);
+        Assert.Equal("Allowlist", allowed.Category);
+
+        DnsBlockDecision denied = engine.EvaluateDomain("tracker.blocked-custom.net", prefs);
+        Assert.True(denied.Blocked);
+        Assert.Equal("CustomDeny", denied.Category);
+    }
+
+    [Fact]
+    public void QrCodeMatrix_EncodeText_ProducesSquareFinderMatrix()
+    {
+        bool[,] matrix = QrCodeMatrix.EncodeText("ss://YWVzLTI1Ni1nY206cGFzc3dvcmQ=@198.51.100.1:8388#TestNode");
+        int size = matrix.GetLength(0);
+        Assert.Equal(size, matrix.GetLength(1));
+        Assert.True(size >= 25);
+        // Top-left finder pattern corner and center
+        Assert.True(matrix[0, 0]);
+        Assert.True(matrix[3, 3]);
+    }
+
+    [Fact]
+    public void VpnTunnelEngine_CheckLiveProcessesHealthy_ReturnsTrueInSimulationMode()
+    {
+        using var engine = new VpnTunnelEngine(new KillSwitchService(), new MultiHopRouter());
+        Assert.True(engine.CheckLiveProcessesHealthy());
+    }
 }

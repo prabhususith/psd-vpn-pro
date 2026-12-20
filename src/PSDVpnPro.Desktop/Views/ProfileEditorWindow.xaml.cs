@@ -2,8 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Shapes;
 using PSDVpnPro.Core.Models;
+using PSDVpnPro.Core.Protocols;
 
 namespace PSDVpnPro.Desktop.Views;
 
@@ -73,6 +76,7 @@ public partial class ProfileEditorWindow : Window
 
             _parsedProfile = profile;
             ConnectButton.IsEnabled = true;
+            RenderQrMatrix(raw);
             SetValidationMessage(
                 $"Valid {profile.Protocol} profile '{profile.Name}' -> {profile.EndpointHost}:{profile.EndpointPort} (MTU {profile.Mtu}).",
                 isError: false);
@@ -94,6 +98,42 @@ public partial class ProfileEditorWindow : Window
 
         await _onConnectProfile(_parsedProfile);
         Close();
+    }
+
+    private void OnRenderQrClick(object sender, RoutedEventArgs e)
+    {
+        string raw = ConfigTextBox.Text?.Trim() ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            SetValidationMessage("Enter a profile or URI to render its QR preview.", isError: true);
+            return;
+        }
+        RenderQrMatrix(raw);
+        SetValidationMessage("Rendered QR profile preview.", isError: false);
+    }
+
+    private void RenderQrMatrix(string text)
+    {
+        QrPreviewCanvas.Children.Clear();
+        bool[,] matrix = QrCodeMatrix.EncodeText(text);
+        int size = matrix.GetLength(0);
+        double cell = QrPreviewCanvas.Width / size;
+        for (int r = 0; r < size; r++)
+        {
+            for (int c = 0; c < size; c++)
+            {
+                if (!matrix[r, c]) continue;
+                var rect = new Rectangle
+                {
+                    Width = cell,
+                    Height = cell,
+                    Fill = Brushes.Black
+                };
+                Canvas.SetLeft(rect, c * cell);
+                Canvas.SetTop(rect, r * cell);
+                QrPreviewCanvas.Children.Add(rect);
+            }
+        }
     }
 
     private void SetValidationMessage(string message, bool isError)

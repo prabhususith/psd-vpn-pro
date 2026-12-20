@@ -203,4 +203,6 @@ public sealed class VpnPreferences
     public int LocalSocks5Port { get; set; } = 10808;
     public bool EnableLocalSocks5Proxy { get; set; } = false;
     public string? LastSelectedServerId { get; set; }
+    public List<string> CustomDnsAllowlist { get; set; } = new();
+    public List<string> CustomDnsDenylist { get; set; } = new();
 }

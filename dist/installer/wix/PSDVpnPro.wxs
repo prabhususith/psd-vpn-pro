@@ -1,11 +1,11 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package Name="PSD VPN Pro"
            Manufacturer="Prabhu Kannan (PSD Technologies)"
-           Version="2.1.0.0"
+           Version="2.2.0.0"
            UpgradeCode="8A7F4C21-6E3B-4B9E-9D1A-5E3F8B2C1D90"
            Scope="perMachine"
            InstallerVersion="500">
-    <SummaryInformation Description="PSD VPN Pro v2.1.0 Installer (Prabhu Kannan / PSD Technologies)"
+    <SummaryInformation Description="PSD VPN Pro v2.2.0 Installer (Prabhu Kannan / PSD Technologies)"
                         Manufacturer="Prabhu Kannan (PSD Technologies)" />
     <MajorUpgrade DowngradeErrorMessage="A newer version of PSD VPN Pro is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />

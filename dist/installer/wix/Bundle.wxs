@@ -1,7 +1,7 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
   <Bundle Name="PSD VPN Pro"
-          Version="2.1.0.0"
+          Version="2.2.0.0"
           Manufacturer="Prabhu Kannan (PSD Technologies)"
           UpgradeCode="C7E1A590-41F2-4D88-B9C3-2D1E0F9A8B7C"
           AboutUrl="https://github.com/prabhususith/psd-vpn-pro">

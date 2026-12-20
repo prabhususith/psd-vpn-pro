@@ -59,6 +59,8 @@ class PSDVpnService : VpnService() {
         val packetsProcessed: Long = 0L,
         val rxBytes: Long = 0L,
         val txBytes: Long = 0L,
+        val peakRxBps: Long = 0L,
+        val peakTxBps: Long = 0L,
         val connectedSinceMs: Long = 0L,
         val statusMessage: String = "Ready"
     )
@@ -75,6 +77,10 @@ class PSDVpnService : VpnService() {
 
     private val rxBytes = AtomicLong(0L)
     private val txBytes = AtomicLong(0L)
+    private val peakRxBps = AtomicLong(0L)
+    private val peakTxBps = AtomicLong(0L)
+    private val lastPollRxBytes = AtomicLong(0L)
+    private val lastPollTxBytes = AtomicLong(0L)
     private val blockedCount = AtomicInteger(0)
     private val packetsProcessedCount = AtomicLong(0L)
 
@@ -91,6 +97,12 @@ class PSDVpnService : VpnService() {
     private val statsTicker = object : Runnable {
         override fun run() {
             if (!isRunning.get()) return
+            if (!isTorAlive()) {
+                Log.w(TAG, "Watchdog detected unexpected Tor exit; recovering tunnel")
+                tearDownTunnelOnly()
+                startTunnel()
+                return
+            }
             pollTProxyStats()
             val server = activeServer ?: resolveSelectedServer()
             val protocol = activeProtocol
@@ -597,6 +609,12 @@ class PSDVpnService : VpnService() {
                 val tx = stats[1].coerceAtLeast(0L)
                 val rxPackets = stats[2].coerceAtLeast(0L)
                 val rx = stats[3].coerceAtLeast(0L)
+                val prevTx = lastPollTxBytes.getAndSet(tx)
+                val prevRx = lastPollRxBytes.getAndSet(rx)
+                val deltaTxBps = ((tx - prevTx).coerceAtLeast(0L) * 8L) / 2L
+                val deltaRxBps = ((rx - prevRx).coerceAtLeast(0L) * 8L) / 2L
+                if (deltaTxBps > peakTxBps.get()) peakTxBps.set(deltaTxBps)
+                if (deltaRxBps > peakRxBps.get()) peakRxBps.set(deltaRxBps)
                 txBytes.set(tx)
                 rxBytes.set(rx)
                 packetsProcessedCount.set(txPackets + rxPackets)
@@ -687,6 +705,8 @@ class PSDVpnService : VpnService() {
             packetsProcessed = packetsProcessedCount.get(),
             rxBytes = rxBytes.get(),
             txBytes = txBytes.get(),
+            peakRxBps = peakRxBps.get(),
+            peakTxBps = peakTxBps.get(),
             connectedSinceMs = connectedSinceMs,
             statusMessage = statusMessage
         )

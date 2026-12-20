@@ -134,6 +134,36 @@ class VpnPreferences(private val prefs: SharedPreferences) {
         return prefs.getStringSet(KEY_DISALLOWED_PACKAGES, emptySet())?.toSet() ?: emptySet()
     }
 
+    fun getCustomDnsAllowlist(): Set<String> {
+        return prefs.getStringSet(KEY_CUSTOM_DNS_ALLOWLIST, emptySet())?.toSet() ?: emptySet()
+    }
+
+    fun addCustomDnsAllow(domain: String) {
+        val norm = domain.trim().lowercase()
+        if (norm.isEmpty()) return
+        val allow = getCustomDnsAllowlist().toMutableSet().apply { add(norm) }
+        val deny = getCustomDnsDenylist().toMutableSet().apply { remove(norm) }
+        prefs.edit()
+            .putStringSet(KEY_CUSTOM_DNS_ALLOWLIST, allow)
+            .putStringSet(KEY_CUSTOM_DNS_DENYLIST, deny)
+            .apply()
+    }
+
+    fun getCustomDnsDenylist(): Set<String> {
+        return prefs.getStringSet(KEY_CUSTOM_DNS_DENYLIST, emptySet())?.toSet() ?: emptySet()
+    }
+
+    fun addCustomDnsDeny(domain: String) {
+        val norm = domain.trim().lowercase()
+        if (norm.isEmpty()) return
+        val deny = getCustomDnsDenylist().toMutableSet().apply { add(norm) }
+        val allow = getCustomDnsAllowlist().toMutableSet().apply { remove(norm) }
+        prefs.edit()
+            .putStringSet(KEY_CUSTOM_DNS_DENYLIST, deny)
+            .putStringSet(KEY_CUSTOM_DNS_ALLOWLIST, allow)
+            .apply()
+    }
+
     fun setDisallowedPackages(packages: Set<String>) {
         prefs.edit().putStringSet(KEY_DISALLOWED_PACKAGES, packages.toSet()).apply()
     }
@@ -205,5 +235,7 @@ class VpnPreferences(private val prefs: SharedPreferences) {
         private const val KEY_MULTIHOP_EXIT = "multihop_exit_id"
         private const val KEY_IMPORTED_PROFILES_COUNT = "imported_profiles_count"
         private const val KEY_LAST_IMPORTED_PROFILE = "last_imported_profile"
+        private const val KEY_CUSTOM_DNS_ALLOWLIST = "custom_dns_allowlist"
+        private const val KEY_CUSTOM_DNS_DENYLIST = "custom_dns_denylist"
     }
 }

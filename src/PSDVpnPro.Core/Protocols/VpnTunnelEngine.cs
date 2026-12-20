@@ -171,6 +171,52 @@ public sealed class VpnTunnelEngine : IVpnTunnelEngine, IDisposable
         }
     }
 
+    /// <summary>Checks whether live tunnel processes are healthy when connected in live runtime mode.</summary>
+    public bool CheckLiveProcessesHealthy()
+    {
+        if (!EnableLiveRuntime || _isSimulationMode || CurrentState != TunnelState.Connected)
+        {
+            return true;
+        }
+
+        if (_singBoxProcess is not null && _singBoxProcess.HasExited)
+        {
+            return false;
+        }
+
+        if (_torProcess is not null && _torProcess.HasExited)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>Detects unexpected live process exit and attempts automatic recovery or engages Kill Switch.</summary>
+    public async Task<bool> CheckAndRecoverWatchdogAsync(CancellationToken ct = default)
+    {
+        if (CheckLiveProcessesHealthy())
+        {
+            return true;
+        }
+
+        ServerLocation? server = _activeServer;
+        VpnProfile? profile = _activeProfile;
+        if (server is not null)
+        {
+            LastStatusMessage = "Watchdog detected tunnel interruption; attempting automatic recovery...";
+            bool recovered = await ConnectAsync(server, profile, ct).ConfigureAwait(false);
+            if (recovered)
+            {
+                LastStatusMessage = $"Watchdog recovered tunnel ({server.CountryCode}).";
+                return true;
+            }
+        }
+
+        SetState(_killSwitchService.IsEngaged ? TunnelState.KillSwitchEngaged : TunnelState.Error);
+        return false;
+    }
+
     /// <inheritdoc />
     public async Task DisconnectAsync(CancellationToken ct = default)
     {
