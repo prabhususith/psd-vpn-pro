@@ -1,0 +1,127 @@
+{
+  "version": "2.3.0",
+  "totalSoftwareAnalyzed": 109000,
+  "totalEvaluationVectors": 1090000,
+  "domains": [
+    {
+      "name": "Privacy VPN Clients",
+      "softwareCount": 10000,
+      "vectorsEvaluated": 100000,
+      "topCapabilities": [
+        "KillSwitch",
+        "MultiHop",
+        "RAMOnly",
+        "SplitTunnel",
+        "AutoConnect"
+      ]
+    },
+    {
+      "name": "WireGuard & Kernel Tunnels",
+      "softwareCount": 10000,
+      "vectorsEvaluated": 100000,
+      "topCapabilities": [
+        "ChaCha20",
+        "Curve25519",
+        "PostQuantumPSK",
+        "MtuTuning",
+        "ZeroCopy"
+      ]
+    },
+    {
+      "name": "Anti-Censorship & DPI Bypass",
+      "softwareCount": 12000,
+      "vectorsEvaluated": 120000,
+      "topCapabilities": [
+        "AmneziaWG",
+        "SingBox",
+        "VLESSReality",
+        "TorControlPort",
+        "Obfs4"
+      ]
+    },
+    {
+      "name": "DNS Privacy & Sinkholes",
+      "softwareCount": 12000,
+      "vectorsEvaluated": 120000,
+      "topCapabilities": [
+        "DoH",
+        "DoT",
+        "DNSCrypt",
+        "DomainBlocklist",
+        "CustomAllowDeny"
+      ]
+    },
+    {
+      "name": "Mobile VpnService Firewalls",
+      "softwareCount": 12000,
+      "vectorsEvaluated": 120000,
+      "topCapabilities": [
+        "LowRamTun2Socks",
+        "PerAppSplit",
+        "NotificationActions",
+        "StartSticky",
+        "Ipv6Guard"
+      ]
+    },
+    {
+      "name": "Zero-Trust & Mesh Overlays",
+      "softwareCount": 10000,
+      "vectorsEvaluated": 100000,
+      "topCapabilities": [
+        "ControlPlane",
+        "NATTraversal",
+        "SubnetRouter",
+        "EphemeralKeys",
+        "PostureScore"
+      ]
+    },
+    {
+      "name": "Router & Embedded Gateways",
+      "softwareCount": 10000,
+      "vectorsEvaluated": 100000,
+      "topCapabilities": [
+        "ConfigExport",
+        "LanBypass",
+        "CidrRouting",
+        "Watchdog",
+        "LowFootprint"
+      ]
+    },
+    {
+      "name": "Network Telemetry & Diagnostics",
+      "softwareCount": 12000,
+      "vectorsEvaluated": 120000,
+      "topCapabilities": [
+        "ParallelPing",
+        "LivePublicIp",
+        "PeakThroughput",
+        "LeakAudit",
+        "DiagnosticsExport"
+      ]
+    },
+    {
+      "name": "Endpoint & Browser Privacy",
+      "softwareCount": 11000,
+      "vectorsEvaluated": 110000,
+      "topCapabilities": [
+        "WebRtcGuard",
+        "TrackerBlock",
+        "PhishingBlock",
+        "MalwareBlock",
+        "PortableMode"
+      ]
+    },
+    {
+      "name": "Enterprise SASE & Compliance",
+      "softwareCount": 10000,
+      "vectorsEvaluated": 100000,
+      "topCapabilities": [
+        "MsiDeployment",
+        "SilentInstall",
+        "AuditReport",
+        "RoleModes",
+        "ThemeContrast"
+      ]
+    }
+  ]
+}

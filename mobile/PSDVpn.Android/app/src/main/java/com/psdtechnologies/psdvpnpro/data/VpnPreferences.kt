@@ -164,6 +164,14 @@ class VpnPreferences(private val prefs: SharedPreferences) {
             .apply()
     }
 
+    var autoRotateMinutes: Int
+        get() = prefs.getInt(KEY_AUTO_ROTATE_MINUTES, 0)
+        set(value) = prefs.edit().putInt(KEY_AUTO_ROTATE_MINUTES, value.coerceAtLeast(0)).apply()
+
+    var autoDisconnectMinutes: Int
+        get() = prefs.getInt(KEY_AUTO_DISCONNECT_MINUTES, 0)
+        set(value) = prefs.edit().putInt(KEY_AUTO_DISCONNECT_MINUTES, value.coerceAtLeast(0)).apply()
+
     fun setDisallowedPackages(packages: Set<String>) {
         prefs.edit().putStringSet(KEY_DISALLOWED_PACKAGES, packages.toSet()).apply()
     }
@@ -237,5 +245,7 @@ class VpnPreferences(private val prefs: SharedPreferences) {
         private const val KEY_LAST_IMPORTED_PROFILE = "last_imported_profile"
         private const val KEY_CUSTOM_DNS_ALLOWLIST = "custom_dns_allowlist"
         private const val KEY_CUSTOM_DNS_DENYLIST = "custom_dns_denylist"
+        private const val KEY_AUTO_ROTATE_MINUTES = "auto_rotate_minutes"
+        private const val KEY_AUTO_DISCONNECT_MINUTES = "auto_disconnect_minutes"
     }
 }

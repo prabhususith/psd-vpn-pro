@@ -124,6 +124,16 @@
                             android:textColor="@color/psd_on_surface_variant" />
 
                         <TextView
+                            android:id="@+id/tvPostureScore"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:text="Posture: 55/100"
+                            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                            android:textColor="#22C55E"
+                            android:textStyle="bold" />
+
+                        <TextView
                             android:id="@+id/tvTrafficStats"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -745,6 +755,16 @@
                             android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
                             android:textColor="@color/psd_on_surface"
                             android:textStyle="bold" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnScanAdapters"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="6dp"
+                            android:minHeight="0dp"
+                            android:paddingHorizontal="10dp"
+                            android:text="Adapters" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnExportDiagnostics"

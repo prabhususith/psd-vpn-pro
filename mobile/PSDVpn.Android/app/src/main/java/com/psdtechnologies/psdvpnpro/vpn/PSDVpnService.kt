@@ -88,6 +88,9 @@ class PSDVpnService : VpnService() {
     private var connectedSinceMs: Long = 0L
 
     @Volatile
+    private var lastRotationAtMs: Long = 0L
+
+    @Volatile
     private var activeServer: ServerLocation? = null
 
     @Volatile
@@ -104,6 +107,17 @@ class PSDVpnService : VpnService() {
                 return
             }
             pollTProxyStats()
+            val nowMs = System.currentTimeMillis()
+            val rotateMins = prefs.autoRotateMinutes
+            if (rotateMins > 0 && lastRotationAtMs > 0L && (nowMs - lastRotationAtMs) >= rotateMins * 60_000L) {
+                lastRotationAtMs = nowMs
+                rotateTorIdentity()
+            }
+            val autoOffMins = prefs.autoDisconnectMinutes
+            if (autoOffMins > 0 && connectedSinceMs > 0L && (nowMs - connectedSinceMs) >= autoOffMins * 60_000L) {
+                stopTunnel()
+                return
+            }
             val server = activeServer ?: resolveSelectedServer()
             val protocol = activeProtocol
             publishSnapshot(
@@ -481,6 +495,7 @@ class PSDVpnService : VpnService() {
                 txBytes.set(0L)
                 packetsProcessedCount.set(0L)
                 connectedSinceMs = System.currentTimeMillis()
+            lastRotationAtMs = connectedSinceMs
 
                 publishSnapshot(
                     state = TunnelState.CONNECTED,

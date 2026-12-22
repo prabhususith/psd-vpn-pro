@@ -178,6 +178,11 @@ class VpnCoreUnitTest {
         prefs.addCustomDnsDeny("allowed-example.com")
         assertTrue(prefs.getCustomDnsDenylist().contains("allowed-example.com"))
         assertFalse(prefs.getCustomDnsAllowlist().contains("allowed-example.com"))
+
+        prefs.autoRotateMinutes = 10
+        prefs.autoDisconnectMinutes = 60
+        assertEquals(10, prefs.autoRotateMinutes)
+        assertEquals(60, prefs.autoDisconnectMinutes)
     }
 
     @Test

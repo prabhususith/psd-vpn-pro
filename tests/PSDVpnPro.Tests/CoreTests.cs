@@ -958,4 +958,27 @@ public sealed class CoreTests
         using var engine = new VpnTunnelEngine(new KillSwitchService(), new MultiHopRouter());
         Assert.True(engine.CheckLiveProcessesHealthy());
     }
+
+    [Fact]
+    public void LanDiscoveryService_ComputePostureScore_And_GetActiveAdapters_WorkCorrectly()
+    {
+        var prefs = new VpnPreferences
+        {
+            KillSwitchEnabled = true,
+            DnsMode = DnsPrivacyMode.DnsOverHttps,
+            BlockAds = true,
+            BlockIpv6Leaks = true,
+            WebRtcGuardEnabled = true,
+            EphemeralRamOnlyMode = true
+        };
+
+        int disconnectedScore = LanDiscoveryService.ComputePostureScore(prefs, TunnelState.Disconnected, null);
+        int connectedScore = LanDiscoveryService.ComputePostureScore(prefs, TunnelState.Connected, null);
+        Assert.Equal(65, disconnectedScore);
+        Assert.Equal(100, connectedScore);
+
+        var lan = new LanDiscoveryService();
+        IReadOnlyList<LocalAdapterInfo> adapters = lan.GetActiveAdapters();
+        Assert.NotNull(adapters);
+    }
 }

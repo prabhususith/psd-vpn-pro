@@ -72,6 +72,11 @@ public sealed class MainViewModel : ObservableObject
     private double _peakUpMbps;
     private string _peakSpeedsText = "Peak: 0.00 Mbps down / 0.00 Mbps up";
     private int _watchdogTicks;
+    private int _autoRotateMinutes;
+    private int _autoDisconnectMinutes;
+    private DateTimeOffset _lastRotationAt = DateTimeOffset.UtcNow;
+    private string _postureScoreText = "55 / 100";
+    private readonly LanDiscoveryService _lanDiscovery = new();
 
     public MainViewModel(App app)
     {
@@ -104,6 +109,9 @@ public sealed class MainViewModel : ObservableObject
         LeakFindings = new ObservableCollection<string>();
         FirewallRules = new ObservableCollection<string>();
         ActivityFeed = new ObservableCollection<string>();
+        LocalAdapters = new ObservableCollection<LocalAdapterInfo>();
+        AutoRotateOptions = new[] { 0, 10, 30 };
+        AutoDisconnectOptions = new[] { 0, 15, 30, 60, 240 };
 
         ConnectFastestCommand = new AsyncRelayCommand(ConnectFastestAsync);
         ConnectSelectedCommand = new AsyncRelayCommand(ConnectSelectedAsync, () => SelectedServerRow is not null);
@@ -143,6 +151,10 @@ public sealed class MainViewModel : ObservableObject
         TestDomainCommand = new RelayCommand(TestDnsDomain);
         AddAllowDomainCommand = new RelayCommand(AddAllowDomain);
         AddDenyDomainCommand = new RelayCommand(AddDenyDomain);
+        ScanAdaptersCommand = new RelayCommand(ScanLocalAdapters);
+        ExportWireGuardTemplateCommand = new RelayCommand(ExportSelectedWireGuardConfig);
+        ScanLocalAdapters();
+        UpdatePostureScore();
 
         for (int i = 0; i < MaxGraphSamples; i++)
         {
@@ -190,6 +202,9 @@ public sealed class MainViewModel : ObservableObject
     public ObservableCollection<string> LeakFindings { get; }
     public ObservableCollection<string> FirewallRules { get; }
     public ObservableCollection<string> ActivityFeed { get; }
+    public ObservableCollection<LocalAdapterInfo> LocalAdapters { get; }
+    public IReadOnlyList<int> AutoRotateOptions { get; }
+    public IReadOnlyList<int> AutoDisconnectOptions { get; }
 
     public IReadOnlyList<double> DownloadSeries => _downloadHistory;
     public IReadOnlyList<double> UploadSeries => _uploadHistory;
@@ -220,6 +235,39 @@ public sealed class MainViewModel : ObservableObject
     public ICommand TestDomainCommand { get; }
     public ICommand AddAllowDomainCommand { get; }
     public ICommand AddDenyDomainCommand { get; }
+    public ICommand ScanAdaptersCommand { get; }
+    public ICommand ExportWireGuardTemplateCommand { get; }
+
+    public string PostureScoreText
+    {
+        get => _postureScoreText;
+        private set => SetProperty(ref _postureScoreText, value);
+    }
+
+    public int AutoRotateMinutes
+    {
+        get => _autoRotateMinutes;
+        set
+        {
+            if (SetProperty(ref _autoRotateMinutes, value))
+            {
+                _lastRotationAt = DateTimeOffset.UtcNow;
+                AddActivity(value > 0 ? $"Auto-Rotate IP set to every {value} min." : "Auto-Rotate IP disabled.");
+            }
+        }
+    }
+
+    public int AutoDisconnectMinutes
+    {
+        get => _autoDisconnectMinutes;
+        set
+        {
+            if (SetProperty(ref _autoDisconnectMinutes, value))
+            {
+                AddActivity(value > 0 ? $"Session Auto-Disconnect set to {value} min." : "Session Auto-Disconnect disabled.");
+            }
+        }
+    }
 
     public string TestDomainInput
     {
@@ -1532,6 +1580,77 @@ public sealed class MainViewModel : ObservableObject
                 _ = _app.TunnelEngine.CheckAndRecoverWatchdogAsync();
             }
         }
+
+        if (_app.TunnelEngine.CurrentState == TunnelState.Connected && _sessionConnectedAt.HasValue)
+        {
+            if (AutoRotateMinutes > 0 && (DateTimeOffset.UtcNow - _lastRotationAt).TotalMinutes >= AutoRotateMinutes)
+            {
+                _lastRotationAt = DateTimeOffset.UtcNow;
+                AddActivity($"Auto-Rotate timer ({AutoRotateMinutes}m): rotating Tor circuit (NEWNYM).");
+                _ = _app.TunnelEngine.RequestNewIdentityAsync();
+            }
+
+            if (AutoDisconnectMinutes > 0 && (DateTimeOffset.UtcNow - _sessionConnectedAt.Value).TotalMinutes >= AutoDisconnectMinutes)
+            {
+                AddActivity($"Session Auto-Disconnect timer ({AutoDisconnectMinutes}m) reached; disconnecting.");
+                _ = DisconnectAsync();
+            }
+        }
+
+        UpdatePostureScore();
+    }
+
+    private void UpdatePostureScore()
+    {
+        int score = LanDiscoveryService.ComputePostureScore(
+            _app.Preferences,
+            _app.TunnelEngine.CurrentState,
+            _app.TunnelEngine.ActiveServer);
+        PostureScoreText = $"{score} / 100";
+    }
+
+    private void ScanLocalAdapters()
+    {
+        LocalAdapters.Clear();
+        foreach (LocalAdapterInfo adapter in _lanDiscovery.GetActiveAdapters())
+        {
+            LocalAdapters.Add(adapter);
+        }
+        AddActivity($"Scanned {LocalAdapters.Count} active local network adapter(s).");
+    }
+
+    private void ExportSelectedWireGuardConfig()
+    {
+        ServerLocation? target = SelectedServerRow?.Server ?? _app.TunnelEngine.ActiveServer ?? _app.ServerDirectory.GetFastestServer();
+        if (target is null)
+        {
+            StatusBarMessage = "Select a server to generate a WireGuard .conf template.";
+            return;
+        }
+
+        (string privKey, string pubKey) = _app.WireGuardManager.GenerateKeyPair();
+        string pqPsk = _app.WireGuardManager.GeneratePostQuantumPresharedKey();
+        var profile = new VpnProfile(
+            Id: target.Id,
+            Name: $"{target.CountryCode}-{target.City}",
+            Protocol: VpnProtocol.WireGuard,
+            EndpointHost: target.EndpointHost,
+            EndpointPort: target.DefaultPort,
+            PublicKey: pubKey,
+            PrivateKey: privKey,
+            PresharedKey: pqPsk,
+            AllowedIps: new[] { "0.0.0.0/0", "::/0" },
+            DnsServers: new[] { _app.Preferences.PrimaryDns },
+            Mtu: _app.Preferences.WireGuardMtu,
+            RawConfig: string.Empty,
+            Metadata: new Dictionary<string, string>());
+
+        string conf = _app.WireGuardManager.SerializeConfig(profile);
+        string outPath = Path.Combine(_app.PathResolver.ProfilesDirectory, $"{target.Id}-wireguard.conf");
+        File.WriteAllText(outPath, conf);
+        RawInspectorText = conf;
+        StatusBarMessage = $"Exported WireGuard .conf template to {outPath}";
+        AddActivity($"Exported WireGuard .conf template for {target.City} ({target.CountryCode}).");
     }
 
     private void TestDnsDomain()

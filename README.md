@@ -1,9 +1,9 @@
 # PSD VPN Pro
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform: Windows x64 / ARM64](https://img.shields.io/badge/Windows-x64%20%7C%20ARM64-0078D6.svg)](https://github.com/prabhususith/psd-vpn-pro/releases/tag/v2.2.0)
-[![Platform: Android 6.0+](https://img.shields.io/badge/Android-6.0%2B%20(API%2023%2B)-3DDC84.svg)](https://github.com/prabhususith/psd-vpn-pro/releases/tag/v2.2.0)
-[![Tests: 5217 xUnit + 9 Android](https://img.shields.io/badge/Tests-5226%20Passing-22C55E.svg)](#verification--test-results)
+[![Platform: Windows x64 / ARM64](https://img.shields.io/badge/Windows-x64%20%7C%20ARM64-0078D6.svg)](https://github.com/prabhususith/psd-vpn-pro/releases/tag/v2.3.0)
+[![Platform: Android 6.0+](https://img.shields.io/badge/Android-6.0%2B%20(API%2023%2B)-3DDC84.svg)](https://github.com/prabhususith/psd-vpn-pro/releases/tag/v2.3.0)
+[![Tests: 5218 xUnit + 9 Android](https://img.shields.io/badge/Tests-5227%20Passing-22C55E.svg)](#verification--test-results)
 
 **PSD VPN Pro** is a zero-log, multi-protocol, open-source privacy and security suite for **Windows Desktop** (`net8.0-windows` WPF) and **Android** (standalone APK for Xiaomi Redmi Note 4 and Android 6.0+ devices).
 
@@ -13,18 +13,18 @@
 
 ---
 
-## Downloads (Release v2.2.0)
+## Downloads (Release v2.3.0)
 
 | Platform | Package | Architecture / Requirements | Direct Download |
 | :--- | :--- | :--- | :--- |
-| **Windows Setup EXE (Installer)** | `PSDVpnPro-Setup-2.2.0-x64.exe` | Windows 10/11 x64 Wizard Installer (includes Start Menu/Desktop shortcuts + Tor + Sing-box + Wintun) | [Download Setup EXE](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.2.0/PSDVpnPro-Setup-2.2.0-x64.exe) |
-| **Windows MSI (Enterprise)** | `PSDVpnPro-Setup-2.2.0-x64.msi` | Windows 10/11 x64 MSI Package (silent/GPO deployment ready) | [Download MSI](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.2.0/PSDVpnPro-Setup-2.2.0-x64.msi) |
-| **Windows Portable (Recommended)** | `PSDVpnPro-Portable-win-x64.zip` | Windows 10/11 x64, includes `doLocalConf.xml` + `tor.exe` + `sing-box.exe` + `wintun.dll` | [Download ZIP](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.2.0/PSDVpnPro-Portable-win-x64.zip) |
-| **Windows Standalone EXE** | `PSDVpnPro.exe` | Windows 10/11 x64 (`0x8664` PE, single-file self-contained) | [Download EXE](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.2.0/PSDVpnPro.exe) |
-| **Windows ARM64 Portable** | `PSDVpnPro-Portable-win-arm64.zip` | Windows 11 ARM64 (`0xAA64` PE) | [Download ARM64 ZIP](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.2.0/PSDVpnPro-Portable-win-arm64.zip) |
-| **Android Mobile APK** | `PSDVpnPro-RedmiNote4.apk` | Android 6.0+ (`minSdk 23`, `arm64-v8a` + `armeabi-v7a`, Xiaomi Redmi Note 4 ready) | [Download APK](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.2.0/PSDVpnPro-RedmiNote4.apk) |
-| **Engineering Handbook** | `PSD_Vpn_Pro_Engineering_Handbook.pdf` | Architecture, Top-100 R&D Synthesis, Protocols & Security | [Download PDF](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.2.0/PSD_Vpn_Pro_Engineering_Handbook.pdf) |
-| **Verification Report** | `PSD_Vpn_Pro_Verification_Report.pdf` | Build Gates, Binary PE Audits & Test Results | [Download PDF](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.2.0/PSD_Vpn_Pro_Verification_Report.pdf) |
+| **Windows Setup EXE (Installer)** | `PSDVpnPro-Setup-2.3.0-x64.exe` | Windows 10/11 x64 Wizard Installer (includes Start Menu/Desktop shortcuts + Tor + Sing-box + Wintun) | [Download Setup EXE](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.3.0/PSDVpnPro-Setup-2.3.0-x64.exe) |
+| **Windows MSI (Enterprise)** | `PSDVpnPro-Setup-2.3.0-x64.msi` | Windows 10/11 x64 MSI Package (silent/GPO deployment ready) | [Download MSI](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.3.0/PSDVpnPro-Setup-2.3.0-x64.msi) |
+| **Windows Portable (Recommended)** | `PSDVpnPro-Portable-win-x64.zip` | Windows 10/11 x64, includes `doLocalConf.xml` + `tor.exe` + `sing-box.exe` + `wintun.dll` | [Download ZIP](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.3.0/PSDVpnPro-Portable-win-x64.zip) |
+| **Windows Standalone EXE** | `PSDVpnPro.exe` | Windows 10/11 x64 (`0x8664` PE, single-file self-contained) | [Download EXE](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.3.0/PSDVpnPro.exe) |
+| **Windows ARM64 Portable** | `PSDVpnPro-Portable-win-arm64.zip` | Windows 11 ARM64 (`0xAA64` PE) | [Download ARM64 ZIP](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.3.0/PSDVpnPro-Portable-win-arm64.zip) |
+| **Android Mobile APK** | `PSDVpnPro-RedmiNote4.apk` | Android 6.0+ (`minSdk 23`, `arm64-v8a` + `armeabi-v7a`, Xiaomi Redmi Note 4 ready) | [Download APK](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.3.0/PSDVpnPro-RedmiNote4.apk) |
+| **Engineering Handbook** | `PSD_Vpn_Pro_Engineering_Handbook.pdf` | Architecture, Top-100 R&D Synthesis, Protocols & Security | [Download PDF](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.3.0/PSD_Vpn_Pro_Engineering_Handbook.pdf) |
+| **Verification Report** | `PSD_Vpn_Pro_Verification_Report.pdf` | Build Gates, Binary PE Audits & Test Results | [Download PDF](https://github.com/prabhususith/psd-vpn-pro/releases/download/v2.3.0/PSD_Vpn_Pro_Verification_Report.pdf) |
 
 > **All Releases**: [github.com/prabhususith/psd-vpn-pro/releases](https://github.com/prabhususith/psd-vpn-pro/releases)
 
@@ -107,7 +107,7 @@ cd mobile\PSDVpn.Android
 ---
 
 ## Verification & Test Results
-- **Windows Core & Sharded xUnit Suite**: `5,217 passed, 0 failed, 0 skipped`
+- **Windows Core & Sharded xUnit Suite**: `5,218 passed, 0 failed, 0 skipped`
 - **Android Release JUnit4 Suite**: `9 passed, 0 failed, 0 skipped`
 - **Binary Verification**:
   - `PSDVpnPro.exe`: PE Machine `0x8664` (x64)

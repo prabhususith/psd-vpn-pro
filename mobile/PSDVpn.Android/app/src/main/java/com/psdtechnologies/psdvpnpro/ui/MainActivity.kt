@@ -447,9 +447,48 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupDiagnosticsControls() {
+        binding.btnScanAdapters.setOnClickListener {
+            scanLocalNetworkAdapters()
+        }
         binding.btnExportDiagnostics.setOnClickListener {
             exportDiagnosticsSummary()
         }
+    }
+
+    private fun scanLocalNetworkAdapters() {
+        val list = mutableListOf<String>()
+        try {
+            val interfaces = java.net.NetworkInterface.getNetworkInterfaces()
+            while (interfaces.hasMoreElements()) {
+                val ni = interfaces.nextElement()
+                if (!ni.isUp || ni.isLoopback) continue
+                val addrs = ni.inetAddresses.toList().joinToString(", ") { it.hostAddress ?: "" }
+                if (addrs.isNotBlank()) {
+                    list.add("${ni.name}: $addrs")
+                }
+            }
+        } catch (_: Exception) {
+        }
+        val msg = if (list.isEmpty()) "No active non-loopback adapters detected." else list.joinToString("\n")
+        appendActivityLog("Scanned ${list.size} active adapter(s)")
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Local Network Adapters")
+            .setMessage(msg)
+            .setPositiveButton("OK", null)
+            .show()
+    }
+
+    private fun computePostureScore(state: PSDVpnService.TunnelState): Int {
+        var score = 0
+        if (state == PSDVpnService.TunnelState.CONNECTED) score += 35
+        if (prefs.killSwitchEnabled) score += 20
+        if (prefs.adBlockEnabled && (prefs.blockAds || prefs.blockTrackers || prefs.blockMalware || prefs.blockPhishing)) {
+            score += 20
+        }
+        if (prefs.ipv6GuardEnabled) score += 10
+        if (prefs.webRtcGuardEnabled) score += 5
+        if (prefs.ephemeralRamOnly) score += 10
+        return score.coerceIn(0, 100)
     }
 
     private fun appendActivityLog(message: String) {
@@ -1055,6 +1094,7 @@ class MainActivity : AppCompatActivity() {
         binding.tvSessionUptime.text = "Uptime: ${PSDVpnService.formatUptime(uptimeMs)}"
         binding.tvTrafficStats.text =
             "RX: ${PSDVpnService.formatBytes(snapshot.rxBytes)} | TX: ${PSDVpnService.formatBytes(snapshot.txBytes)} | Peak: ${PSDVpnService.formatBytes(snapshot.peakRxBps / 8)}/s"
+        binding.tvPostureScore.text = "Posture: ${computePostureScore(snapshot.state)}/100"
 
         if (binding.switchAdBlock.isChecked != prefs.adBlockEnabled) {
             isSyncingUi = true
