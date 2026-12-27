@@ -417,6 +417,38 @@ class MainActivity : AppCompatActivity() {
             appendActivityLog("Preset applied: Low Latency (WireGuard, fastest exit)")
             Toast.makeText(this, "Preset: Low Latency applied", Toast.LENGTH_SHORT).show()
         }
+
+        updateTimerButtonLabels()
+        binding.btnAutoRotate.setOnClickListener {
+            val options = intArrayOf(0, 10, 30)
+            val labels = arrayOf("Off", "Every 10 min", "Every 30 min")
+            val cur = options.indexOf(prefs.autoRotateMinutes).coerceAtLeast(0)
+            MaterialAlertDialogBuilder(this)
+                .setTitle("Auto-Rotate IP (SIGNAL NEWNYM)")
+                .setSingleChoiceItems(labels, cur) { d, which ->
+                    prefs.autoRotateMinutes = options[which]
+                    updateTimerButtonLabels()
+                    appendActivityLog("Auto-Rotate IP set to ${labels[which]}")
+                    d.dismiss()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+        binding.btnAutoOff.setOnClickListener {
+            val options = intArrayOf(0, 15, 30, 60, 240)
+            val labels = arrayOf("Off", "15 min", "30 min", "1 hour", "4 hours")
+            val cur = options.indexOf(prefs.autoDisconnectMinutes).coerceAtLeast(0)
+            MaterialAlertDialogBuilder(this)
+                .setTitle("Session Auto-Disconnect Timer")
+                .setSingleChoiceItems(labels, cur) { d, which ->
+                    prefs.autoDisconnectMinutes = options[which]
+                    updateTimerButtonLabels()
+                    appendActivityLog("Session Auto-Off set to ${labels[which]}")
+                    d.dismiss()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
     }
 
     private fun syncControlsFromPrefs() {
@@ -476,6 +508,20 @@ class MainActivity : AppCompatActivity() {
             .setMessage(msg)
             .setPositiveButton("OK", null)
             .show()
+    }
+
+    private fun updateTimerButtonLabels() {
+        val rot = prefs.autoRotateMinutes
+        binding.btnAutoRotate.text = if (rot > 0) "Rotate: ${rot}m" else "Rotate: Off"
+        val off = prefs.autoDisconnectMinutes
+        binding.btnAutoOff.text = if (off > 0) "Auto-Off: ${off}m" else "Auto-Off: Off"
+    }
+
+    private fun computeHealthGrade(postureScore: Int, latencyMs: Int): String {
+        if (postureScore >= 90 && (latencyMs <= 0 || latencyMs <= 120)) return "Grade A+"
+        if (postureScore >= 75) return "Grade A"
+        if (postureScore >= 55) return "Grade B"
+        return "Grade C"
     }
 
     private fun computePostureScore(state: PSDVpnService.TunnelState): Int {
@@ -954,9 +1000,33 @@ class MainActivity : AppCompatActivity() {
                 "No imported profiles yet."
             }
         }
+        val qrContainer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, 16, 0, 8)
+            gravity = android.view.Gravity.CENTER_HORIZONTAL
+        }
+        val btnRenderQr = com.google.android.material.button.MaterialButton(this).apply {
+            text = "Render QR & Export WG .conf"
+            setOnClickListener {
+                val raw = inputProfile.text?.toString()?.trim().orEmpty()
+                val target = directory.findById(prefs.selectedServerId) ?: directory.fastest(prefs.selectedProtocol)
+                val payload = if (raw.isNotEmpty()) raw else {
+                    val keys = generateCurve25519AndPqPsk()
+                    "[Interface]\n# PSD VPN Pro (${target?.countryCode ?: "CH"})\nAddress = 10.66.66.2/32\nDNS = ${prefs.privateDns}\nMTU = 1420\n\n[Peer]\nEndpoint = ${target?.stateOrCity ?: "ch.nodes.psdvpnpro.net"}:51820\nAllowedIPs = 0.0.0.0/0, ::/0\n# $keys"
+                }
+                qrContainer.removeAllViews()
+                qrContainer.addView(QrPreviewView(this@MainActivity, payload))
+                val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+                clipboard.setPrimaryClip(ClipData.newPlainText("PSD VPN Pro Config", payload))
+                appendActivityLog("Rendered QR matrix & copied config")
+                Toast.makeText(this@MainActivity, "QR rendered & config copied", Toast.LENGTH_SHORT).show()
+            }
+        }
         container.addView(infoView)
         container.addView(inputProfile)
         container.addView(keyOutput)
+        container.addView(btnRenderQr)
+        container.addView(qrContainer)
 
         val scroll = ScrollView(this).apply { addView(container) }
 
@@ -1094,7 +1164,10 @@ class MainActivity : AppCompatActivity() {
         binding.tvSessionUptime.text = "Uptime: ${PSDVpnService.formatUptime(uptimeMs)}"
         binding.tvTrafficStats.text =
             "RX: ${PSDVpnService.formatBytes(snapshot.rxBytes)} | TX: ${PSDVpnService.formatBytes(snapshot.txBytes)} | Peak: ${PSDVpnService.formatBytes(snapshot.peakRxBps / 8)}/s"
-        binding.tvPostureScore.text = "Posture: ${computePostureScore(snapshot.state)}/100"
+        val score = computePostureScore(snapshot.state)
+        val latency = directory.findById(snapshot.serverId)?.latencyMs ?: 0
+        val grade = computeHealthGrade(score, latency)
+        binding.tvPostureScore.text = "Posture: $score/100 ($grade)"
 
         if (binding.switchAdBlock.isChecked != prefs.adBlockEnabled) {
             isSyncingUi = true

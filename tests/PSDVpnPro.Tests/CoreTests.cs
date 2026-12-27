@@ -980,5 +980,10 @@ public sealed class CoreTests
         var lan = new LanDiscoveryService();
         IReadOnlyList<LocalAdapterInfo> adapters = lan.GetActiveAdapters();
         Assert.NotNull(adapters);
+
+        Assert.Equal("Grade A+", LanDiscoveryService.ComputeHealthGrade(95, 45));
+        Assert.Equal("Grade A", LanDiscoveryService.ComputeHealthGrade(80, 150));
+        Assert.Equal("Grade B", LanDiscoveryService.ComputeHealthGrade(60, 80));
+        Assert.Equal("Grade C", LanDiscoveryService.ComputeHealthGrade(35, 100));
     }
 }

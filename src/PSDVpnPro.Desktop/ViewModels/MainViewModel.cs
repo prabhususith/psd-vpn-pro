@@ -76,6 +76,7 @@ public sealed class MainViewModel : ObservableObject
     private int _autoDisconnectMinutes;
     private DateTimeOffset _lastRotationAt = DateTimeOffset.UtcNow;
     private string _postureScoreText = "55 / 100";
+    private string _connectionGradeText = "Grade B";
     private readonly LanDiscoveryService _lanDiscovery = new();
 
     public MainViewModel(App app)
@@ -110,6 +111,7 @@ public sealed class MainViewModel : ObservableObject
         FirewallRules = new ObservableCollection<string>();
         ActivityFeed = new ObservableCollection<string>();
         LocalAdapters = new ObservableCollection<LocalAdapterInfo>();
+        RecentConnections = new ObservableCollection<ServerLocation>();
         AutoRotateOptions = new[] { 0, 10, 30 };
         AutoDisconnectOptions = new[] { 0, 15, 30, 60, 240 };
 
@@ -153,6 +155,14 @@ public sealed class MainViewModel : ObservableObject
         AddDenyDomainCommand = new RelayCommand(AddDenyDomain);
         ScanAdaptersCommand = new RelayCommand(ScanLocalAdapters);
         ExportWireGuardTemplateCommand = new RelayCommand(ExportSelectedWireGuardConfig);
+        ConnectRecentCommand = new AsyncRelayCommand(async param =>
+        {
+            if (param is ServerLocation srv)
+            {
+                await ConnectToServerAsync(srv);
+            }
+        });
+        RefreshRecentConnections();
         ScanLocalAdapters();
         UpdatePostureScore();
 
@@ -203,6 +213,7 @@ public sealed class MainViewModel : ObservableObject
     public ObservableCollection<string> FirewallRules { get; }
     public ObservableCollection<string> ActivityFeed { get; }
     public ObservableCollection<LocalAdapterInfo> LocalAdapters { get; }
+    public ObservableCollection<ServerLocation> RecentConnections { get; }
     public IReadOnlyList<int> AutoRotateOptions { get; }
     public IReadOnlyList<int> AutoDisconnectOptions { get; }
 
@@ -237,6 +248,27 @@ public sealed class MainViewModel : ObservableObject
     public ICommand AddDenyDomainCommand { get; }
     public ICommand ScanAdaptersCommand { get; }
     public ICommand ExportWireGuardTemplateCommand { get; }
+    public ICommand ConnectRecentCommand { get; }
+
+    public string ConnectionGradeText
+    {
+        get => _connectionGradeText;
+        private set => SetProperty(ref _connectionGradeText, value);
+    }
+
+    public bool AutoConnectOnStartup
+    {
+        get => _app.Preferences.AutoConnectOnStartup;
+        set
+        {
+            if (_app.Preferences.AutoConnectOnStartup != value)
+            {
+                _app.Preferences.AutoConnectOnStartup = value;
+                OnPropertyChanged();
+                SavePreferencesSafe();
+            }
+        }
+    }
 
     public string PostureScoreText
     {
@@ -1607,6 +1639,22 @@ public sealed class MainViewModel : ObservableObject
             _app.TunnelEngine.CurrentState,
             _app.TunnelEngine.ActiveServer);
         PostureScoreText = $"{score} / 100";
+        int latency = _app.TunnelEngine.ActiveServer?.LatencyMs ?? 0;
+        ConnectionGradeText = LanDiscoveryService.ComputeHealthGrade(score, latency);
+    }
+
+    private void RefreshRecentConnections()
+    {
+        RecentConnections.Clear();
+        foreach (string id in _app.Preferences.RecentServerIds.Take(5))
+        {
+            ServerLocation? srv = _app.ServerDirectory.AllServers.FirstOrDefault(
+                s => string.Equals(s.Id, id, StringComparison.OrdinalIgnoreCase));
+            if (srv is not null)
+            {
+                RecentConnections.Add(srv);
+            }
+        }
     }
 
     private void ScanLocalAdapters()

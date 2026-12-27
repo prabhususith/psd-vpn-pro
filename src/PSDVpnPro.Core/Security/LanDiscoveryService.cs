@@ -96,4 +96,13 @@ public sealed class LanDiscoveryService
 
         return Math.Clamp(score, 0, 100);
     }
+
+    /// <summary>Computes a human-readable connection health grade (A+ through C) from posture score and latency.</summary>
+    public static string ComputeHealthGrade(int postureScore, int latencyMs)
+    {
+        if (postureScore >= 90 && (latencyMs <= 0 || latencyMs <= 120)) return "Grade A+";
+        if (postureScore >= 75) return "Grade A";
+        if (postureScore >= 55) return "Grade B";
+        return "Grade C";
+    }
 }

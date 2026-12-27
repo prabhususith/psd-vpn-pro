@@ -186,6 +186,17 @@ class VpnCoreUnitTest {
     }
 
     @Test
+    fun qrCodeMatrix_encodeText_producesSquareFinderMatrix() {
+        val matrix = com.psdtechnologies.psdvpnpro.data.QrCodeMatrix.encodeText(
+            "ss://YWVzLTI1Ni1nY206cGFzc3dvcmQ=@198.51.100.1:8388#MobileNode"
+        )
+        assertTrue(matrix.size >= 25)
+        assertEquals(matrix.size, matrix[0].size)
+        assertTrue(matrix[0][0])
+        assertTrue(matrix[3][3])
+    }
+
+    @Test
     fun packetBufferPool_buildsValidIpv4UdpDnsNxdomainResponse() {
         // QNAME: doubleclick.net
         val qname = byteArrayOf(

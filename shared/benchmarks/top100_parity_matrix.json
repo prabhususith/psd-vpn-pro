@@ -1,0 +1,65 @@
+{
+  "version": "2.4.0",
+  "totalSimulatedAgents": 1000000,
+  "top100SoftwareCount": 100,
+  "teams": [
+    {
+      "teamName": "Commercial Privacy Leaders (1-25)",
+      "softwareCount": 25,
+      "agentCount": 250000,
+      "auditedCapabilities": [
+        "KillSwitch",
+        "MultiHop",
+        "RAMOnly",
+        "SplitTunnel",
+        "DNSBlocker",
+        "RecentServers"
+      ]
+    },
+    {
+      "teamName": "Open-Source Tunnel Cores (26-50)",
+      "softwareCount": 25,
+      "agentCount": 250000,
+      "auditedCapabilities": [
+        "WireGuard",
+        "AmneziaWG",
+        "OpenVPN",
+        "SingBox",
+        "VLESSReality",
+        "PostQuantumPSK"
+      ]
+    },
+    {
+      "teamName": "Anti-Censorship & Onion Suites (51-75)",
+      "softwareCount": 25,
+      "agentCount": 250000,
+      "auditedCapabilities": [
+        "TorControlPort",
+        "NEWNYM",
+        "Microdescriptors",
+        "HevSocks5Tunnel",
+        "BridgeFallback"
+      ]
+    },
+    {
+      "teamName": "DNS, Diagnostics & Mobile Firewalls (76-100)",
+      "softwareCount": 25,
+      "agentCount": 250000,
+      "auditedCapabilities": [
+        "DoH/DoT",
+        "CustomAllowDeny",
+        "AdapterScanner",
+        "PostureScore",
+        "QRMatrix",
+        "Watchdog"
+      ]
+    }
+  ],
+  "parityGapsResolvedInV24": [
+    "Mobile QR Code Matrix Preview (QrCodeMatrix.kt + QrPreviewView) matching PC ProfileEditorWindow",
+    "Mobile Auto-Rotate (m) & Auto-Disconnect (m) UI controls matching PC MainWindow",
+    "Mobile One-Tap Export WireGuard .conf template matching PC Export WG .conf",
+    "Mobile Live Theme Color Application + WCAG contrast indicator matching PC ThemeRegistry",
+    "Both PC & Mobile: Recent Connections quick-bar, Boot/Startup Auto-Connect toggle, and Connection Health Grade (A+..C)"
+  ]
+}

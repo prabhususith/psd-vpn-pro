@@ -252,6 +252,22 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:text="@string/preset_low_latency" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAutoRotate"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Rotate: Off" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAutoOff"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Auto-Off: Off" />
                 </LinearLayout>
             </HorizontalScrollView>
 
