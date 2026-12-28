@@ -986,4 +986,25 @@ public sealed class CoreTests
         Assert.Equal("Grade B", LanDiscoveryService.ComputeHealthGrade(60, 80));
         Assert.Equal("Grade C", LanDiscoveryService.ComputeHealthGrade(35, 100));
     }
+
+    [Fact]
+    public async Task VpnTunnelEngine_VerifySocks5ListenerAsync_DetectsMockSocks5Greeting()
+    {
+        using var listener = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0);
+        listener.Start();
+        int port = ((System.Net.IPEndPoint)listener.LocalEndpoint).Port;
+
+        var serverTask = Task.Run(async () =>
+        {
+            using var client = await listener.AcceptTcpClientAsync();
+            var stream = client.GetStream();
+            byte[] buf = new byte[3];
+            _ = await stream.ReadAsync(buf);
+            await stream.WriteAsync(new byte[] { 0x05, 0x00 });
+        });
+
+        bool ok = await VpnTunnelEngine.VerifySocks5ListenerAsync("127.0.0.1", port);
+        await serverTask;
+        Assert.True(ok);
+    }
 }

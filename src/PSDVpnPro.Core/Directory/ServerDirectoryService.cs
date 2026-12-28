@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
@@ -151,6 +152,83 @@ public sealed class ServerDirectoryService : IServerDirectoryService
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
             .ToArray();
+    }
+
+    /// <summary>
+    /// Queries live open-source relay directories (Tor Onionoo + VPNGate) to refresh working status.
+    /// Returns the number of countries with verified live relays (0 if offline).
+    /// </summary>
+    public async Task<int> SyncLiveOpenSourceRelaysAsync(CancellationToken ct = default)
+    {
+        var counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("PSDVpnPro/2.5.0");
+
+        try
+        {
+            string onionooJson = await http.GetStringAsync(
+                "https://onionoo.torproject.org/details?running=true&flag=Exit&fields=country", ct).ConfigureAwait(false);
+            using JsonDocument doc = JsonDocument.Parse(onionooJson);
+            if (doc.RootElement.TryGetProperty("relays", out JsonElement relays) && relays.ValueKind == JsonValueKind.Array)
+            {
+                foreach (JsonElement relay in relays.EnumerateArray())
+                {
+                    if (relay.TryGetProperty("country", out JsonElement ccEl))
+                    {
+                        string? cc = ccEl.GetString()?.Trim().ToUpperInvariant();
+                        if (!string.IsNullOrEmpty(cc) && cc.Length == 2)
+                        {
+                            counts[cc] = counts.GetValueOrDefault(cc) + 1;
+                        }
+                    }
+                }
+            }
+        }
+        catch
+        {
+            // Continue with other sources or cached directory state.
+        }
+
+        try
+        {
+            string vgCsv = await http.GetStringAsync("https://www.vpngate.net/api/iphone/", ct).ConfigureAwait(false);
+            string[] lines = vgCsv.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 2; i < lines.Length; i++)
+            {
+                string line = lines[i].Trim();
+                if (line.StartsWith('*') || line.Length == 0) continue;
+                string[] cols = line.Split(',');
+                if (cols.Length > 6)
+                {
+                    string cc = cols[6].Trim().ToUpperInvariant();
+                    if (cc.Length == 2)
+                    {
+                        counts[cc] = counts.GetValueOrDefault(cc) + 1;
+                    }
+                }
+            }
+        }
+        catch
+        {
+            // Best-effort secondary open-source feed.
+        }
+
+        if (counts.Count == 0)
+        {
+            return 0;
+        }
+
+        _servers = _servers.Select(s =>
+        {
+            int liveCount = counts.GetValueOrDefault(s.CountryCode.ToUpperInvariant());
+            return s with
+            {
+                IsVerifiedWorking = liveCount > 0,
+                LiveExitRelays = liveCount
+            };
+        }).ToArray();
+
+        return counts.Count;
     }
 
     private static string? ResolveIndexPath(string? requestedPath, string fallbackRelativePath)

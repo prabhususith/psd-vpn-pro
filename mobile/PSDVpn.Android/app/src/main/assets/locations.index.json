@@ -15,8 +15,8 @@
       "SING_BOX"
     ],
     "recommended": true,
-    "isVerifiedWorking": true,
-    "liveExitRelays": 1
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
   },
   {
     "id": "in-mumbai-01",
@@ -34,8 +34,8 @@
       "SING_BOX"
     ],
     "recommended": true,
-    "isVerifiedWorking": true,
-    "liveExitRelays": 1
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
   },
   {
     "id": "in-bengaluru-01",
@@ -53,8 +53,8 @@
       "SING_BOX"
     ],
     "recommended": true,
-    "isVerifiedWorking": true,
-    "liveExitRelays": 1
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
   },
   {
     "id": "in-delhi-01",
@@ -72,8 +72,8 @@
       "SING_BOX"
     ],
     "recommended": false,
-    "isVerifiedWorking": true,
-    "liveExitRelays": 1
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
   },
   {
     "id": "in-hyderabad-01",
@@ -91,8 +91,8 @@
       "SING_BOX"
     ],
     "recommended": false,
-    "isVerifiedWorking": true,
-    "liveExitRelays": 1
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
   },
   {
     "id": "in-kolkata-01",
@@ -110,8 +110,8 @@
       "SING_BOX"
     ],
     "recommended": false,
-    "isVerifiedWorking": true,
-    "liveExitRelays": 1
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
   },
   {
     "id": "sg-singapore-01",
@@ -130,7 +130,7 @@
     ],
     "recommended": true,
     "isVerifiedWorking": true,
-    "liveExitRelays": 10
+    "liveExitRelays": 27
   },
   {
     "id": "sg-singapore-02",
@@ -149,7 +149,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 10
+    "liveExitRelays": 27
   },
   {
     "id": "ae-dubai-01",
@@ -187,7 +187,7 @@
     ],
     "recommended": true,
     "isVerifiedWorking": true,
-    "liveExitRelays": 1
+    "liveExitRelays": 41
   },
   {
     "id": "jp-osaka-01",
@@ -206,7 +206,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 1
+    "liveExitRelays": 41
   },
   {
     "id": "kr-seoul-01",
@@ -225,7 +225,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 2
+    "liveExitRelays": 43
   },
   {
     "id": "hk-hongkong-01",
@@ -263,7 +263,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 2
+    "liveExitRelays": 3
   },
   {
     "id": "my-kl-01",
@@ -300,8 +300,8 @@
       "SING_BOX"
     ],
     "recommended": false,
-    "isVerifiedWorking": false,
-    "liveExitRelays": 0
+    "isVerifiedWorking": true,
+    "liveExitRelays": 4
   },
   {
     "id": "id-jkt-01",
@@ -339,7 +339,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 3
+    "liveExitRelays": 4
   },
   {
     "id": "ph-mnl-01",
@@ -377,7 +377,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 3
+    "liveExitRelays": 2
   },
   {
     "id": "au-mel-01",
@@ -396,7 +396,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 3
+    "liveExitRelays": 2
   },
   {
     "id": "au-per-01",
@@ -415,7 +415,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 3
+    "liveExitRelays": 2
   },
   {
     "id": "nz-akl-01",
@@ -453,7 +453,7 @@
     ],
     "recommended": true,
     "isVerifiedWorking": true,
-    "liveExitRelays": 8
+    "liveExitRelays": 10
   },
   {
     "id": "gb-man-01",
@@ -472,7 +472,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 8
+    "liveExitRelays": 10
   },
   {
     "id": "gb-edi-01",
@@ -491,7 +491,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 8
+    "liveExitRelays": 10
   },
   {
     "id": "de-fra-01",
@@ -510,7 +510,7 @@
     ],
     "recommended": true,
     "isVerifiedWorking": true,
-    "liveExitRelays": 385
+    "liveExitRelays": 381
   },
   {
     "id": "de-ber-01",
@@ -529,7 +529,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 385
+    "liveExitRelays": 381
   },
   {
     "id": "de-muc-01",
@@ -548,7 +548,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 385
+    "liveExitRelays": 381
   },
   {
     "id": "nl-ams-01",
@@ -567,7 +567,7 @@
     ],
     "recommended": true,
     "isVerifiedWorking": true,
-    "liveExitRelays": 655
+    "liveExitRelays": 658
   },
   {
     "id": "ch-zrh-01",
@@ -586,7 +586,7 @@
     ],
     "recommended": true,
     "isVerifiedWorking": true,
-    "liveExitRelays": 23
+    "liveExitRelays": 40
   },
   {
     "id": "fr-par-01",
@@ -605,7 +605,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 64
+    "liveExitRelays": 72
   },
   {
     "id": "fr-mrs-01",
@@ -624,7 +624,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 64
+    "liveExitRelays": 72
   },
   {
     "id": "se-sto-01",
@@ -643,7 +643,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 164
+    "liveExitRelays": 168
   },
   {
     "id": "no-osl-01",
@@ -662,7 +662,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 40
+    "liveExitRelays": 47
   },
   {
     "id": "fi-hel-01",
@@ -681,7 +681,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 15
+    "liveExitRelays": 17
   },
   {
     "id": "dk-cph-01",
@@ -719,7 +719,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 14
+    "liveExitRelays": 13
   },
   {
     "id": "ie-dub-01",
@@ -757,7 +757,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 3
+    "liveExitRelays": 2
   },
   {
     "id": "pt-lis-01",
@@ -795,7 +795,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 12
+    "liveExitRelays": 13
   },
   {
     "id": "it-rom-01",
@@ -814,7 +814,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 12
+    "liveExitRelays": 13
   },
   {
     "id": "at-vie-01",
@@ -871,7 +871,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 35
+    "liveExitRelays": 33
   },
   {
     "id": "cz-prg-01",
@@ -909,7 +909,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 42
+    "liveExitRelays": 44
   },
   {
     "id": "bg-sof-01",
@@ -966,7 +966,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 2
+    "liveExitRelays": 1
   },
   {
     "id": "il-tlv-01",
@@ -1004,7 +1004,7 @@
     ],
     "recommended": true,
     "isVerifiedWorking": true,
-    "liveExitRelays": 1229
+    "liveExitRelays": 1220
   },
   {
     "id": "us-ash-01",
@@ -1023,7 +1023,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 1229
+    "liveExitRelays": 1220
   },
   {
     "id": "us-mia-01",
@@ -1042,7 +1042,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 1229
+    "liveExitRelays": 1220
   },
   {
     "id": "us-chi-01",
@@ -1061,7 +1061,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 1229
+    "liveExitRelays": 1220
   },
   {
     "id": "us-dal-01",
@@ -1080,7 +1080,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 1229
+    "liveExitRelays": 1220
   },
   {
     "id": "us-den-01",
@@ -1099,7 +1099,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 1229
+    "liveExitRelays": 1220
   },
   {
     "id": "us-lax-01",
@@ -1118,7 +1118,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 1229
+    "liveExitRelays": 1220
   },
   {
     "id": "us-sjc-01",
@@ -1137,7 +1137,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 1229
+    "liveExitRelays": 1220
   },
   {
     "id": "us-sea-01",
@@ -1156,7 +1156,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 1229
+    "liveExitRelays": 1220
   },
   {
     "id": "us-atl-01",
@@ -1175,7 +1175,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 1229
+    "liveExitRelays": 1220
   },
   {
     "id": "ca-tor-01",
@@ -1194,7 +1194,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 4
+    "liveExitRelays": 8
   },
   {
     "id": "ca-mtl-01",
@@ -1213,7 +1213,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 4
+    "liveExitRelays": 8
   },
   {
     "id": "ca-van-01",
@@ -1232,7 +1232,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 4
+    "liveExitRelays": 8
   },
   {
     "id": "mx-mex-01",
@@ -1535,8 +1535,8 @@
       "SING_BOX"
     ],
     "recommended": false,
-    "isVerifiedWorking": false,
-    "liveExitRelays": 0
+    "isVerifiedWorking": true,
+    "liveExitRelays": 1
   },
   {
     "id": "hu-bud-01",
@@ -1555,7 +1555,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 14
+    "liveExitRelays": 10
   },
   {
     "id": "sk-bts-01",
@@ -1688,7 +1688,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 1
+    "liveExitRelays": 2
   },
   {
     "id": "ua-iev-01",
@@ -1707,7 +1707,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 12
+    "liveExitRelays": 13
   },
   {
     "id": "md-kiv-01",
@@ -1744,8 +1744,8 @@
       "SING_BOX"
     ],
     "recommended": false,
-    "isVerifiedWorking": true,
-    "liveExitRelays": 17
+    "isVerifiedWorking": false,
+    "liveExitRelays": 0
   },
   {
     "id": "cy-nic-01",
@@ -1821,7 +1821,7 @@
     ],
     "recommended": false,
     "isVerifiedWorking": true,
-    "liveExitRelays": 11
+    "liveExitRelays": 15
   },
   {
     "id": "mk-skp-01",

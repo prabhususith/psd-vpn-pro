@@ -550,7 +550,7 @@ class MainActivity : AppCompatActivity() {
     private fun exportDiagnosticsSummary() {
         val summary = buildString {
             appendLine("=== PSD VPN Pro Diagnostics (Sanitized) ===")
-            appendLine("App Version: 2.1.0 (code 2)")
+            appendLine("App Version: 2.5.0 (code 6)")
             appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL} (Android ${Build.VERSION.RELEASE}, SDK ${Build.VERSION.SDK_INT})")
             appendLine("Tunnel State: ${currentStatus.state.name}")
             appendLine("Status Message: ${currentStatus.statusMessage}")
@@ -596,11 +596,17 @@ class MainActivity : AppCompatActivity() {
         appendActivityLog("Benchmarking ${servers.size} servers in parallel...")
 
         lifecycleScope.launch {
+            val (syncedDir, syncedCountries) = directory.syncLiveOpenSourceRelaysAsync()
+            if (syncedCountries > 0) {
+                directory = syncedDir
+                appendActivityLog("Synced $syncedCountries live open-source countries (Onionoo + VPNGate)")
+            }
+            val currentServers = directory.all()
             val measured = withContext(Dispatchers.IO) {
                 val semaphore = Semaphore(12)
                 val baselineRtt = probeTcpRtt("1.1.1.1", 443, 800)
                 coroutineScope {
-                    servers.map { server ->
+                    currentServers.map { server ->
                         async {
                             semaphore.withPermit {
                                 val rtt = probeServerLatency(server, baselineRtt)

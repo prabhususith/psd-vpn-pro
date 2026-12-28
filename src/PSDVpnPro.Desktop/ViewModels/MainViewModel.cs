@@ -1058,9 +1058,16 @@ public sealed class MainViewModel : ObservableObject
     private async Task RefreshServersAsync()
     {
         await _app.ServerDirectory.LoadAsync(string.Empty);
+        int syncedCountries = 0;
+        if (_app.ServerDirectory is ServerDirectoryService concreteDir)
+        {
+            syncedCountries = await concreteDir.SyncLiveOpenSourceRelaysAsync();
+        }
         PopulateServers();
-        StatusBarMessage = $"Server directory refreshed ({ServerDirectoryStats}).";
-        AddActivity($"Refreshed server directory ({_app.ServerDirectory.AllServers.Count} locations).");
+        StatusBarMessage = syncedCountries > 0
+            ? $"Synced {syncedCountries} live open-source countries ({ServerDirectoryStats})."
+            : $"Server directory refreshed ({ServerDirectoryStats}).";
+        AddActivity(StatusBarMessage);
     }
 
     private async Task NewIdentityAsync()

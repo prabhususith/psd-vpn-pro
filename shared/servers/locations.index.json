@@ -31,7 +31,7 @@
       "endpointHost": "us-new-york-001.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1229
+      "liveExitRelays": 1220
     },
     {
       "id": "us-los-angeles-002",
@@ -59,7 +59,7 @@
       "endpointHost": "us-los-angeles-002.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1229
+      "liveExitRelays": 1220
     },
     {
       "id": "us-chicago-003",
@@ -88,7 +88,7 @@
       "endpointHost": "us-chicago-003.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1229
+      "liveExitRelays": 1220
     },
     {
       "id": "us-dallas-004",
@@ -115,7 +115,7 @@
       "endpointHost": "us-dallas-004.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1229
+      "liveExitRelays": 1220
     },
     {
       "id": "us-miami-005",
@@ -145,7 +145,7 @@
       "endpointHost": "us-miami-005.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1229
+      "liveExitRelays": 1220
     },
     {
       "id": "us-seattle-006",
@@ -175,7 +175,7 @@
       "endpointHost": "us-seattle-006.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1229
+      "liveExitRelays": 1220
     },
     {
       "id": "us-atlanta-007",
@@ -202,7 +202,7 @@
       "endpointHost": "us-atlanta-007.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1229
+      "liveExitRelays": 1220
     },
     {
       "id": "us-denver-008",
@@ -230,7 +230,7 @@
       "endpointHost": "us-denver-008.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1229
+      "liveExitRelays": 1220
     },
     {
       "id": "us-phoenix-009",
@@ -260,7 +260,7 @@
       "endpointHost": "us-phoenix-009.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1229
+      "liveExitRelays": 1220
     },
     {
       "id": "us-ashburn-010",
@@ -289,7 +289,7 @@
       "endpointHost": "us-ashburn-010.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1229
+      "liveExitRelays": 1220
     },
     {
       "id": "ca-toronto-011",
@@ -317,7 +317,7 @@
       "endpointHost": "ca-toronto-011.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 4
+      "liveExitRelays": 8
     },
     {
       "id": "ca-vancouver-012",
@@ -345,7 +345,7 @@
       "endpointHost": "ca-vancouver-012.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 4
+      "liveExitRelays": 8
     },
     {
       "id": "ca-montreal-013",
@@ -372,7 +372,7 @@
       "endpointHost": "ca-montreal-013.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 4
+      "liveExitRelays": 8
     },
     {
       "id": "ca-calgary-014",
@@ -402,7 +402,7 @@
       "endpointHost": "ca-calgary-014.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 4
+      "liveExitRelays": 8
     },
     {
       "id": "mx-mexico-city-015",
@@ -515,7 +515,7 @@
       "endpointHost": "gb-london-018.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 8
+      "liveExitRelays": 10
     },
     {
       "id": "gb-manchester-019",
@@ -543,7 +543,7 @@
       "endpointHost": "gb-manchester-019.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 8
+      "liveExitRelays": 10
     },
     {
       "id": "gb-edinburgh-020",
@@ -572,7 +572,7 @@
       "endpointHost": "gb-edinburgh-020.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 8
+      "liveExitRelays": 10
     },
     {
       "id": "gb-glasgow-021",
@@ -602,7 +602,7 @@
       "endpointHost": "gb-glasgow-021.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 8
+      "liveExitRelays": 10
     },
     {
       "id": "de-frankfurt-022",
@@ -630,7 +630,7 @@
       "endpointHost": "de-frankfurt-022.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 385
+      "liveExitRelays": 381
     },
     {
       "id": "de-berlin-023",
@@ -660,7 +660,7 @@
       "endpointHost": "de-berlin-023.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 385
+      "liveExitRelays": 381
     },
     {
       "id": "de-munich-024",
@@ -688,7 +688,7 @@
       "endpointHost": "de-munich-024.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 385
+      "liveExitRelays": 381
     },
     {
       "id": "de-hamburg-025",
@@ -718,7 +718,7 @@
       "endpointHost": "de-hamburg-025.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 385
+      "liveExitRelays": 381
     },
     {
       "id": "fr-paris-026",
@@ -746,7 +746,7 @@
       "endpointHost": "fr-paris-026.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 64
+      "liveExitRelays": 72
     },
     {
       "id": "fr-marseille-027",
@@ -776,7 +776,7 @@
       "endpointHost": "fr-marseille-027.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 64
+      "liveExitRelays": 72
     },
     {
       "id": "fr-lyon-028",
@@ -804,7 +804,7 @@
       "endpointHost": "fr-lyon-028.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 64
+      "liveExitRelays": 72
     },
     {
       "id": "nl-amsterdam-029",
@@ -834,7 +834,7 @@
       "endpointHost": "nl-amsterdam-029.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 655
+      "liveExitRelays": 658
     },
     {
       "id": "nl-rotterdam-030",
@@ -864,7 +864,7 @@
       "endpointHost": "nl-rotterdam-030.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 655
+      "liveExitRelays": 658
     },
     {
       "id": "nl-the-hague-031",
@@ -891,7 +891,7 @@
       "endpointHost": "nl-the-hague-031.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 655
+      "liveExitRelays": 658
     },
     {
       "id": "ch-zurich-032",
@@ -919,7 +919,7 @@
       "endpointHost": "ch-zurich-032.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 23
+      "liveExitRelays": 40
     },
     {
       "id": "ch-geneva-033",
@@ -946,7 +946,7 @@
       "endpointHost": "ch-geneva-033.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 23
+      "liveExitRelays": 40
     },
     {
       "id": "ch-basel-034",
@@ -974,7 +974,7 @@
       "endpointHost": "ch-basel-034.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 23
+      "liveExitRelays": 40
     },
     {
       "id": "se-stockholm-035",
@@ -1004,7 +1004,7 @@
       "endpointHost": "se-stockholm-035.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 164
+      "liveExitRelays": 168
     },
     {
       "id": "se-gothenburg-036",
@@ -1033,7 +1033,7 @@
       "endpointHost": "se-gothenburg-036.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 164
+      "liveExitRelays": 168
     },
     {
       "id": "se-malmo-037",
@@ -1063,7 +1063,7 @@
       "endpointHost": "se-malmo-037.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 164
+      "liveExitRelays": 168
     },
     {
       "id": "no-oslo-038",
@@ -1091,7 +1091,7 @@
       "endpointHost": "no-oslo-038.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 40
+      "liveExitRelays": 47
     },
     {
       "id": "no-bergen-039",
@@ -1118,7 +1118,7 @@
       "endpointHost": "no-bergen-039.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 40
+      "liveExitRelays": 47
     },
     {
       "id": "no-stavanger-040",
@@ -1148,7 +1148,7 @@
       "endpointHost": "no-stavanger-040.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 40
+      "liveExitRelays": 47
     },
     {
       "id": "fi-helsinki-041",
@@ -1175,7 +1175,7 @@
       "endpointHost": "fi-helsinki-041.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 15
+      "liveExitRelays": 17
     },
     {
       "id": "fi-tampere-042",
@@ -1205,7 +1205,7 @@
       "endpointHost": "fi-tampere-042.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 15
+      "liveExitRelays": 17
     },
     {
       "id": "fi-espoo-043",
@@ -1233,7 +1233,7 @@
       "endpointHost": "fi-espoo-043.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 15
+      "liveExitRelays": 17
     },
     {
       "id": "dk-copenhagen-044",
@@ -1346,7 +1346,7 @@
       "endpointHost": "is-reykjavik-047.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 14
+      "liveExitRelays": 13
     },
     {
       "id": "is-akureyri-048",
@@ -1375,7 +1375,7 @@
       "endpointHost": "is-akureyri-048.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 14
+      "liveExitRelays": 13
     },
     {
       "id": "is-reykjavik-edge-3-049",
@@ -1402,7 +1402,7 @@
       "endpointHost": "is-reykjavik-edge-3-049.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 14
+      "liveExitRelays": 13
     },
     {
       "id": "ie-dublin-050",
@@ -1513,7 +1513,7 @@
       "endpointHost": "es-madrid-053.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 3
+      "liveExitRelays": 2
     },
     {
       "id": "es-barcelona-054",
@@ -1543,7 +1543,7 @@
       "endpointHost": "es-barcelona-054.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 3
+      "liveExitRelays": 2
     },
     {
       "id": "es-valencia-055",
@@ -1572,7 +1572,7 @@
       "endpointHost": "es-valencia-055.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 3
+      "liveExitRelays": 2
     },
     {
       "id": "pt-lisbon-056",
@@ -1685,7 +1685,7 @@
       "endpointHost": "it-milan-059.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 12
+      "liveExitRelays": 13
     },
     {
       "id": "it-rome-060",
@@ -1712,7 +1712,7 @@
       "endpointHost": "it-rome-060.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 12
+      "liveExitRelays": 13
     },
     {
       "id": "it-turin-061",
@@ -1741,7 +1741,7 @@
       "endpointHost": "it-turin-061.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 12
+      "liveExitRelays": 13
     },
     {
       "id": "at-vienna-062",
@@ -1937,8 +1937,8 @@
       "supportsStreaming": false,
       "endpointHost": "lu-luxembourg-city-068.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": true,
-      "liveExitRelays": 17
+      "isVerifiedWorking": false,
+      "liveExitRelays": 0
     },
     {
       "id": "lu-luxembourg-city-edge-2-069",
@@ -1964,8 +1964,8 @@
       "supportsStreaming": false,
       "endpointHost": "lu-luxembourg-city-edge-2-069.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": true,
-      "liveExitRelays": 17
+      "isVerifiedWorking": false,
+      "liveExitRelays": 0
     },
     {
       "id": "lu-luxembourg-city-edge-3-070",
@@ -1992,8 +1992,8 @@
       "supportsStreaming": false,
       "endpointHost": "lu-luxembourg-city-edge-3-070.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": true,
-      "liveExitRelays": 17
+      "isVerifiedWorking": false,
+      "liveExitRelays": 0
     },
     {
       "id": "pl-warsaw-071",
@@ -2022,7 +2022,7 @@
       "endpointHost": "pl-warsaw-071.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 35
+      "liveExitRelays": 33
     },
     {
       "id": "pl-krakow-072",
@@ -2052,7 +2052,7 @@
       "endpointHost": "pl-krakow-072.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 35
+      "liveExitRelays": 33
     },
     {
       "id": "pl-gdansk-073",
@@ -2080,7 +2080,7 @@
       "endpointHost": "pl-gdansk-073.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 35
+      "liveExitRelays": 33
     },
     {
       "id": "cz-prague-074",
@@ -2193,7 +2193,7 @@
       "endpointHost": "ro-bucharest-077.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 42
+      "liveExitRelays": 44
     },
     {
       "id": "ro-cluj-napoca-078",
@@ -2221,7 +2221,7 @@
       "endpointHost": "ro-cluj-napoca-078.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 42
+      "liveExitRelays": 44
     },
     {
       "id": "ro-bucharest-edge-3-079",
@@ -2250,7 +2250,7 @@
       "endpointHost": "ro-bucharest-edge-3-079.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 42
+      "liveExitRelays": 44
     },
     {
       "id": "bg-sofia-080",
@@ -2364,7 +2364,7 @@
       "endpointHost": "hu-budapest-083.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 14
+      "liveExitRelays": 10
     },
     {
       "id": "hu-debrecen-084",
@@ -2391,7 +2391,7 @@
       "endpointHost": "hu-debrecen-084.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 14
+      "liveExitRelays": 10
     },
     {
       "id": "hu-budapest-edge-3-085",
@@ -2421,7 +2421,7 @@
       "endpointHost": "hu-budapest-edge-3-085.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 14
+      "liveExitRelays": 10
     },
     {
       "id": "gr-athens-086",
@@ -2879,7 +2879,7 @@
       "endpointHost": "ua-kyiv-101.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 12
+      "liveExitRelays": 13
     },
     {
       "id": "ua-lviv-102",
@@ -2906,7 +2906,7 @@
       "endpointHost": "ua-lviv-102.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 12
+      "liveExitRelays": 13
     },
     {
       "id": "ua-kyiv-edge-3-103",
@@ -2935,7 +2935,7 @@
       "endpointHost": "ua-kyiv-edge-3-103.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 12
+      "liveExitRelays": 13
     },
     {
       "id": "md-chisinau-104",
@@ -3048,7 +3048,7 @@
       "endpointHost": "ee-tallinn-107.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1
+      "liveExitRelays": 2
     },
     {
       "id": "ee-tartu-108",
@@ -3078,7 +3078,7 @@
       "endpointHost": "ee-tartu-108.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1
+      "liveExitRelays": 2
     },
     {
       "id": "ee-tallinn-edge-3-109",
@@ -3105,7 +3105,7 @@
       "endpointHost": "ee-tallinn-edge-3-109.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1
+      "liveExitRelays": 2
     },
     {
       "id": "lv-riga-110",
@@ -3389,7 +3389,7 @@
       "endpointHost": "ba-sarajevo-119.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 11
+      "liveExitRelays": 15
     },
     {
       "id": "ba-sarajevo-edge-2-120",
@@ -3416,7 +3416,7 @@
       "endpointHost": "ba-sarajevo-edge-2-120.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 11
+      "liveExitRelays": 15
     },
     {
       "id": "ba-sarajevo-edge-3-121",
@@ -3445,7 +3445,7 @@
       "endpointHost": "ba-sarajevo-edge-3-121.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 11
+      "liveExitRelays": 15
     },
     {
       "id": "mk-skopje-122",
@@ -4074,8 +4074,8 @@
       "supportsStreaming": true,
       "endpointHost": "in-mumbai-143.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": true,
-      "liveExitRelays": 1
+      "isVerifiedWorking": false,
+      "liveExitRelays": 0
     },
     {
       "id": "in-chennai-144",
@@ -4101,8 +4101,8 @@
       "supportsStreaming": true,
       "endpointHost": "in-chennai-144.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": true,
-      "liveExitRelays": 1
+      "isVerifiedWorking": false,
+      "liveExitRelays": 0
     },
     {
       "id": "in-bengaluru-145",
@@ -4129,8 +4129,8 @@
       "supportsStreaming": true,
       "endpointHost": "in-bengaluru-145.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": true,
-      "liveExitRelays": 1
+      "isVerifiedWorking": false,
+      "liveExitRelays": 0
     },
     {
       "id": "in-new-delhi-146",
@@ -4158,8 +4158,8 @@
       "supportsStreaming": true,
       "endpointHost": "in-new-delhi-146.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": true,
-      "liveExitRelays": 1
+      "isVerifiedWorking": false,
+      "liveExitRelays": 0
     },
     {
       "id": "in-hyderabad-147",
@@ -4186,8 +4186,8 @@
       "supportsStreaming": true,
       "endpointHost": "in-hyderabad-147.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": true,
-      "liveExitRelays": 1
+      "isVerifiedWorking": false,
+      "liveExitRelays": 0
     },
     {
       "id": "in-pune-148",
@@ -4216,8 +4216,8 @@
       "supportsStreaming": true,
       "endpointHost": "in-pune-148.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": true,
-      "liveExitRelays": 1
+      "isVerifiedWorking": false,
+      "liveExitRelays": 0
     },
     {
       "id": "sg-singapore-149",
@@ -4246,7 +4246,7 @@
       "endpointHost": "sg-singapore-149.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 10
+      "liveExitRelays": 27
     },
     {
       "id": "sg-jurong-150",
@@ -4273,7 +4273,7 @@
       "endpointHost": "sg-jurong-150.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 10
+      "liveExitRelays": 27
     },
     {
       "id": "sg-singapore-edge-3-151",
@@ -4303,7 +4303,7 @@
       "endpointHost": "sg-singapore-edge-3-151.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 10
+      "liveExitRelays": 27
     },
     {
       "id": "jp-tokyo-152",
@@ -4332,7 +4332,7 @@
       "endpointHost": "jp-tokyo-152.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1
+      "liveExitRelays": 41
     },
     {
       "id": "jp-osaka-153",
@@ -4361,7 +4361,7 @@
       "endpointHost": "jp-osaka-153.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1
+      "liveExitRelays": 41
     },
     {
       "id": "jp-fukuoka-154",
@@ -4389,7 +4389,7 @@
       "endpointHost": "jp-fukuoka-154.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 1
+      "liveExitRelays": 41
     },
     {
       "id": "kr-seoul-155",
@@ -4418,7 +4418,7 @@
       "endpointHost": "kr-seoul-155.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 2
+      "liveExitRelays": 43
     },
     {
       "id": "kr-busan-156",
@@ -4445,7 +4445,7 @@
       "endpointHost": "kr-busan-156.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 2
+      "liveExitRelays": 43
     },
     {
       "id": "kr-seoul-edge-3-157",
@@ -4473,7 +4473,7 @@
       "endpointHost": "kr-seoul-edge-3-157.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 2
+      "liveExitRelays": 43
     },
     {
       "id": "hk-hong-kong-158",
@@ -4586,7 +4586,7 @@
       "endpointHost": "tw-taipei-161.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 2
+      "liveExitRelays": 3
     },
     {
       "id": "tw-kaohsiung-162",
@@ -4615,7 +4615,7 @@
       "endpointHost": "tw-kaohsiung-162.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 2
+      "liveExitRelays": 3
     },
     {
       "id": "tw-taipei-edge-3-163",
@@ -4642,7 +4642,7 @@
       "endpointHost": "tw-taipei-edge-3-163.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 2
+      "liveExitRelays": 3
     },
     {
       "id": "au-sydney-164",
@@ -4670,7 +4670,7 @@
       "endpointHost": "au-sydney-164.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 3
+      "liveExitRelays": 2
     },
     {
       "id": "au-melbourne-165",
@@ -4699,7 +4699,7 @@
       "endpointHost": "au-melbourne-165.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 3
+      "liveExitRelays": 2
     },
     {
       "id": "au-brisbane-166",
@@ -4727,7 +4727,7 @@
       "endpointHost": "au-brisbane-166.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 3
+      "liveExitRelays": 2
     },
     {
       "id": "au-perth-167",
@@ -4757,7 +4757,7 @@
       "endpointHost": "au-perth-167.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 3
+      "liveExitRelays": 2
     },
     {
       "id": "au-adelaide-168",
@@ -4784,7 +4784,7 @@
       "endpointHost": "au-adelaide-168.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 3
+      "liveExitRelays": 2
     },
     {
       "id": "nz-auckland-169",
@@ -4986,8 +4986,8 @@
       "supportsStreaming": false,
       "endpointHost": "th-bangkok-175.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": false,
-      "liveExitRelays": 0
+      "isVerifiedWorking": true,
+      "liveExitRelays": 4
     },
     {
       "id": "th-chiang-mai-176",
@@ -5013,8 +5013,8 @@
       "supportsStreaming": false,
       "endpointHost": "th-chiang-mai-176.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": false,
-      "liveExitRelays": 0
+      "isVerifiedWorking": true,
+      "liveExitRelays": 4
     },
     {
       "id": "th-bangkok-edge-3-177",
@@ -5040,8 +5040,8 @@
       "supportsStreaming": false,
       "endpointHost": "th-bangkok-edge-3-177.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": false,
-      "liveExitRelays": 0
+      "isVerifiedWorking": true,
+      "liveExitRelays": 4
     },
     {
       "id": "vn-ho-chi-minh-city-178",
@@ -5071,7 +5071,7 @@
       "endpointHost": "vn-ho-chi-minh-city-178.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 3
+      "liveExitRelays": 4
     },
     {
       "id": "vn-hanoi-179",
@@ -5099,7 +5099,7 @@
       "endpointHost": "vn-hanoi-179.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 3
+      "liveExitRelays": 4
     },
     {
       "id": "vn-ho-chi-minh-city-edge-3-180",
@@ -5129,7 +5129,7 @@
       "endpointHost": "vn-ho-chi-minh-city-edge-3-180.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 3
+      "liveExitRelays": 4
     },
     {
       "id": "id-jakarta-181",
@@ -5495,8 +5495,8 @@
       "supportsStreaming": false,
       "endpointHost": "bd-dhaka-193.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": false,
-      "liveExitRelays": 0
+      "isVerifiedWorking": true,
+      "liveExitRelays": 1
     },
     {
       "id": "bd-dhaka-edge-2-194",
@@ -5523,8 +5523,8 @@
       "supportsStreaming": false,
       "endpointHost": "bd-dhaka-edge-2-194.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": false,
-      "liveExitRelays": 0
+      "isVerifiedWorking": true,
+      "liveExitRelays": 1
     },
     {
       "id": "bd-dhaka-edge-3-195",
@@ -5553,8 +5553,8 @@
       "supportsStreaming": false,
       "endpointHost": "bd-dhaka-edge-3-195.nodes.psdvpnpro.net",
       "defaultPort": 51820,
-      "isVerifiedWorking": false,
-      "liveExitRelays": 0
+      "isVerifiedWorking": true,
+      "liveExitRelays": 1
     },
     {
       "id": "np-kathmandu-196",
@@ -6184,7 +6184,7 @@
       "endpointHost": "tr-istanbul-217.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 2
+      "liveExitRelays": 1
     },
     {
       "id": "tr-ankara-218",
@@ -6212,7 +6212,7 @@
       "endpointHost": "tr-ankara-218.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 2
+      "liveExitRelays": 1
     },
     {
       "id": "tr-istanbul-edge-3-219",
@@ -6241,7 +6241,7 @@
       "endpointHost": "tr-istanbul-edge-3-219.nodes.psdvpnpro.net",
       "defaultPort": 51820,
       "isVerifiedWorking": true,
-      "liveExitRelays": 2
+      "liveExitRelays": 1
     },
     {
       "id": "sa-riyadh-220",
@@ -9577,6 +9577,6 @@
       "liveExitRelays": 0
     }
   ],
-  "verifiedWorkingCountries": 54,
-  "verifiedWorkingLocations": 171
+  "verifiedWorkingCountries": 53,
+  "verifiedWorkingLocations": 168
 }

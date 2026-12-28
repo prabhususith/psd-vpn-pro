@@ -134,4 +134,60 @@ class ServerDirectory(private val servers: List<ServerLocation>) {
             return ServerDirectory(list)
         }
     }
+
+    suspend fun syncLiveOpenSourceRelaysAsync(): Pair<ServerDirectory, Int> = withContext(Dispatchers.IO) {
+        val counts = HashMap<String, Int>()
+        try {
+            val conn = (java.net.URL("https://onionoo.torproject.org/details?running=true&flag=Exit&fields=country")
+                .openConnection() as java.net.HttpURLConnection).apply {
+                connectTimeout = 7000
+                readTimeout = 7000
+                setRequestProperty("User-Agent", "PSDVpnPro/2.5.0")
+            }
+            if (conn.responseCode == 200) {
+                val body = conn.inputStream.bufferedReader().use { it.readText() }
+                val relays = org.json.JSONObject(body).optJSONArray("relays")
+                if (relays != null) {
+                    for (i in 0 until relays.length()) {
+                        val cc = relays.optJSONObject(i)?.optString("country", "")?.trim()?.uppercase().orEmpty()
+                        if (cc.length == 2) {
+                            counts[cc] = (counts[cc] ?: 0) + 1
+                        }
+                    }
+                }
+            }
+        } catch (_: Exception) {
+        }
+
+        try {
+            val conn = (java.net.URL("https://www.vpngate.net/api/iphone/")
+                .openConnection() as java.net.HttpURLConnection).apply {
+                connectTimeout = 7000
+                readTimeout = 7000
+                setRequestProperty("User-Agent", "PSDVpnPro/2.5.0")
+            }
+            if (conn.responseCode == 200) {
+                val lines = conn.inputStream.bufferedReader().readLines()
+                for (i in 2 until lines.size) {
+                    val line = lines[i].trim()
+                    if (line.startsWith("*") || line.isEmpty()) continue
+                    val cols = line.split(",")
+                    if (cols.size > 6) {
+                        val cc = cols[6].trim().uppercase()
+                        if (cc.length == 2) {
+                            counts[cc] = (counts[cc] ?: 0) + 1
+                        }
+                    }
+                }
+            }
+        } catch (_: Exception) {
+        }
+
+        if (counts.isEmpty()) return@withContext Pair(this@ServerDirectory, 0)
+        val updated = servers.map { s ->
+            val live = counts[s.countryCode.uppercase()] ?: 0
+            s.copy(isVerifiedWorking = live > 0, liveExitRelays = live)
+        }
+        Pair(ServerDirectory(updated), counts.size)
+    }
 }

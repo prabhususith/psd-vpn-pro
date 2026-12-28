@@ -688,6 +688,8 @@ public sealed class VpnTunnelEngine : IVpnTunnelEngine, IDisposable
                 LastStatusMessage = "Tor failed to reach 100% bootstrap within 60 seconds. Check network connectivity.";
                 return false;
             }
+
+            await VerifySocks5ListenerAsync("127.0.0.1", 19050, ct).ConfigureAwait(false);
         }
 
         bool useTun = IsRunningAsAdministrator();
@@ -787,6 +789,27 @@ public sealed class VpnTunnelEngine : IVpnTunnelEngine, IDisposable
         }
 
         return false;
+    }
+
+    /// <summary>Performs a lightweight SOCKS5 no-auth greeting check against the local Tor listener.</summary>
+    public static async Task<bool> VerifySocks5ListenerAsync(string host, int port, CancellationToken ct = default)
+    {
+        try
+        {
+            using var tcp = new TcpClient();
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeoutCts.CancelAfter(2500);
+            await tcp.ConnectAsync(host, port, timeoutCts.Token).ConfigureAwait(false);
+            NetworkStream stream = tcp.GetStream();
+            await stream.WriteAsync(new byte[] { 0x05, 0x01, 0x00 }, timeoutCts.Token).ConfigureAwait(false);
+            byte[] reply = new byte[2];
+            int read = await stream.ReadAsync(reply, timeoutCts.Token).ConfigureAwait(false);
+            return read == 2 && reply[0] == 0x05 && reply[1] == 0x00;
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     private async Task<bool> StartSingBoxProcessAsync(string singBoxExePath, string configPath, CancellationToken ct)
